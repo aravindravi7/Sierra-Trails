@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sierra Trails photo wall</title>
+<meta name="claude:search" content="Home page prototype for Sierra Trails, a private pool villa in the hills of Kerala. The whole site is one endless painted wall hung with photos, short films, guest quotes and the full menu. Visitors drag it in any direction, jump between seven painted walls, open photos, look around the house room by room and send a filled-in WhatsApp enquiry for free dates. Bright paint colours taken from the house itself; also called the endless gallery or the infinite canvas version.">
+<meta name="description" content="A private five-bedroom villa with an infinity pool on five acres at Parunthumpara, Idukki, Kerala. For groups of up to 16. See free dates and prices.">
+<link rel="icon" href="media/icon.png">
+<meta name="theme-color" content="#8ab7f9">
+<link rel="preload" href="fonts/manjari-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manjari-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/booking.css">
+<link rel="stylesheet" href="shared/tour.css">
+<script>document.documentElement.classList.add('hung')</script>
+<style>
+@font-face { font-family: Manjari; src: url(fonts/manjari-400.woff2) format('woff2'); font-weight: 400; font-display: swap }
+@font-face { font-family: Manjari; src: url(fonts/manjari-700.woff2) format('woff2'); font-weight: 700; font-display: swap }
+@font-face { font-family: Manjari; src: url(fonts/manjari-rupee-400.woff2) format('woff2'); font-weight: 400; unicode-range: U+20B9; font-display: swap }
+@font-face { font-family: Manjari; src: url(fonts/manjari-rupee-700.woff2) format('woff2'); font-weight: 700; unicode-range: U+20B9; font-display: swap }
+@font-face { font-family: 'Manjari stand-in'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); size-adjust: 98% }
+
+:root {
+  color-scheme: only light;
+  --edge: clamp(18px, 4.6vw, 72px);
+  --night: #171d3a; --chilli: #a3271b;
+  --bk-paper: #fff; --bk-ink: #131a33; --bk-accent: #a3271b; --bk-on: #fff; --bk-round: 6px;
+}
+* { box-sizing: border-box; min-width: 0 }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 20px }
+body { margin: 0; background: #8ab7f9; color: #0c1733; font: 400 17px/1.5 Manjari, 'Manjari stand-in', system-ui, sans-serif; overflow-x: clip }
+img, video { display: block; max-width: 100%; height: auto }
+h1, h2, h3, p, figure, blockquote, ul, dl, dd { margin: 0 }
+ul { padding: 0; list-style: none }
+h1, h2, h3, b, strong { font-weight: 700 }
+button { font: inherit; color: inherit }
+a { color: inherit; text-underline-offset: 4px }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+[tabindex='-1']:focus { outline: none }
+[hidden] { display: none !important }
+.btn { display: inline-grid; place-items: center; min-height: 52px; padding: 9px 26px 5px; border: 0; border-radius: 6px; background: var(--chilli); color: #fff; font-weight: 700; font-size: 18px; text-decoration: none; cursor: pointer }
+.btn:hover { background: #86180d }
+
+/* ---- the seven painted walls ---- */
+.paint { --paint: #8ab7f9; --ink: #0c1733; background: var(--paint) url(media/plaster.webp); color: var(--ink) }
+#pool { --paint: #22b3af; --ink: #03211f }
+#upstairs { --paint: #f3b833; --ink: #2b1804 }
+#downstairs { --paint: #dc7630; --ink: #260c02 }
+#kitchen { --paint: #a3271b; --ink: #fff1e2 }
+#outside { --paint: #93b83a; --ink: #131f03 }
+#dates { --paint: #1b2247; --ink: #eef1ff }
+
+/* lettering straight on the wall */
+.sign h1, .sign h2 { font-size: clamp(36px, calc(var(--col, 300px) * .2), 74px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance }
+.sign h2 { font-size: clamp(44px, calc(var(--col, 300px) * .27), 104px) }
+.sign p { max-width: 34em; margin-top: .75em; font-size: clamp(16px, calc(var(--col, 300px) * .066), 22px); line-height: 1.42 }
+.sign .btn { margin-top: 22px }
+.sign .fine { margin-top: 14px; font-size: 15px }
+.painted h3 { font-size: clamp(21px, calc(var(--col, 300px) * .1), 34px); line-height: 1.08 }
+.painted p { margin-top: 6px; font-size: clamp(15px, calc(var(--col, 300px) * .055), 18px); line-height: 1.42 }
+.painted .big { margin: 0; font-size: clamp(26px, calc(var(--col, 300px) * .135), 46px); font-weight: 700; line-height: 1.06; letter-spacing: -.01em; text-wrap: balance }
+blockquote.painted p { margin: 0; font-size: clamp(18px, calc(var(--col, 300px) * .082), 28px); line-height: 1.24; font-weight: 700; text-wrap: pretty }
+cite { display: block; margin-top: 10px; font-style: normal; font-size: 15px; line-height: 1.35 }
+
+/* things hung on it */
+.photo { background: #fff; padding: 6px; box-shadow: 0 1px 1px rgb(0 0 0 / .28), 0 12px 22px -10px rgb(0 0 0 / .5) }
+.photo button { display: block; position: relative; width: 100%; height: 100%; padding: 0; border: 0; background: color-mix(in srgb, var(--paint) 40%, #223); overflow: hidden; cursor: pointer }
+.photo button:focus-visible { outline: 4px solid #fff; outline-offset: 5px }
+.photo img, .photo video { width: 100%; height: 100%; object-fit: cover }
+.photo figcaption { padding: 7px 4px 1px; font-size: 15px; line-height: 1.3; color: #171d3a }
+.photo .hold { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgb(255 255 255 / .92); color: #131a33; z-index: 1 }
+
+.board { background: #fff; color: #131a33; border-radius: 6px; padding: clamp(14px, calc(var(--col, 300px) * .07), 26px); box-shadow: 0 1px 1px rgb(0 0 0 / .28), 0 12px 22px -10px rgb(0 0 0 / .5) }
+.board h2, .board h3 { font-size: clamp(17px, calc(var(--col, 300px) * .064), 22px); line-height: 1.2 }
+.board .big { margin-top: 6px; font-size: clamp(25px, calc(var(--col, 300px) * .162), 60px); white-space: nowrap; line-height: 1; letter-spacing: -.02em; font-weight: 700 }
+.board p { margin-top: 8px; font-size: 16px; line-height: 1.38 }
+.board .btn { width: 100%; margin-top: 14px; padding-inline: 8px; font-size: 17px }
+.step { display: flex; align-items: center; justify-content: space-between; margin-top: 10px }
+.step button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 2px solid #131a33; border-radius: 50%; background: none; cursor: pointer }
+.step button:hover { background: #dfe9fb }
+.step button:disabled { opacity: .3; cursor: default }
+.step output { font-size: clamp(32px, calc(var(--col, 300px) * .2), 66px); font-weight: 700; line-height: .8; padding-top: .18em }
+.house { display: block; width: 100%; padding: 0; border: 0; text-align: left; cursor: pointer; background: #131a33; color: #fff; overflow: hidden }
+.house img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 66% 60% }
+.house span { display: block; padding: 14px 16px 10px; font-weight: 700; font-size: clamp(18px, calc(var(--col, 300px) * .076), 26px); line-height: 1.12 }
+.house:hover { background: #26305c }
+
+.near { font-size: 16px }
+.near li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 0 5px; border-top: 1.5px solid currentColor; line-height: 1.25 }
+.near b { flex: none; font-size: 1.4em; line-height: 1 }
+.near b small { font-size: .6em; font-weight: 400 }
+
+/* the menu, lettered on the kitchen wall */
+.dishes h3 { margin-bottom: 8px; padding-bottom: 4px; border-bottom: 2px solid currentColor }
+.dishes li { display: flex; gap: 9px; padding: 4px 0; font-size: clamp(15px, calc(var(--col, 300px) * .054), 18px); line-height: 1.22 }
+.mark { flex: none; width: 15px; height: 15px; margin-top: 1px; display: grid; place-items: center; border-radius: 2px; background: #fff; border: 2px solid var(--of); color: var(--of) }
+.mark::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor }
+.mark.meat::before { width: 0; height: 0; border-radius: 0; background: none; border: 4px solid transparent; border-top: 0; border-bottom: 7px solid currentColor }
+.veg { --of: #127a2c } .egg { --of: #b07c00 } .meat { --of: #8d3413 }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 14px }
+.key span { display: inline-flex; gap: 7px; align-items: center; font-size: 15px }
+
+/* the board of coming weekends */
+.weekends { margin-top: 8px }
+.weekends button, .weekends p { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 50px; margin: 0; padding: 6px 2px 0; border: 0; border-top: 1.5px solid #ccd3e6; background: none; text-align: left; font-size: clamp(16px, calc(var(--col, 300px) * .072), 23px); font-weight: 700; line-height: 1.1; white-space: nowrap; cursor: pointer }
+.weekends p { font-weight: 400; color: #6a7391; cursor: default }
+.weekends p span:first-child { text-decoration: line-through }
+.weekends button:hover { background: #eef2fd }
+.weekends button span:last-child { padding: 7px clamp(6px, calc(var(--col, 300px) * .036), 11px) 3px; border-radius: 4px; background: #0b7a43; color: #fff; font-size: 15px }
+.weekends p span:last-child { font-size: 15px }
+.links a { display: inline-block; padding: 8px 0 4px; font-weight: 700 }
+.links li + li { border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent) }
+summary { padding: 9px 0 5px; cursor: pointer; font-weight: 700; font-size: clamp(18px, calc(var(--col, 300px) * .07), 23px) }
+summary ~ p { font-size: 16px }
+.plain { background: none; border: 0; padding: 10px 0 6px; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+/* ---- hung: everything becomes one wall to drag ---- */
+.hung, .hung body { height: 100%; overflow: hidden; overscroll-behavior: none }
+.hung main { position: fixed; inset: 0; overflow: clip; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; perspective: 1500px; background: var(--at, #8ab7f9); outline: none }
+.hung main.held { cursor: grabbing }
+.hung .strips, .hung .plane { position: absolute; left: 50%; top: 50%; width: 0; height: 0; will-change: transform }
+.hung .strips i { position: absolute; top: -90vmax; height: 180vmax; will-change: transform; background: var(--paint) url(media/plaster.webp); background-size: 512px }
+.hung .strips i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .2), rgb(0 0 0 / 0) 7%, rgb(255 255 255 / 0) 90%, rgb(255 255 255 / .2)) }
+.hung .paint { display: contents }
+.hung .paint > * { position: absolute; left: 0; top: 0; width: var(--col); color: var(--ink); will-change: transform }
+.hung .paint > .board { color: #131a33 }
+.hung .paint > .house { color: #fff }
+.hung .paint > .sign { width: calc(var(--col) * 2 + var(--gap)) }
+.hung .photo figcaption { display: none }
+.hung .photo img, .hung .photo video { position: absolute; left: -6%; top: -6%; width: 112%; max-width: none; height: 112%; transition: scale .5s cubic-bezier(.2, .8, .2, 1) }
+.hung main:not(.ready) .paint > :not(.first) { visibility: hidden }
+.hung main:not(.ready) .first { left: 50%; top: calc(50% - 10px); width: min(calc(100vw - 40px), 596px); translate: -50% -50% }
+.hung footer, .hung #book, .hung .bk-bar { display: none }
+@media (hover: hover) { .hung .photo button:hover img { scale: 1.05 } }
+
+.skip { position: fixed; left: 12px; top: -80px; z-index: 40; padding: 12px 18px 8px; background: #fff; color: #131a33; border-radius: 6px; font-weight: 700; border: 0 }
+.skip:focus { top: 12px }
+
+/* the paint card along the bottom */
+.card { position: fixed; z-index: 10; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 0; display: flex; align-items: stretch; gap: 4px; padding: 6px; width: max-content; max-width: calc(100vw - 24px); border-radius: 10px; background: #fff; color: #131a33; box-shadow: 0 2px 3px rgb(0 0 0 / .25), 0 18px 40px -12px rgb(0 0 0 / .55) }
+.chips { display: flex; gap: 4px }
+.chips a { display: grid; place-items: end start; min-width: 88px; min-height: 52px; padding: 16px 12px 2px; border-radius: 5px; text-decoration: none; font-weight: 700; font-size: 15px; line-height: 1.2; white-space: nowrap; background: var(--paint); color: var(--ink) }
+.chips a[aria-current] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #131a33; z-index: 1 }
+.card .take { display: grid; align-content: center; justify-items: center; padding: 6px 20px 2px; margin-left: 4px; border-radius: 5px; background: var(--chilli); color: #fff; font-weight: 700; font-size: 18px; line-height: 1.15; text-decoration: none; white-space: nowrap }
+.card .take small { font-size: 14px; font-weight: 400 }
+.card .take:hover { background: #86180d }
+
+/* a photo up close */
+.close-up { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--paint) url(media/plaster.webp) center / 820px; color: var(--ink) }
+.close-up[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto }
+.reel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; outline-offset: -6px }
+.reel::-webkit-scrollbar { display: none }
+.reel figure { flex: none; width: 100%; height: 100%; padding: 66px clamp(14px, 6vw, 110px) 6px; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; scroll-snap-align: center; scroll-snap-stop: always }
+.reel .print { display: grid; min-height: 0; place-items: center; width: 100%; height: 100% }
+.reel img, .reel video { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; background: #fff; padding: 8px; box-shadow: 0 2px 3px rgb(0 0 0 / .3), 0 26px 50px -20px rgb(0 0 0 / .6) }
+.reel figcaption { width: min(100%, 60ch); padding: 18px 0 4px; text-align: center; font-size: 19px; line-height: 1.32 }
+.reel figcaption b { display: block; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.1 }
+.reel .plain { margin-left: 6px; padding: 8px 6px 4px }
+.close-up .bar { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 8px 16px max(18px, env(safe-area-inset-bottom)) }
+.round { width: 52px; height: 52px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #131a33; cursor: pointer }
+.round:hover { background: #dfe9fb }
+.round:disabled { opacity: .35; cursor: default }
+.shut { position: absolute; z-index: 2; right: 14px; top: 10px }
+
+/* the house, room by room */
+.rooms { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #131a33; color: #fff; overflow: auto; overscroll-behavior: contain }
+.rooms header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 14px 0 var(--edge) }
+.rooms[open] { display: grid; align-content: safe center }
+.rooms h2 { font-size: clamp(28px, 4vw, 54px); line-height: 1.05 }
+.rooms .tour { margin-top: 16px; padding-bottom: 40px; --tour-empty: #0c1127; --tour-wall: #2a3365; --tour-wall-near: #3c478a; --tour-line: #5a68b5; --tour-soft: #b9c2ec; --tour-text: #e5e9ff }
+.rooms .arrows { display: flex; gap: 8px }
+.rooms .arrows button { width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #2a3365; color: #fff; cursor: pointer }
+.rooms .arrows button:disabled { opacity: .35 }
+
+::view-transition-group(photo) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .8, .2, 1) }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s }
+
+/* ---- not hung: the same things as an ordinary page ---- */
+html:not(.hung) .paint { padding: clamp(40px, 6vw, 90px) var(--edge); columns: 290px; column-gap: 22px; background-size: 700px }
+html:not(.hung) .drag { display: none }
+html:not(.hung) .paint > * { break-inside: avoid; margin-bottom: 26px }
+html:not(.hung) .sign { column-span: all; max-width: 760px }
+html:not(.hung) .photo button { aspect-ratio: 1 / var(--r) }
+html:not(.hung) .chips { display: none }
+html:not(.hung) .card .take { margin: 0; min-height: 52px }
+#book { padding: clamp(40px, 6vw, 90px) var(--edge); background: #fff; color: #131a33 }
+#book h2 { font-size: clamp(34px, 5vw, 64px); line-height: 1.05; margin-bottom: 28px }
+footer { padding: 34px var(--edge) 110px; background: #1b2247; color: #cdd5ff; font-size: 15px }
+
+@media (max-width: 1080px) {
+  .chips a { min-width: 0 }
+}
+@media (max-width: 860px) {
+  .card { left: 0; right: 0; bottom: 0; translate: none; width: auto; max-width: none; flex-direction: column; gap: 6px; padding: 8px 10px max(10px, env(safe-area-inset-bottom)); border-radius: 12px 12px 0 0 }
+  .chips { overflow-x: auto; scrollbar-width: none; margin: -8px -10px 0; padding: 8px 10px 0; overscroll-behavior: contain }
+  .chips::-webkit-scrollbar { display: none }
+  .chips a { flex: 1 0 auto; min-height: 44px; padding: 14px 11px 0; font-size: 15px }
+  .chips a[aria-current] { box-shadow: inset 0 0 0 3px #131a33 }
+  .card .take { margin: 0; min-height: 50px; grid-auto-flow: column; justify-content: center; gap: 10px; align-items: baseline }
+  .reel figure { padding-inline: 14px }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important }
+}
+</style>
+</head>
+<body>
+<button type="button" class="skip" data-page>Read this as an ordinary page</button>
+
+<main id="wall" tabindex="-1">
+
+  <section class="paint" id="home" aria-labelledby="t-home">
+    <header class="sign first">
+      <h1 id="t-home">The whole house, the pool and the hills, just for your people</h1>
+      <p>Sierra Trails is a private five-bedroom villa above Parunthumpara, Kerala, for groups of up to 16. <span class="drag">Drag in any direction to look around.</span></p>
+      <a class="btn" href="#book" data-book>See free dates</a>
+    </header>
+    <figure class="photo" style="--r: .8"><img src="media/gable-800.webp" srcset="media/gable-800.webp 800w, media/gable-1400.webp 1400w" sizes="420px" width="800" height="533" alt="The glass gable of the loft against a blue sky, with its outside stairs"><figcaption>The glass loft, from the garden</figcaption></figure>
+    <div class="board"><h2>Next free weekend</h2><p class="big" data-next-weekend>See the calendar</p><p data-weekend-price>The whole villa, for all of you</p><button type="button" class="btn" data-take>Take it</button></div>
+    <figure class="photo" style="--r: 1.2"><img src="media/pool-1000.webp" srcset="media/pool-1000.webp 1000w, media/pool-1920.webp 1920w" sizes="420px" width="1000" height="667" alt="The turquoise pool at night with the lit gable of the loft behind it"><figcaption>The pool, with the loft glowing behind</figcaption></figure>
+    <blockquote class="painted"><p>“We arrived from the US as guests and left three days later, almost in tears, feeling like family.”</p><cite>Devanjan, December 2026</cite></blockquote>
+    <figure class="photo film" style="--r: 1.42"><video src="media/loop-dawn.mp4" poster="media/loop-dawn.webp" width="540" height="810" muted loop playsinline preload="none" aria-label="Morning from the balcony, with cloud lying in the valley"></video><figcaption>Early, from the balcony</figcaption></figure>
+    <button type="button" class="board house" data-house><img src="media/estate-900.webp" width="900" height="464" alt=""><span>Look around the house, room by room</span></button>
+    <figure class="photo" style="--r: .74"><img src="media/living-800.webp" srcset="media/living-800.webp 800w, media/living-1400.webp 1400w" sizes="420px" width="800" height="533" alt="Living room with two sofas, a TV and folding glass doors open to the hills" loading="lazy"><figcaption>Sofas and TV, doors open to the hills</figcaption></figure>
+    <div class="board"><h2 id="t-many">How many of you?</h2><div class="step" role="group" aria-labelledby="t-many"><button type="button" data-by="-1" aria-label="Fewer people"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output data-many>12</output><button type="button" data-by="1" aria-label="More people"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><p data-each aria-live="polite">₹2,999 each a night at the weekend</p></div>
+    <figure class="photo" style="--r: 1.05"><img src="media/dusk-1000.webp" srcset="media/dusk-1000.webp 1000w, media/dusk-1920.webp 1920w" sizes="420px" width="1000" height="666" alt="The villa lit up at dusk on its wooded hillside, orange clouds above" loading="lazy"><figcaption>The house at dusk</figcaption></figure>
+    <div class="painted"><p class="big">4.78 out of 5 from 37 groups</p><p>Airbnb Superhost for two years, with 4.8 for cleanliness, check-in, communication and location.</p></div>
+  </section>
+
+  <section class="paint" id="pool" aria-labelledby="t-pool">
+    <header class="sign">
+      <h2 id="t-pool">The pool</h2>
+      <p>It runs right to the edge of the slope, and it glows after dark. There is a timber deck, a sunken seat beside the water, benches for the whole group and an outdoor shower.</p>
+    </header>
+    <figure class="photo" style="--r: .86"><img src="media/pool-edge-900.webp" srcset="media/pool-edge-900.webp 900w, media/pool-edge-1600.webp 1600w" sizes="420px" width="900" height="600" alt="The infinity edge of the pool at night with trees beyond" loading="lazy"><figcaption>The infinity edge</figcaption></figure>
+    <figure class="photo" style="--r: 1.45"><img src="media/pool-tall-789.webp" width="789" height="1707" alt="The pool at night with the loft’s triangle of light above it" loading="lazy"><figcaption>Night swim</figcaption></figure>
+    <div class="painted"><p class="big">No other guests. Just your own people.</p></div>
+    <figure class="photo" style="--r: .95"><img src="media/pool-lounge-900.webp" srcset="media/pool-lounge-900.webp 900w, media/pool-lounge-1600.webp 1600w" sizes="420px" width="900" height="600" alt="Sunken seat and long benches beside the lit pool" loading="lazy"><figcaption>Sunken seat and benches</figcaption></figure>
+    <figure class="photo" style="--r: .9"><img src="media/loft-night-800.webp" srcset="media/loft-night-800.webp 800w, media/loft-night-1080.webp 1080w" sizes="420px" width="800" height="533" alt="The loft’s glass gable glowing above the pool" loading="lazy"><figcaption>The loft, glowing above the water</figcaption></figure>
+    <blockquote class="painted"><p>“Breathtaking location with 360-degree views of the mountains.”</p><cite>Shiv Sagar, a family of 16, June 2025</cite></blockquote>
+    <figure class="photo" style="--r: .8"><img src="media/pool-deck-900.webp" srcset="media/pool-deck-900.webp 900w, media/pool-deck-1600.webp 1600w" sizes="420px" width="900" height="600" alt="The timber deck and pool lit at night, with the house behind" loading="lazy"><figcaption>Deck, pool and house</figcaption></figure>
+    <blockquote class="painted"><p>“Perfect place for a private get together”</p><cite>Jennyfer, January 2025</cite></blockquote>
+    <figure class="photo" style="--r: .8"><img src="media/night-hill-900.webp" width="900" height="675" alt="The villa’s lights strung along a dark hillside" loading="lazy"><figcaption>The only lights on the hill</figcaption></figure>
+  </section>
+
+  <section class="paint" id="upstairs" aria-labelledby="t-up">
+    <header class="sign">
+      <h2 id="t-up">Upstairs</h2>
+      <p>One long living and dining room in the middle, a king bedroom at each end and a bunk room at the back. The glass loft sits on top.</p>
+    </header>
+    <figure class="photo" style="--r: 1.25"><img src="media/corner-room-640.webp" srcset="media/corner-room-640.webp 640w, media/corner-room-960.webp 960w" sizes="420px" width="640" height="853" alt="King bed facing tall windows on two sides" loading="lazy"><figcaption>Bedroom one</figcaption></figure>
+    <div class="painted"><h3>Bedroom one</h3><p>King bed and a floor mattress, glass on two sides and its own balcony.</p></div>
+    <figure class="photo" style="--r: .72"><img src="media/balcony-800.webp" srcset="media/balcony-800.webp 800w, media/balcony-1400.webp 1400w" sizes="420px" width="800" height="533" alt="Timber balcony with a chair facing a grassy hill" loading="lazy" style="object-position: 14% 50%"><figcaption>Its balcony</figcaption></figure>
+    <figure class="photo" style="--r: .7"><img src="media/dining-800.webp" srcset="media/dining-800.webp 800w, media/dining-1400.webp 1400w" sizes="420px" width="800" height="533" alt="Wooden dining table with chairs and a bench beside a glass wall" loading="lazy"><figcaption>Dining space</figcaption></figure>
+    <figure class="photo" style="--r: 1.2"><img src="media/blue-corner-640.webp" srcset="media/blue-corner-640.webp 640w, media/blue-corner-960.webp 960w" sizes="420px" width="640" height="853" alt="Two blue chairs and a low table in a corner of glass" loading="lazy"><figcaption>Bedroom two’s sitting corner</figcaption></figure>
+    <div class="painted"><h3>Bedroom two</h3><p>King bed and a floor mattress, a sitting corner and doors onto the balcony.</p></div>
+    <figure class="photo" style="--r: 1.2"><img src="media/blue-room-640.webp" srcset="media/blue-room-640.webp 640w, media/blue-room-960.webp 960w" sizes="420px" width="640" height="853" alt="King bed with the balcony on one side and trees on the other" loading="lazy"><figcaption>King bed, doors to the balcony</figcaption></figure>
+    <figure class="photo" style="--r: .74"><img src="media/bunks-800.webp" srcset="media/bunks-800.webp 800w, media/bunks-1400.webp 1400w" sizes="420px" width="800" height="533" alt="Bunk bed with a side table, and the dining table seen through the open door" loading="lazy" style="object-position: 0 50%"><figcaption>The bunk room</figcaption></figure>
+    <div class="painted"><h3>Bunk room</h3><p>One bunk bed, just off the dining table. Perfect for the kids, or for whoever loses the coin toss.</p></div>
+    <figure class="photo" style="--r: 1.2"><img src="media/sofa-tv-640.webp" srcset="media/sofa-tv-640.webp 640w, media/sofa-tv-960.webp 960w" sizes="420px" width="640" height="853" alt="Sofa by the folding glass doors and a TV on the panelled wall" loading="lazy"><figcaption>Looking out to the balcony</figcaption></figure>
+    <div class="painted"><h3>The loft</h3><p>A glass lounge with three balconies and its own washroom, made for karaoke, carrom and doing nothing at all.</p></div>
+    <figure class="photo" style="--r: .78"><img src="media/loft-800.webp" srcset="media/loft-800.webp 800w, media/loft-1400.webp 1400w" sizes="420px" width="800" height="600" alt="The house from the yard at sunrise, loft windows above" loading="lazy" style="object-position: 80% 50%"><figcaption>Sunrise behind the loft</figcaption></figure>
+    <figure class="photo" style="--r: 1.1"><img src="media/king-room-640.webp" srcset="media/king-room-640.webp 640w, media/king-room-960.webp 960w" sizes="420px" width="640" height="853" alt="Two brown chairs and a low table by the bedroom window, a green hill outside" loading="lazy"><figcaption>Chairs by the window</figcaption></figure>
+    <div class="painted"><p class="big">Every bedroom has its own bathroom</p></div>
+    <figure class="photo" style="--r: 1.15"><img src="media/bathroom-640.webp" srcset="media/bathroom-640.webp 640w, media/bathroom-960.webp 960w" sizes="420px" width="640" height="853" alt="Bathroom with stone walls, a glass screen and a black basin" loading="lazy"><figcaption>One of the five bathrooms</figcaption></figure>
+  </section>
+
+  <section class="paint" id="downstairs" aria-labelledby="t-down">
+    <header class="sign">
+      <h2 id="t-down">Downstairs</h2>
+      <p>Step down into leather sofas, fold the doors right back and walk out onto the deck. A queen bedroom sits on either side.</p>
+    </header>
+    <figure class="photo" style="--r: .86"><img src="media/sunken-800.webp" srcset="media/sunken-800.webp 800w, media/sunken-1400.webp 1400w" sizes="420px" width="800" height="600" alt="Leather sofas in a sunken floor beside a backlit timber wall, glass doors on the right" loading="lazy"><figcaption>The sunken living room</figcaption></figure>
+    <blockquote class="painted"><p>“Bonus points for the sunken living room, it’s the first time I’ve seen one in an Indian Airbnb.”</p><cite>Aman, eight friends, April 2025</cite></blockquote>
+    <figure class="photo" style="--r: .8"><img src="media/doors-900.webp" srcset="media/doors-900.webp 900w, media/doors-1600.webp 1600w" sizes="420px" width="900" height="600" alt="Folding doors opened onto a timber deck in the trees" loading="lazy"><figcaption>Doors onto the deck</figcaption></figure>
+    <figure class="photo" style="--r: 1.28"><img src="media/queen-room-640.webp" srcset="media/queen-room-640.webp 640w, media/queen-room-960.webp 960w" sizes="420px" width="640" height="853" alt="Queen bed with a slatted timber wall behind it and a blue rug" loading="lazy"><figcaption>Bedroom three</figcaption></figure>
+    <div class="painted"><h3>Bedroom three</h3><p>Queen bed and a floor mattress, garden on two sides and a desk by the door.</p></div>
+    <figure class="photo" style="--r: .86"><img src="media/deck-800.webp" srcset="media/deck-800.webp 800w, media/deck-1400.webp 1400w" sizes="420px" width="800" height="533" alt="Deck under a glass canopy beside the stone-clad house, hills beyond" loading="lazy" style="object-position: 20% 50%"><figcaption>The deck outside</figcaption></figure>
+    <figure class="photo" style="--r: .82"><img src="media/desk-800.webp" srcset="media/desk-800.webp 800w, media/desk-1400.webp 1400w" sizes="420px" width="800" height="600" alt="Writing desk with a kettle, and the sunken living room through the door" loading="lazy"><figcaption>A desk, if you must</figcaption></figure>
+    <figure class="photo" style="--r: .9"><img src="media/glass-room-800.webp" srcset="media/glass-room-800.webp 800w, media/glass-room-1400.webp 1400w" sizes="420px" width="800" height="600" alt="Queen bed facing corner windows that look onto the hills" loading="lazy" style="object-position: 30% 50%"><figcaption>Bedroom four, a corner of glass</figcaption></figure>
+    <div class="painted"><h3>Bedroom four</h3><p>Queen bed and a floor mattress, waking up to a wall of glass and the hills.</p></div>
+    <figure class="photo" style="--r: 1.25"><img src="media/queen-garden-640.webp" srcset="media/queen-garden-640.webp 640w, media/queen-garden-960.webp 960w" sizes="420px" width="640" height="853" alt="Garden, trees and green hills through the bedroom windows" loading="lazy"><figcaption>The view from bed</figcaption></figure>
+    <figure class="photo" style="--r: .8"><img src="media/sunken-night-800.webp" srcset="media/sunken-night-800.webp 800w, media/sunken-night-1400.webp 1400w" sizes="420px" width="800" height="534" alt="The sunken living room lit up at night, with bedroom four’s windows beside it" loading="lazy" style="object-position: 0 50%"><figcaption>After dark</figcaption></figure>
+    <figure class="photo" style="--r: 1.3"><img src="media/arch-640.webp" srcset="media/arch-640.webp 640w, media/arch-1000.webp 1000w" sizes="420px" width="640" height="960" alt="A stone wall with an arched doorway onto garden steps" loading="lazy"><figcaption>Stone arch to the garden</figcaption></figure>
+  </section>
+
+  <section class="paint" id="kitchen" aria-labelledby="t-food">
+    <header class="sign">
+      <h2 id="t-food">The kitchen</h2>
+      <p>Our chef cooks to order, from idli in the morning to barbecue at night, and you only pay for what you ask for. If someone in your group loves to cook, the full kitchen is yours too.</p>
+      <p class="key"><span><i class="mark veg"></i>Vegetarian</span><span><i class="mark egg"></i>With egg</span><span><i class="mark meat"></i>With meat</span></p>
+    </header>
+    <figure class="photo" style="--r: 1.1"><img src="media/night-table-640.webp" srcset="media/night-table-640.webp 640w, media/night-table-1000.webp 1000w" sizes="420px" width="640" height="853" alt="A long table in warm lamplight" loading="lazy"><figcaption>Dinner for everyone</figcaption></figure>
+    <blockquote class="painted"><p>“We were served an unbelievable sadya in the open, surrounded by nature – this meal will remain in my mind for years to come.”</p><cite>Aman, eight friends, April 2025</cite></blockquote>
+    <figure class="photo" style="--r: 1.1"><img src="media/fire-640.webp" srcset="media/fire-640.webp 640w, media/fire-1000.webp 1000w" sizes="420px" width="640" height="853" alt="Friends around a glowing grill in a stone courtyard at night" loading="lazy"><figcaption>Barbecue night</figcaption></figure>
+    <div class="painted"><h3>Barbecues and campfires</h3><p>Tell us which evening and we set them up for you, for an extra charge.</p></div>
+  </section>
+
+  <section class="paint" id="outside" aria-labelledby="t-out">
+    <header class="sign">
+      <h2 id="t-out">Outside</h2>
+      <p>Five acres of plantation with streams running through it, about 1,040 metres up in the Western Ghats. Walk it, trek past it, look for birds, or lie back and count stars.</p>
+    </header>
+    <figure class="photo film" style="--r: 1.35"><video src="media/loop-stream.mp4" poster="media/loop-stream.webp" width="540" height="810" muted loop playsinline preload="none" aria-label="A stream running over rocks through the trees"></video><figcaption>One of the streams</figcaption></figure>
+    <figure class="photo film" style="--r: .72"><video src="media/loop-track.mp4" poster="media/loop-track.webp" width="720" height="480" muted loop playsinline preload="none" aria-label="Our white Pajero on the hill track, seen from above"></video><figcaption>Our Pajero on the way up</figcaption></figure>
+    <div class="painted"><h3>We drive you the last kilometre</h3><p>Leave your car at the supervised parking spot, with room for cars, vans and even a bus. The track up is a proper off-road ride, and half the fun of arriving.</p></div>
+    <blockquote class="painted"><p>“The off-road path to the property, was definitely scary, but also very exciting.”</p><cite>Lavanya, December 2026</cite></blockquote>
+    <figure class="photo" style="--r: 1.35"><img src="media/viewpoint-640.webp" srcset="media/viewpoint-640.webp 640w, media/viewpoint-1000.webp 1000w" sizes="420px" width="640" height="1138" alt="A green cliff falling away into cloud at Parunthumpara View Point" loading="lazy"><figcaption>Parunthumpara View Point</figcaption></figure>
+    <div class="painted"><h3>What’s nearby</h3><ul class="near"><li>Parunthumpara View Point <b>1.3 <small>km</small></b></li><li>Sathram, quiet trails <b>10 <small>km</small></b></li><li>Thekkady wildlife <b>23 <small>km</small></b></li><li>Gavi forest <b>32 <small>km</small></b></li><li>Vagamon meadows <b>36 <small>km</small></b></li></ul></div>
+    <figure class="photo" style="--r: .8"><img src="media/clear-900.webp" srcset="media/clear-900.webp 900w, media/clear-1600.webp 1600w" sizes="420px" width="900" height="600" alt="Cloud filling the valley below the villa under a blue sky" loading="lazy"><figcaption>Cloud below, sky above</figcaption></figure>
+    <figure class="photo" style="--r: 1.3"><img src="media/cardamom-560.webp" srcset="media/cardamom-560.webp 560w, media/cardamom-900.webp 900w" sizes="420px" width="560" height="996" alt="Cardamom plants in dappled light" loading="lazy"><figcaption>Cardamom</figcaption></figure>
+    <blockquote class="painted"><p>“Pradeep took us trekking through hills fragrant with lemongrass.”</p><cite>Devanjan, December 2026</cite></blockquote>
+    <figure class="photo" style="--r: .8"><img src="media/gate-900.webp" srcset="media/gate-900.webp 900w, media/gate-1600.webp 1600w" sizes="420px" width="900" height="600" alt="The loft’s gable above the garden wall, golden hills behind" loading="lazy"><figcaption>Coming in from the road</figcaption></figure>
+    <figure class="photo film" style="--r: 1.3"><video src="media/loop-mist.mp4" poster="media/loop-mist.webp" width="540" height="810" muted loop playsinline preload="none" aria-label="A cloud drifting past the loft and over the trees"></video><figcaption>A cloud passing the loft</figcaption></figure>
+    <figure class="photo" style="--r: .8"><img src="media/dawn-900.webp" srcset="media/dawn-900.webp 900w, media/dawn-1600.webp 1600w" sizes="420px" width="900" height="600" alt="First light over folded green hills" loading="lazy"><figcaption>First light</figcaption></figure>
+  </section>
+
+  <section class="paint" id="dates" aria-labelledby="t-dates">
+    <header class="sign">
+      <h2 id="t-dates">Pick a weekend</h2>
+      <p>Send us your dates on WhatsApp. There is nothing to pay now, and we usually reply within the hour.</p>
+      <a class="btn" href="#book" data-book>Open the calendar</a>
+    </header>
+    <div class="board" data-board hidden><h3>Coming weekends</h3><div class="weekends"></div></div>
+    <div class="painted"><h3>One price for everyone</h3><p>₹32,990 a night for the whole villa. Friday, Saturday and Sunday nights are ₹35,990.</p></div>
+    <figure class="photo" style="--r: 1.25"><img src="media/deck-chair-700.webp" srcset="media/deck-chair-700.webp 700w, media/deck-chair-1100.webp 1100w" sizes="420px" width="700" height="933" alt="An empty chair on the balcony above a valley full of cloud" loading="lazy"><figcaption>This seat is free</figcaption></figure>
+    <blockquote class="painted"><p>“If we could change one thing, it would be to have booked one more night!”</p><cite>Mathen, ten adults and five children, May 2025</cite></blockquote>
+    <div class="painted"><h3>Arriving and leaving</h3><p>Check in from 2 pm to 8 pm, check out by 11 am. We send the exact pickup point once you book.</p></div>
+    <div class="painted"><h3>Room for 16</h3><p>In beds and on mattresses we set up before you arrive. There is Wi-Fi, and hot water in every bathroom.</p></div>
+    <figure class="photo" style="--r: 1.2"><img src="media/dusk-tall-788.webp" width="788" height="1704" alt="The villa at dusk, windows glowing under orange clouds" loading="lazy"><figcaption>Welcome lights</figcaption></figure>
+    <div class="painted"><h3>Good to know</h3><p>Evenings are cool up here, so bring something warm. The two ground-floor bedrooms are reached by outside steps. Tell us if stairs are hard for anyone and we will plan the rooms.</p></div>
+    <div class="painted"><h3>Pets, offsites, parties</h3><p>Bring up to two pets. Company offsites, celebrations and shoots are all possible, just tell us what you have in mind.</p></div>
+    <div class="board"><h3>Talk to us</h3><ul class="links"><li><a href="https://wa.me/919353310139" target="_blank" rel="noopener">WhatsApp +91 93533 10139</a></li><li><a href="tel:+917025357700">+91 70253 57700</a></li><li><a href="tel:+918590931445">+91 85909 31445</a></li><li><a href="tel:+16172568515">+1 617 256 8515</a></li><li><a href="mailto:sierratrailsindia@gmail.com" style="overflow-wrap: anywhere">sierratrailsindia@gmail.com</a></li></ul></div>
+    <div class="painted"><h3>A family project that grew</h3><p>Sierra Trails began as our family’s passion project, and we look after every stay ourselves. We are affiliated to Kerala Tourism.</p></div>
+    <figure class="photo" style="--r: .78"><img src="media/track-800.webp" srcset="media/track-800.webp 800w, media/track-1400.webp 1400w" sizes="420px" width="800" height="533" alt="The hill track winding up through forest and grass" loading="lazy"><figcaption>The way home</figcaption></figure>
+    <details class="painted"><summary>House rules</summary><p>The pool is open from 7 am to 10 pm and the kitchen takes orders until 9 pm. You are welcome to bring your own food, though our staff can’t prepare it for you. Smoking is fine outdoors.</p></details>
+    <div class="painted"><ul class="links"><li><a href="https://www.instagram.com/sierratrailsindia" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.airbnb.com/h/sierratrails" target="_blank" rel="noopener">Airbnb</a></li><li><a href="https://sierratrails.in/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></li></ul><button type="button" class="plain" data-page>Read this as an ordinary page</button><p>Prototype for review. Photos are from the current website and listing.</p></div>
+  </section>
+</main>
+
+<section id="book" aria-labelledby="t-book">
+  <h2 id="t-book">See which dates are free</h2>
+  <div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://wa.me/919353310139" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p></div>
+</section>
+
+<nav class="card" aria-label="Walls and dates">
+  <div class="chips">
+    <a href="#home" style="--paint: #8ab7f9; --ink: #0c1733">Sierra Trails</a>
+    <a href="#pool" style="--paint: #22b3af; --ink: #03211f">Pool</a>
+    <a href="#upstairs" style="--paint: #f3b833; --ink: #2b1804">Upstairs</a>
+    <a href="#downstairs" style="--paint: #dc7630; --ink: #260c02">Downstairs</a>
+    <a href="#kitchen" style="--paint: #a3271b; --ink: #fff1e2">Kitchen</a>
+    <a href="#outside" style="--paint: #93b83a; --ink: #131f03">Outside</a>
+    <a href="#dates" style="--paint: #1b2247; --ink: #eef1ff">Dates</a>
+  </div>
+  <a class="take" href="#book" data-book><span>See free dates</span><small data-plan></small></a>
+</nav>
+
+<dialog class="close-up" aria-label="Photos">
+  <button type="button" class="round shut" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="reel" tabindex="0" role="group" aria-label="Photos on this wall"></div>
+  <div class="bar">
+    <button type="button" class="round" data-turn="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <button type="button" class="btn" data-dates>See free dates</button>
+    <button type="button" class="round" data-turn="1" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+  </div>
+</dialog>
+
+<dialog class="rooms" aria-labelledby="t-rooms">
+  <header><h2 id="t-rooms">Look around the house</h2><button type="button" class="round" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="tour"></div>
+</dialog>
+
+<footer>Prototype for review. Photos are from the current website and listing. You can also find us on <a href="https://www.airbnb.com/h/sierratrails">Airbnb</a>.</footer>
+
+<script type="module">
+import { mountBooking } from './shared/booking.js';
+import { loadMenu } from './shared/menu.js';
+import { snapshot } from './shared/snapshot.js';
+import { rooms } from './shared/rooms.js';
+import { mountTour } from './shared/tour.js';
+import { quote, rates, rupees } from './shared/villa.js';
+
+const $ = (selector, within = document) => within.querySelector(selector);
+const $$ = (selector, within = document) => [...within.querySelectorAll(selector)];
+const clamp = (low, value, high) => Math.min(high, Math.max(low, value));
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wall = $('#wall');
+
+// ---- the menu goes up on the kitchen wall ----
+
+const NAMES = { veg: 'Vegetarian', egg: 'With egg', meat: 'With meat' };
+const node = (tag, className, text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
+
+function letter({ group, dishes }) {
+  const board = node('div', 'painted dishes');
+  const list = document.createElement('ul');
+  for (const { dish, kind } of dishes) {
+    const line = document.createElement('li');
+    const mark = node('i', `mark ${kind}`);
+    mark.setAttribute('role', 'img');
+    mark.setAttribute('aria-label', NAMES[kind]);
+    line.append(mark, dish);
+    list.append(line);
+  }
+  board.append(node('h3', '', group), list);
+  return board;
+}
+
+try {
+  const boards = (await loadMenu()).map(letter);
+  const others = $$('#kitchen > :not(header)');
+  // Photos and quotes hang between the lists.
+  $('#kitchen').append(...boards.flatMap((board, i) => (others[i] ? [board, others[i]] : [board])));
+} catch (error) {
+  console.error('The menu could not be read', error);
+}
+
+// ---- photos open up close ----
+
+for (const figure of $$('.photo')) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  const picture = $('img, video', figure);
+  button.append(picture);
+  if (picture.tagName === 'VIDEO') {
+    button.setAttribute('aria-label', `${picture.getAttribute('aria-label')}, short film`);
+    picture.removeAttribute('aria-label');
+  }
+  figure.prepend(button);
+}
+
+const closeUp = $('.close-up');
+const reel = $('.reel');
+const [back, next] = $$('[data-turn]', closeUp);
+
+function slide(figure) {
+  const copy = document.createElement('figure');
+  const print = node('div', 'print');
+  const picture = $('img, video', figure).cloneNode();
+  picture.removeAttribute('style');
+  picture.removeAttribute('loading');
+  picture.sizes = 'min(92vw, 1500px)';
+  if (picture.tagName === 'VIDEO') Object.assign(picture, { controls: true, muted: true });
+  print.append(picture);
+  const words = $('figcaption', figure).textContent;
+  const caption = document.createElement('figcaption');
+  caption.append(node('b', '', words));
+  const room = roomOf(picture);
+  if (room) {
+    const find = Object.assign(node('button', 'plain', 'Find it in the house'), { type: 'button' });
+    find.dataset.find = room.id;
+    caption.append(`${room.name}, ${room.where.toLowerCase()}`, find);
+  }
+  copy.append(print, caption);
+  return copy;
+}
+
+// Which room a photo shows, from the list behind the house tour.
+const roomOf = (picture) => rooms.find((room) => room.photos.flat().some(({ small }) => small === picture.getAttribute('src')));
+
+const shown = () => Math.round(reel.scrollLeft / reel.clientWidth);
+function settle() {
+  back.disabled = shown() <= 0;
+  next.disabled = shown() >= reel.children.length - 1;
+  for (const film of $$('video', reel)) {
+    if (film.closest('figure') !== reel.children[shown()]) film.pause();
+    else if (film.paused && !calm) film.play().catch(() => {});
+  }
+}
+function open(figure) {
+  const section = figure.closest('section');
+  const photos = $$('.photo', section);
+  const at = photos.indexOf(figure);
+  const small = $('img, video', figure);
+  const put = () => {
+    closeUp.style.setProperty('--paint', getComputedStyle(section).getPropertyValue('--paint'));
+    closeUp.style.setProperty('--ink', getComputedStyle(section).getPropertyValue('--ink'));
+    reel.replaceChildren(...photos.map(slide));
+    closeUp.showModal();
+    reel.scrollLeft = at * reel.clientWidth;
+    settle();
+    return $('img, video', reel.children[at]);
+  };
+  if (calm || !document.startViewTransition) return put();
+  small.style.viewTransitionName = 'photo';
+  let large;
+  const change = document.startViewTransition(() => {
+    small.style.viewTransitionName = '';
+    large = put();
+    large.style.viewTransitionName = 'photo';
+  });
+  change.finished.finally(() => (large.style.viewTransitionName = ''));
+}
+const turn = (way) => reel.scrollTo({ left: (shown() + way) * reel.clientWidth, behavior: calm ? 'instant' : 'smooth' });
+reel.addEventListener('scroll', settle, { passive: true });
+closeUp.addEventListener('keydown', (event) => {
+  const way = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!way || event.target.closest('video')) return;
+  event.preventDefault();
+  turn(way);
+});
+closeUp.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (button?.dataset.turn) turn(Number(button.dataset.turn));
+  else if (button?.matches('.shut') || event.target.matches('.print, .reel figure')) closeUp.close();
+  else if (button?.dataset.find) {
+    closeUp.close();
+    look(button.dataset.find);
+  } else if (button?.matches('[data-dates]')) {
+    closeUp.close();
+    booking.open();
+  }
+});
+closeUp.addEventListener('close', () => reel.replaceChildren());
+
+const house = $('.rooms');
+function look(room) {
+  house.showModal();
+  if (!$('.plan', house)) mountTour($('.tour', house));
+  if (room) $(`.plan [data-room="${room}"]`, house).click();
+}
+$('header button', house).addEventListener('click', () => house.close());
+
+// ---- dates and prices ----
+
+const calendar = $('#calendar');
+const booking = mountBooking(calendar, snapshot);
+let people = booking.guests;
+
+function price() {
+  $('[data-many]').textContent = people;
+  const [fewer, more] = $$('.step button');
+  fewer.disabled = people <= 2;
+  more.disabled = people >= 16;
+  $('[data-each]').textContent = `${rupees(rates.weekend / people)} each a night at the weekend, ${rupees(rates.weekday / people)} on other nights`;
+  const free = booking.weekends(10).find((w) => w.free);
+  if (free) {
+    const { total, nights } = quote(free.checkIn, free.checkOut);
+    $('[data-weekend-price]').textContent = `${rupees(total / people)} each for ${people} of you, ${nights} nights`;
+  }
+}
+calendar.addEventListener('stay', ({ detail }) => {
+  people = detail.guests;
+  price();
+  const plan = $('[data-plan]');
+  plan.textContent = detail.checkOut ? `${rupees(quote(detail.checkIn, detail.checkOut).total / detail.guests)} each for your dates` : '';
+});
+$('.step').addEventListener('click', (event) => {
+  const by = Number(event.target.closest('button')?.dataset.by ?? 0);
+  if (by) booking.setGuests(clamp(2, people + by, 16));
+});
+const take = ({ checkIn, checkOut }) => {
+  booking.setStay(checkIn, checkOut);
+  booking.open();
+};
+$('[data-take]').addEventListener('click', () => take(booking.weekends(10).find((w) => w.free)));
+$('.weekends').append(
+  ...booking.weekends(8).map((weekend) => {
+    const row = document.createElement(weekend.free ? 'button' : 'p');
+    row.append(node('span', '', weekend.label), node('span', '', weekend.free ? 'Free' : 'Booked'));
+    if (weekend.free) {
+      row.type = 'button';
+      row.addEventListener('click', () => take(weekend));
+    }
+    return row;
+  }),
+);
+$('[data-board]').hidden = false;
+price();
+
+wall.addEventListener('click', (event) => {
+  const picture = event.target.closest('.photo button');
+  if (picture) open(picture.parentElement);
+  if (event.target.closest('[data-house]')) look();
+});
+
+// ---- the wall itself ----
+
+// Every section is a stretch of wall two columns wide. The stretches repeat sideways and each
+// one repeats up and down, so there is always more wall wherever you drag.
+const sections = $$('.paint', wall);
+const plane = node('div', 'plane');
+const strips = node('div', 'strips');
+strips.setAttribute('aria-hidden', 'true');
+const camera = { x: 0, y: 0, vx: 0, vy: 0, zoom: 1, pull: 0 };
+let tiles = [];
+let glide = null;
+let width = 0; // of the whole pattern
+let stretch = 0; // width of one section
+let view = { w: innerWidth, h: innerHeight };
+
+function hang() {
+  view = { w: innerWidth, h: innerHeight };
+  const gap = view.w < 700 ? 12 : 20;
+  const col = Math.round(clamp(150, view.w < 700 ? (view.w - 62) / 2 : view.w * 0.2, 420));
+  wall.style.setProperty('--col', `${col}px`);
+  wall.style.setProperty('--gap', `${gap}px`);
+  stretch = 2 * (col + gap);
+  width = stretch * sections.length;
+
+  const plans = sections.map((section) => {
+    const [sign, ...rest] = [...section.children].filter((tile) => !tile.hidden);
+    for (const tile of rest) if (tile.matches('.photo')) tile.style.height = '';
+    const columns = [0, 1].map(() => ({ tiles: [], fixed: 0, loose: 0, words: 0 }));
+    for (const tile of rest) {
+      const photo = tile.matches('.photo');
+      const tall = photo ? col * Number(tile.style.getPropertyValue('--r')) : tile.offsetHeight;
+      const breath = tile.matches('.painted') ? gap : 0; // lettering needs air around it
+      // Photos and words are shared out separately, so both columns get some of each.
+      const kind = photo ? 'loose' : 'words';
+      const [a, b] = columns;
+      const column = (a[kind] - b[kind] || a.fixed + a.loose - b.fixed - b.loose) <= 0 ? a : b;
+      column.tiles.push({ tile, photo, tall, breath });
+      column[kind] += tall + breath;
+      column.fixed += (photo ? 0 : tall) + gap + breath;
+    }
+    const high = sign.offsetHeight + gap * 3;
+    // Tall enough that its next repeat always starts off screen.
+    const least = Math.max(view.h * 1.12 + col * 1.3, ...columns.map((c) => high + c.fixed + c.loose * 0.78));
+    const natural = columns.reduce((sum, c) => sum + high + c.fixed + c.loose, 0) / 2;
+    return { sign, high, columns, height: Math.round(Math.max(natural, least)) };
+  });
+
+  tiles = [];
+  const add = (tile, x, y, w, h, height) => tiles.push({ tile, x, y, w, h, height, picture: $('img, video', tile), i: NaN, j: NaN, near: false });
+  plans.forEach(({ sign, high, columns, height }, s) => {
+    const left = s * stretch + gap / 2;
+    const top = -high * 0.5 - ((s * 5) % 7) * height * 0.09;
+    add(sign, left, top + gap, 2 * col + gap, sign.offsetHeight, height);
+    columns.forEach(({ tiles: hung, fixed, loose }, c) => {
+      const scale = loose ? clamp(0.6, (height - high - fixed) / loose, 1.75) : 1;
+      const spare = (height - high - fixed - loose * scale) / hung.length;
+      let y = top + high;
+      for (const { tile, photo, tall, breath } of hung) {
+        const h = photo ? tall * scale : tall;
+        if (photo) tile.style.height = `${h}px`;
+        add(tile, left + c * (col + gap), y + breath / 2 + spare / 2, col, h, height);
+        y += h + gap + breath + spare;
+      }
+    });
+  });
+
+  strips.replaceChildren(
+    ...sections.map((section) => {
+      const strip = document.createElement('i');
+      strip.style.width = `${stretch + 1}px`;
+      strip.style.setProperty('--paint', getComputedStyle(section).getPropertyValue('--paint'));
+      strip.at = NaN;
+      return strip;
+    }),
+  );
+  if (location.hash === '#plan') console.table(plans.map(({ high, columns, height }, s) => [sections[s].id, height, high, ...columns.map((c) => `${Math.round(c.fixed)}+${Math.round(c.loose)} x${((height - high - c.fixed) / c.loose).toFixed(2)}`)]));
+  place();
+}
+
+const middle = ({ x, y, w, h }) => ({ x: x + w / 2, y: y + h / 2 });
+const nearest = (value, from, size) => value + size * Math.round((from - value) / size);
+
+/** Moves the camera's surroundings into place. Cheap, because most tiles stay where they are. */
+function place() {
+  const { x, y } = camera;
+  const zoom = camera.zoom * (1 - camera.pull * 0.09);
+  const lean = calm ? '' : `rotateX(${clamp(-5, camera.vy * -1.1, 5)}deg) rotateY(${clamp(-5, camera.vx * 1.1, 5)}deg) `;
+  plane.style.transform = `${lean}scale(${zoom}) translate3d(${-x}px, ${-y}px, 0)`;
+  strips.style.transform = `${lean}scale(${zoom}) translate3d(${-x}px, 0, 0)`;
+  const reachX = view.w / 2 / zoom;
+  const reachY = view.h / 2 / zoom;
+
+  for (const t of tiles) {
+    const home = middle(t);
+    const i = Math.round((x - home.x) / width);
+    const j = Math.round((y - home.y) / t.height);
+    if (i !== t.i || j !== t.j) {
+      t.i = i;
+      t.j = j;
+      t.tile.style.transform = `translate3d(${t.x + i * width}px, ${t.y + j * t.height}px, 0)`;
+    }
+    const dx = home.x + i * width - x;
+    const dy = home.y + j * t.height - y;
+    const near = Math.abs(dx) < reachX + t.w / 2 + 60 && Math.abs(dy) < reachY + t.h / 2 + 60;
+    if (near !== t.near) {
+      t.near = near;
+      if (t.picture?.tagName === 'VIDEO' && !calm && !held) near ? t.picture.play().catch(() => {}) : t.picture.pause();
+      if (near && t.picture?.loading === 'lazy') t.picture.loading = 'eager';
+    }
+    if (near && t.picture && !calm && !t.tile.matches('.board')) {
+      // The picture drifts inside its frame, like a view through a window.
+      t.picture.style.translate = `${(-dx / reachX) * 0.05 * t.w}px ${(-dy / reachY) * 0.05 * t.h}px`;
+    }
+  }
+  let current = 0;
+  [...strips.children].forEach((strip, s) => {
+    const at = nearest(s * stretch + stretch / 2, x, width) - stretch / 2;
+    if (at !== strip.at) {
+      strip.at = at;
+      strip.style.transform = `translate3d(${at}px, 0, 0)`;
+    }
+    if (x >= at && x < at + stretch) current = s;
+  });
+  mark(current);
+}
+
+let marked = -1;
+function mark(current) {
+  if (current === marked) return;
+  marked = current;
+  const links = $$('.chips a');
+  links.forEach((link, i) => (i === current ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+  const row = links[0].parentElement;
+  const link = links[current];
+  if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: link.offsetLeft - row.offsetLeft - (row.clientWidth - link.offsetWidth) / 2, behavior: calm ? 'instant' : 'smooth' });
+  $('meta[name=theme-color]').content = getComputedStyle(sections[current]).getPropertyValue('--paint').trim();
+}
+
+let ticking = false;
+let last = 0;
+let held = false;
+let finger = null; // where the mouse or the first finger went down, and where it is now
+
+function tick(now) {
+  const dt = clamp(1, now - last, 40);
+  last = now;
+  const dragging = wall.classList.contains('held');
+  if (glide) {
+    const t = clamp(0, (now - glide.start) / glide.time, 1);
+    const ease = 1 - (1 - t) ** 4;
+    const x = glide.from.x + (glide.to.x - glide.from.x) * ease;
+    const y = glide.from.y + (glide.to.y - glide.from.y) * ease;
+    camera.vx += ((x - camera.x) / dt - camera.vx) * 0.2;
+    camera.vy += ((y - camera.y) / dt - camera.vy) * 0.2;
+    camera.x = x;
+    camera.y = y;
+    if (t === 1) glide = null;
+  } else if (!dragging) {
+    camera.x += camera.vx * dt;
+    camera.y += camera.vy * dt;
+    const slow = Math.exp(-dt / 330);
+    camera.vx *= slow;
+    camera.vy *= slow;
+  } else {
+    // Velocity fades while a finger rests, so letting go after a pause doesn't fling the wall.
+    camera.vx *= Math.exp(-dt / 90);
+    camera.vy *= Math.exp(-dt / 90);
+  }
+  const speed = Math.hypot(camera.vx, camera.vy);
+  const want = calm ? 0 : clamp(0, (dragging ? 0.55 : 0) + speed * 0.4, 1);
+  camera.pull += (want - camera.pull) * (1 - Math.exp(-dt / 160));
+  place();
+  if (glide || dragging || speed > 0.004 || camera.pull > 0.002) requestAnimationFrame(tick);
+  else {
+    ticking = false;
+    camera.vx = camera.vy = camera.pull = 0;
+    place();
+  }
+}
+function wake() {
+  if (ticking) return;
+  ticking = true;
+  last = performance.now();
+  requestAnimationFrame(tick);
+}
+function goTo(to, time) {
+  if (calm) {
+    Object.assign(camera, to);
+    return place();
+  }
+  const from = { x: camera.x, y: camera.y };
+  const far = Math.hypot(to.x - from.x, to.y - from.y);
+  glide = { from, to, start: performance.now(), time: time ?? clamp(600, 500 + far * 0.5, 1700) };
+  wake();
+}
+/** Glides to the nearest copy of a tile. `lift` leaves room for the paint card on small screens. */
+function goToTile(t) {
+  const { x, y } = middle(t);
+  const lift = view.w < 860 ? 55 : 30;
+  goTo({ x: nearest(x, camera.x, width), y: nearest(y, camera.y, t.height) + lift });
+}
+const goToSection = (id) => goToTile(tiles.find((t) => t.tile.matches(`#${id} > .sign`)));
+
+wall.addEventListener('pointerdown', (event) => {
+  if (!hung() || event.button || finger) return;
+  glide = null;
+  finger = { id: event.pointerId, x: event.clientX, y: event.clientY, from: { x: event.clientX, y: event.clientY }, at: event.timeStamp };
+});
+wall.addEventListener('pointermove', (event) => {
+  if (finger?.id !== event.pointerId) return;
+  const dx = event.clientX - finger.x;
+  const dy = event.clientY - finger.y;
+  if (!wall.classList.contains('held')) {
+    if (Math.hypot(event.clientX - finger.from.x, event.clientY - finger.from.y) < 7) return;
+    wall.classList.add('held');
+    wall.setPointerCapture(event.pointerId);
+    wake();
+  }
+  const zoom = camera.zoom * (1 - camera.pull * 0.09);
+  const dt = Math.max(1, event.timeStamp - finger.at);
+  camera.x -= dx / zoom;
+  camera.y -= dy / zoom;
+  const keep = Math.exp(-dt / 40);
+  camera.vx = camera.vx * keep + (-dx / zoom / dt) * (1 - keep);
+  camera.vy = camera.vy * keep + (-dy / zoom / dt) * (1 - keep);
+  Object.assign(finger, { x: event.clientX, y: event.clientY, at: event.timeStamp });
+});
+const drop = (event) => {
+  if (finger?.id !== event.pointerId) return;
+  finger = null;
+  wall.classList.remove('held');
+};
+wall.addEventListener('pointerup', drop);
+wall.addEventListener('pointercancel', drop);
+wall.addEventListener('dragstart', (event) => event.preventDefault());
+
+/** Steps back to see more wall, for a pinch on a trackpad. */
+function zoomBy(factor) {
+  const least = Math.max(view.w / (width - stretch), ...tiles.map((t) => view.h / (t.height - t.h)));
+  camera.zoom = clamp(Math.min(1, least), camera.zoom * factor, 1);
+  wake();
+}
+wall.addEventListener(
+  'wheel',
+  (event) => {
+    if (!hung()) return;
+    event.preventDefault();
+    glide = null;
+    if (event.ctrlKey) return zoomBy(Math.exp(-event.deltaY * 0.01));
+    const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? view.h : 1;
+    const [x, y] = event.shiftKey && !event.deltaX ? [event.deltaY, 0] : [event.deltaX, event.deltaY];
+    camera.vx = clamp(-4, camera.vx + (x * unit) / 330, 4);
+    camera.vy = clamp(-4, camera.vy + (y * unit) / 330, 4);
+    wake();
+  },
+  { passive: false },
+);
+document.addEventListener('keydown', (event) => {
+  const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+  if (!step || !hung() || $('dialog[open]') || event.target.closest('input, .card')) return;
+  event.preventDefault();
+  const from = glide?.to ?? camera;
+  goTo({ x: from.x + (step[0] * stretch) / 2, y: from.y + step[1] * view.h * 0.4 }, 500);
+});
+wall.addEventListener('focusin', (event) => {
+  if (!hung() || !event.target.matches(':focus-visible')) return;
+  const t = tiles.find(({ tile }) => tile.contains(event.target));
+  if (t) goToTile(t);
+});
+$('.chips').addEventListener('click', (event) => {
+  const link = event.target.closest('a');
+  if (!link || !hung()) return;
+  event.preventDefault();
+  goToSection(link.hash.slice(1));
+});
+
+// ---- wall or ordinary page ----
+
+const root = document.documentElement;
+const hung = () => root.classList.contains('hung');
+function unhang() {
+  root.classList.remove('hung');
+  wall.append(...sections);
+  plane.remove();
+  strips.remove();
+  for (const { tile, picture } of tiles) {
+    tile.style.transform = tile.style.height = '';
+    if (picture) picture.style.translate = '';
+  }
+  calendar.dispatchEvent(new Event('scroll'));
+  scrollTo(0, 0);
+  $('h1').tabIndex = -1;
+  $('h1').focus();
+}
+for (const button of $$('[data-page]')) button.addEventListener('click', unhang);
+
+plane.append(...sections);
+wall.append(strips, plane);
+hang();
+const start = tiles[0];
+Object.assign(camera, middle(start));
+camera.y += view.w < 860 ? 55 : 10;
+place();
+wall.classList.add('ready');
+$('.first').classList.remove('first');
+
+// The opening: the photos are dealt out from behind the headline.
+if (!calm) {
+  for (const t of tiles) {
+    if (!t.near || t === start) continue;
+    if (t.tile.matches('.painted, .sign')) {
+      t.tile.animate({ opacity: [0, 1] }, { duration: 500, delay: 700, fill: 'backwards' });
+      continue;
+    }
+    const { x, y } = middle(t);
+    const dx = camera.x - (x + t.i * width);
+    const dy = camera.y - (y + t.j * t.height);
+    t.tile.animate(
+      [
+        { translate: `${dx}px ${dy}px`, rotate: `${((x * 7 + y * 3) % 50) - 25}deg`, scale: 0.35, opacity: 0 },
+        { opacity: 1, offset: 0.25 },
+        { translate: '0 0', rotate: '0deg', scale: 1, opacity: 1 },
+      ],
+      { duration: 1150, delay: 80 + Math.hypot(dx, dy) * 0.35, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' },
+    );
+  }
+}
+document.fonts.ready.then(() => hung() && hang());
+
+let resized = 0;
+addEventListener('resize', () => {
+  clearTimeout(resized);
+  resized = setTimeout(() => {
+    if (!hung()) return;
+    const at = camera.x / width;
+    hang();
+    camera.x = at * width;
+    place();
+  }, 120);
+});
+</script>
+</body>
+</html>
