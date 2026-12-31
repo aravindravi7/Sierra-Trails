@@ -62,7 +62,7 @@ cite { display: block; font-style: normal; font-size: 15px; margin-top: 14px; op
 .shade { position: absolute; inset: 0 0 auto; height: 100svh; background: linear-gradient(180deg, rgb(5 16 11 / .5), rgb(5 16 11 / 0) 22%), linear-gradient(24deg, rgb(5 16 11 / .86), rgb(5 16 11 / .1) 58%) }
 .say { position: relative; padding: 40px var(--edge); max-width: 1000px }
 .shade + .say { min-height: 100svh; display: grid; align-content: end; padding-bottom: 48px }
-.say h1 { font-size: clamp(50px, 8.6vw, 138px); max-width: 5.05em }
+.say h1 { font-size: clamp(50px, min(8.6vw, 16.4vh), 138px); max-width: 5.05em }
 .say h2 { font-size: clamp(42px, 6.4vw, 98px); max-width: 5.95em }
 .say p { max-width: 26em; margin-top: 20px; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.48 }
 .say blockquote p { font-size: clamp(28px, 3.7vw, 56px); line-height: 1.08; font-weight: 560; font-stretch: 84%; max-width: 9.3em; text-wrap: balance }
@@ -76,7 +76,7 @@ cite { display: block; font-style: normal; font-size: 15px; margin-top: 14px; op
 .stone { position: absolute; display: grid; justify-items: center; align-content: start; width: var(--w); height: calc(var(--w) * 1.36); color: #14150f; line-height: 1; text-align: center;
   background: linear-gradient(90deg, transparent 90%, rgb(40 44 30 / .2) 90%), linear-gradient(var(--cap) 0 33%, #f3f3e8 33%); border-radius: 50% 50% 3px 3px / 38% 38% 3px 3px }
 .stone::after { content: ''; position: absolute; inset: auto -26% -4px; height: 24%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%233f7a45' d='M0 60C8 40 6 26 0 14c12 9 16 22 18 34 2-16 0-30-6-42 12 12 18 28 19 42 5-14 5-24 2-38 10 14 13 27 11 40 6-12 9-22 8-33 7 13 8 24 5 35 8-10 13-18 15-28 3 12 1 22-3 31 9-6 15-13 19-22 0 11-3 19-8 26 12-8 20-20 25-37 1 14-2 26-8 37 9-7 15-17 18-28 2 11 0 20-4 29 10-8 16-20 18-36 5 13 5 25 1 37 8-8 13-19 15-32 5 13 5 24 2 34 8-9 12-19 13-31 5 11 6 21 3 32 7-9 11-20 11-34 7 14 8 25 5 36 8-9 13-21 14-37 6 14 7 27 4 39 7-8 11-18 12-30 6 11 7 20 4 31 9-10 16-24 18-42 3 16 1 31-5 44 9-7 17-18 22-34-1 14-4 26-10 37z'/%3E%3Cpath fill='%2376b06a' d='M20 60c3-12 2-22-2-32 9 9 12 20 12 32 5-11 6-20 4-31 8 10 10 20 9 31zM206 60c2-13 1-23-4-34 10 9 14 21 14 34 4-10 5-19 3-29 8 9 10 18 9 29zM118 60c2-8 1-15-2-22 7 7 10 14 10 22 3-7 4-13 3-20 6 7 7 13 6 20z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat }
-.stone span { margin-top: calc(var(--w) * .53); font: 700 calc(var(--w) * .105)/1.2 AnekMl, Anek, sans-serif }
+.stone span { margin-top: calc(var(--w) * .535); font: 700 calc(var(--w) * .096)/1.2 AnekMl, Anek, sans-serif }
 .stone b { font-size: calc(var(--w) * .37); font-weight: 780; font-stretch: 84%; font-variant-numeric: tabular-nums }
 .stone i { font: 700 calc(var(--w) * .11)/1 AnekMl, sans-serif }
 .count { --w: clamp(104px, 13.6vw, 206px); right: calc(var(--edge) + 14px); top: calc(100svh - var(--w) * 1.36); z-index: 2 }
@@ -200,6 +200,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top
   .level { padding: 18px var(--edge) 0 }
   .rail { margin-right: 0 }
   .film:not(.scrub) .dusk { aspect-ratio: 4 / 5 }
+  .shade + .say .go { max-width: calc(100% - 150px) } /* room for the milestone */
   .table .wrap, .hosts .wrap, .book header { grid-template-columns: minmax(0, 1fr) }
   .table figure { order: 2 }
   .near ul { grid-template-columns: repeat(2, minmax(0, 1fr)) }
@@ -218,11 +219,19 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top
   .shade { background: linear-gradient(180deg, rgb(5 16 11 / .42), rgb(5 16 11 / 0) 20%), linear-gradient(0deg, rgb(5 16 11 / .92), rgb(5 16 11 / .62) 44%, rgb(5 16 11 / 0) 74%) }
   .count { top: 92px; right: var(--edge) }
   .go .btn { display: none }
-  .go { margin-top: 18px }
+  .shade + .say .go { margin-top: 18px; max-width: none }
   .swim img { height: 188vw; object-position: 50% 0 }
   .quotes, .know dl, footer .wrap { grid-template-columns: minmax(0, 1fr) }
   .near ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 40vw; gap: 26px; margin-inline: calc(-1 * var(--edge)); padding-inline: calc(var(--edge) + 14px); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: calc(var(--edge) + 14px); scrollbar-width: none }
   .near li { scroll-snap-align: start }
+}
+@media (max-width: 760px) and (max-height: 620px) { /* small phones */
+  .say h1 { font-size: min(12vw, 44px) }
+  .count { --w: 76px; top: 82px }
+}
+@media (min-width: 600px) and (max-height: 480px) { /* a phone on its side */
+  .say h1 { font-size: 4.9vw; max-width: none }
+  .count { --w: 76px }
 }
 @media (prefers-reduced-motion: reduce) {
   .lit, .pan, .stage video { transition: none }
