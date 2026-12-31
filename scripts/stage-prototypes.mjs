@@ -19,14 +19,14 @@ async function stage(name) {
   async function add(path) {
     if (done.has(path)) return;
     done.add(path);
-    const source = path.startsWith('calendar/')
+    const source = /^(calendar|menu)\//.test(path)
       ? join(ROOT, 'src', 'lib', path)
       : join(ROOT, 'prototypes', path === 'index.html' ? `${name}.html` : path);
     const target = join(OUT, name, path);
     await mkdir(dirname(target), { recursive: true });
     if (!/\.(html|css|js)$/.test(path)) return copyFile(source, target);
 
-    const text = (await readFile(source, 'utf8')).replaceAll('../../src/lib/calendar/', '../calendar/');
+    const text = (await readFile(source, 'utf8')).replaceAll('../../src/lib/', '../');
     await writeFile(target, text);
     for (const link of linksIn(text, path)) await add(link);
   }
