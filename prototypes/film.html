@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sierra Trails film site</title>
+<meta name="claude:search" content="Home page prototype for Sierra Trails, a private pool villa in the hills of Kerala. Scrolling plays a drone film of the last off-road kilometre while a painted milestone counts down to zero. Visitors tap a floor of the house to light it up, see how far the sights are and choose dates on a live-looking calendar. Dark fern green with pool turquoise; also called the last kilometre or the drone version.">
+<meta name="description" content="A private five-bedroom villa with an infinity pool on five acres at Parunthumpara, Idukki, Kerala. For groups of up to 16. See free dates and prices.">
+<link rel="icon" href="media/icon.png">
+<meta name="theme-color" content="#0b1711">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/booking.css">
+<style>
+@font-face { font-family: Anek; src: url(fonts/anek-latin.woff2) format('woff2'); font-weight: 400 800; font-stretch: 75% 100%; font-display: swap }
+@font-face { font-family: AnekMl; src: url(fonts/anek-malayalam.woff2) format('woff2'); font-weight: 700; font-display: swap }
+
+/* Stand-ins scaled to the same width, so lines don't jump when the real font arrives. */
+@font-face { font-family: 'Head stand-in'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 71% }
+@font-face { font-family: 'Text stand-in'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); size-adjust: 94% }
+
+:root {
+  color-scheme: only light;
+  --night: #0b1711; --fern: #17301f; --mist: #e4ebe2; --paper: #f4f7f1; --ink: #0f1f17;
+  --pool: #3fd0cf; --cap: #f28a1c;
+  --edge: clamp(18px, 4.6vw, 72px);
+  --bk-paper: #f4f7f1; --bk-ink: #0f1f17; --bk-accent: #0a6a6c; --bk-on: #fff; --bk-round: 10px;
+}
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 76px; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--night); color: var(--ink); font: 400 17px/1.55 Anek, 'Text stand-in', system-ui, sans-serif; overflow-x: clip }
+img, video { display: block; max-width: 100%; height: auto }
+h1, h2, h3, p, figure, blockquote, ul, dl, dd { margin: 0 }
+ul { padding: 0; list-style: none }
+h1, h2 { font-family: Anek, 'Head stand-in', sans-serif; font-weight: 720; font-stretch: 78%; line-height: .94; letter-spacing: -.012em; text-wrap: balance }
+h2 { font-size: clamp(38px, 5.6vw, 76px) }
+h3 { font-size: 21px; line-height: 1.2; font-weight: 680; font-stretch: 90% }
+a { color: inherit; text-underline-offset: 4px }
+:focus-visible { outline: 3px solid var(--pool); outline-offset: 3px }
+.wrap { width: min(1280px, 100% - 2 * var(--edge)); margin-inline: auto }
+.btn { display: inline-grid; place-items: center; min-height: 52px; padding: 6px 24px; border-radius: 10px; background: var(--pool); color: #04211f; font-weight: 680; text-decoration: none }
+.btn:hover { background: #7be3e1 }
+.lead { max-width: 56ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5 }
+cite { display: block; font-style: normal; font-size: 15px; margin-top: 14px; opacity: .8 }
+
+/* top bar */
+.top { position: fixed; inset: 0 0 auto; z-index: 15; display: flex; align-items: center; gap: 26px; padding: 10px var(--edge); color: #fff; transition: background-color .3s }
+.top.solid { background: var(--night) }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 24px; font-weight: 720; font-stretch: 78%; text-decoration: none; min-height: 48px }
+.brand img { width: 54px; height: auto }
+.top nav a { display: inline-grid; place-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-weight: 560 }
+.top nav a:hover { text-decoration: underline; text-decoration-thickness: 2px }
+.top .btn { min-height: 46px; padding-inline: 20px }
+.menu { display: none }
+
+/* the film */
+.film { position: relative; background: var(--night); color: #fff }
+.stage { position: relative; overflow: clip }
+.poster img, .stage video, .dusk img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.poster { position: absolute; inset: 0 0 auto; height: 100svh }
+.stage video { opacity: 0; transition: opacity .5s }
+.stage video.ready { opacity: 1 }
+.shade { position: absolute; inset: 0 0 auto; height: 100svh; background: linear-gradient(180deg, rgb(5 16 11 / .5), rgb(5 16 11 / 0) 22%), linear-gradient(24deg, rgb(5 16 11 / .86), rgb(5 16 11 / .1) 58%) }
+.say { position: relative; padding: 40px var(--edge); max-width: 1000px }
+.shade + .say { min-height: 100svh; display: grid; align-content: end; padding-bottom: 48px }
+.say h1 { font-size: clamp(50px, 8.6vw, 138px); max-width: 5.05em }
+.say h2 { font-size: clamp(42px, 6.4vw, 98px); max-width: 5.95em }
+.say p { max-width: 26em; margin-top: 20px; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.48 }
+.say blockquote p { font-size: clamp(28px, 3.7vw, 56px); line-height: 1.08; font-weight: 560; font-stretch: 84%; max-width: 9.3em; text-wrap: balance }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px }
+.go span { font-weight: 560 }
+.dusk { position: relative; aspect-ratio: 3 / 2 }
+.dusk::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(5 12 14 / .74), rgb(5 12 14 / 0) 46%) }
+.dusk p { position: absolute; z-index: 1; left: var(--edge); bottom: 40px; font-size: clamp(36px, 5.6vw, 86px); font-weight: 720; font-stretch: 78%; line-height: .96; max-width: 5.95em; text-wrap: balance }
+
+/* the milestone: orange is the colour Indian road signs use for village roads */
+.stone { position: absolute; display: grid; justify-items: center; align-content: start; width: var(--w); height: calc(var(--w) * 1.36); color: #14150f; line-height: 1; text-align: center;
+  background: linear-gradient(90deg, transparent 90%, rgb(40 44 30 / .2) 90%), linear-gradient(var(--cap) 0 33%, #f3f3e8 33%); border-radius: 50% 50% 3px 3px / 38% 38% 3px 3px }
+.stone::after { content: ''; position: absolute; inset: auto -26% -4px; height: 24%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%233f7a45' d='M0 60C8 40 6 26 0 14c12 9 16 22 18 34 2-16 0-30-6-42 12 12 18 28 19 42 5-14 5-24 2-38 10 14 13 27 11 40 6-12 9-22 8-33 7 13 8 24 5 35 8-10 13-18 15-28 3 12 1 22-3 31 9-6 15-13 19-22 0 11-3 19-8 26 12-8 20-20 25-37 1 14-2 26-8 37 9-7 15-17 18-28 2 11 0 20-4 29 10-8 16-20 18-36 5 13 5 25 1 37 8-8 13-19 15-32 5 13 5 24 2 34 8-9 12-19 13-31 5 11 6 21 3 32 7-9 11-20 11-34 7 14 8 25 5 36 8-9 13-21 14-37 6 14 7 27 4 39 7-8 11-18 12-30 6 11 7 20 4 31 9-10 16-24 18-42 3 16 1 31-5 44 9-7 17-18 22-34-1 14-4 26-10 37z'/%3E%3Cpath fill='%2376b06a' d='M20 60c3-12 2-22-2-32 9 9 12 20 12 32 5-11 6-20 4-31 8 10 10 20 9 31zM206 60c2-13 1-23-4-34 10 9 14 21 14 34 4-10 5-19 3-29 8 9 10 18 9 29zM118 60c2-8 1-15-2-22 7 7 10 14 10 22 3-7 4-13 3-20 6 7 7 13 6 20z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat }
+.stone span { margin-top: calc(var(--w) * .53); font: 700 calc(var(--w) * .105)/1.2 AnekMl, Anek, sans-serif }
+.stone b { font-size: calc(var(--w) * .37); font-weight: 780; font-stretch: 84%; font-variant-numeric: tabular-nums }
+.stone i { font: 700 calc(var(--w) * .11)/1 AnekMl, sans-serif }
+.count { --w: clamp(104px, 13.6vw, 206px); right: calc(var(--edge) + 14px); top: calc(100svh - var(--w) * 1.36); z-index: 2 }
+
+.scrub { height: 460vh }
+.scrub .stage { position: sticky; top: 0; height: 100vh; height: 100lvh }
+.scrub .poster, .scrub .shade, .scrub .dusk { inset: 0; height: 100%; aspect-ratio: auto; position: absolute }
+.scrub .say { position: absolute; left: 0; bottom: calc(100lvh - 100svh); padding: 0 var(--edge) 48px; min-height: 0; visibility: hidden }
+.scrub .shade + .say { min-height: 0; visibility: visible }
+.scrub .dusk { clip-path: polygon(0 100%, 0 100%); z-index: 3 }
+.scrub .dusk p { bottom: calc(100lvh - 100svh + 48px) }
+
+/* the house */
+.house { padding-block: clamp(72px, 9vw, 140px) 0; color: #eaf1ea; background: var(--night) }
+.house .lead { margin-top: 20px; color: #bccabd }
+.tour { display: grid; grid-template-columns: minmax(0, 1.66fr) minmax(320px, 1fr); gap: 0 clamp(24px, 3.4vw, 56px); padding-right: var(--edge); margin-top: clamp(32px, 4vw, 56px); align-items: start }
+.estate { position: relative; overflow: hidden; border-radius: 0 14px 14px 0; background: #13221a }
+.pan { position: relative }
+.pan > img:first-child { width: 100%; height: auto }
+.pan svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.lit { position: absolute; left: calc(var(--x) / 1900 * 100%); top: calc(var(--y) / 980 * 100%); width: calc(var(--w) / 1900 * 100%); opacity: 0; transition: opacity .25s; pointer-events: none }
+.hit { fill: transparent; stroke: transparent; stroke-width: 5; stroke-linejoin: round; cursor: pointer }
+.hit:hover { stroke: rgb(255 255 255 / .8) }
+.lit.on { opacity: 1; animation: lamp .5s }
+@keyframes lamp { 0% { opacity: 0 } 16% { opacity: .75 } 28% { opacity: .2 } 100% { opacity: 1 } }
+.floors { display: grid; border-top: 1.5px solid #35493c }
+.floors button { min-height: 58px; padding: 8px 0; text-align: left; font: inherit; font-size: clamp(26px, 2.5vw, 36px); line-height: 1.1; font-weight: 640; font-stretch: 80%; color: #8fa695; background: none; border: 0; border-bottom: 1.5px solid #35493c; cursor: pointer }
+.floors button:hover { color: #fff }
+.floors [aria-selected=true] { color: var(--pool) }
+.level { padding-top: 20px }
+.level ul { margin-top: 14px }
+.level li { padding: 9px 0; border-bottom: 1px solid #24372b; line-height: 1.4 }
+.level li b { font-weight: 640 }
+.rail { grid-column: 1 / -1; margin: clamp(24px, 3vw, 40px) calc(-1 * var(--edge)) 0 0; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 var(--edge) 6px; scroll-padding-inline: var(--edge); scrollbar-width: thin; scrollbar-color: #44604e transparent }
+.rail figure { flex: none; scroll-snap-align: start }
+.rail img { height: clamp(260px, 32vw, 430px); width: auto; border-radius: 10px; background: #13221a }
+.rail figcaption { margin-top: 8px; font-size: 15px; color: #bccabd }
+.arrows { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 14px; padding-inline: var(--edge) }
+.near .arrows { padding-inline: 0 }
+.arrows[hidden] { display: none }
+.arrows button { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgb(255 255 255 / .13); color: #fff; cursor: pointer }
+.arrows button:hover { background: rgb(255 255 255 / .24) }
+.arrows button:disabled { opacity: .35; cursor: default }
+[hidden] { display: none !important }
+
+/* the pool */
+.swim { position: relative; margin-top: clamp(64px, 8vw, 120px); color: #fff; background: #04090a }
+.swim img { width: 100%; height: min(100svh, 66vw); min-height: 560px; object-fit: cover; object-position: 50% 78% }
+.swim div { position: absolute; left: var(--edge); right: var(--edge); top: clamp(32px, 8vw, 116px); max-width: 620px }
+.swim p { margin-top: 16px; font-size: clamp(17px, 1.45vw, 20px); max-width: 40ch }
+
+/* food and evenings */
+.table { background: var(--mist); padding-block: clamp(72px, 9vw, 140px) }
+.table .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 88px) }
+.table figure { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px }
+.table img { border-radius: 10px; width: 100%; height: 100%; object-fit: cover }
+.table img + img { height: 78%; align-self: end }
+.table .lead { margin-top: 22px }
+.table blockquote { margin-top: 34px; padding-top: 26px; border-top: 1.5px solid #b9c8ba }
+.table blockquote p { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.22; font-weight: 560; font-stretch: 88%; text-wrap: pretty }
+.fun { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px }
+.fun li { padding: 7px 14px; border-radius: 99px; background: #fff; font-weight: 560; font-size: 16px }
+
+/* distances */
+.near { background: linear-gradient(#2f6a41, #285c38); color: #fff; padding-top: clamp(64px, 8vw, 120px); overflow: clip }
+.near ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); margin-top: clamp(36px, 4vw, 60px); padding-bottom: clamp(56px, 6vw, 88px) }
+.near li { display: grid; align-content: start; gap: 6px }
+.near .stone { position: relative; --w: min(100%, 168px); width: 100%; max-width: 168px; height: auto; aspect-ratio: 1 / 1.36; margin-bottom: 22px; container-type: inline-size }
+.near .stone::after { filter: brightness(1.35) }
+.near .stone span { margin-top: 56cqw; font: 720 13.5cqw/1 Anek, sans-serif; font-stretch: 78% }
+.near .stone b { font-size: 34cqw; margin-top: 3cqw }
+.near .stone i { font: 640 11cqw/1 Anek, sans-serif; margin-top: 1cqw }
+.near p { color: #e6f3e6; font-size: 17px; line-height: 1.42; max-width: 24ch }
+
+/* guests */
+.guests { background: var(--paper); padding-block: clamp(72px, 9vw, 140px) }
+.score { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 48px }
+.score p { max-width: 44ch }
+.quotes { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: clamp(24px, 3.4vw, 56px); margin-top: clamp(36px, 4.6vw, 72px) }
+.quotes p { font-size: 20px; line-height: 1.38; text-wrap: pretty }
+.quotes blockquote:first-child p { font-size: clamp(28px, 3.1vw, 46px); line-height: 1.08; font-weight: 640; font-stretch: 82% }
+
+/* good to know */
+.know { background: var(--fern); color: #e6efe6; padding-block: clamp(72px, 9vw, 140px) }
+.know dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 52px); margin-top: clamp(32px, 4vw, 60px) }
+.know dt { font-size: 24px; line-height: 1.15; font-weight: 680; font-stretch: 84%; margin-bottom: 8px }
+.know dd { color: #c3d3c5 }
+
+/* hosts */
+.hosts { background: var(--mist) }
+.hosts .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 88px); align-items: center; padding-block: clamp(64px, 8vw, 120px) }
+.hosts img { width: 100%; height: auto; border-radius: 10px }
+.hosts p + p { margin-top: 14px }
+
+/* booking */
+.book { background: var(--paper); padding-block: clamp(72px, 9vw, 140px) }
+.book header { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px clamp(28px, 5vw, 88px); align-items: end; margin-bottom: clamp(32px, 4vw, 60px) }
+.book blockquote p { font-size: 19px; line-height: 1.4 }
+
+footer { background: var(--night); color: #cfdcd0; padding-block: clamp(56px, 6vw, 96px) 40px }
+footer .wrap { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 72px) }
+footer img { width: 128px; height: auto }
+footer h3 { color: #fff; margin-bottom: 8px }
+footer li { padding: 3px 0 }
+footer a { display: inline-block; padding: 4px 0 }
+footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top: 20px; border-top: 1px solid #26392d }
+
+@media (max-width: 1000px) {
+  .top nav { display: none }
+  .menu { display: inline-grid; place-items: center; min-height: 44px; padding: 0 14px; font: inherit; font-weight: 620; color: inherit; background: rgb(5 16 11 / .5); border: 0; border-radius: 10px; cursor: pointer }
+  #menu { position: fixed; inset: 0 0 auto; width: 100%; margin: 0; border: 0; padding: 16px var(--edge) 24px; background: var(--night); color: #fff }
+  #menu a { display: block; padding: 11px 0; font-size: 28px; line-height: 1.1; font-weight: 640; font-stretch: 80%; text-decoration: none; border-bottom: 1px solid #26392d }
+  #menu button { float: right; width: 44px; height: 44px; font: inherit; font-size: 17px; color: inherit; background: none; border: 0 }
+  .tour { grid-template-columns: minmax(0, 1fr); padding-right: 0; gap: 0 }
+  .estate { border-radius: 0; aspect-ratio: 4 / 3 }
+  .pan { width: 145.4%; transition: translate .7s cubic-bezier(.3, .7, .2, 1); translate: -31.2% 0 }
+  [data-floor=pool] .pan { translate: 0 0 }
+  .floors { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 4px; border: 0; padding: 8px var(--edge) 0 }
+  .floors button { font-size: 20px; border: 0; min-height: 52px; box-shadow: inset 0 -2px #35493c }
+  .floors [aria-selected=true] { box-shadow: inset 0 -3px var(--pool) }
+  .level { padding: 18px var(--edge) 0 }
+  .rail { margin-right: 0 }
+  .film:not(.scrub) .dusk { aspect-ratio: 4 / 5 }
+  .table .wrap, .hosts .wrap, .book header { grid-template-columns: minmax(0, 1fr) }
+  .table figure { order: 2 }
+  .near ul { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .quotes { grid-template-columns: 1fr 1fr }
+  .quotes blockquote:first-child { grid-column: 1 / -1 }
+  .know dl { grid-template-columns: 1fr 1fr }
+  footer .wrap { grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 760px) {
+  .top { position: absolute }
+  .top .btn { display: none }
+  .scrub { height: 400vh }
+  .shade + .say { padding-bottom: 96px }
+  .scrub .say { padding-bottom: 96px; padding-right: calc(var(--edge) + 6px) }
+  .scrub .dusk p { bottom: calc(100lvh - 100svh + 100px) }
+  .shade { background: linear-gradient(180deg, rgb(5 16 11 / .42), rgb(5 16 11 / 0) 20%), linear-gradient(0deg, rgb(5 16 11 / .92), rgb(5 16 11 / .62) 44%, rgb(5 16 11 / 0) 74%) }
+  .count { top: 92px; right: var(--edge) }
+  .go .btn { display: none }
+  .go { margin-top: 18px }
+  .swim img { height: 188vw; object-position: 50% 0 }
+  .quotes, .know dl, footer .wrap { grid-template-columns: minmax(0, 1fr) }
+  .near ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 40vw; gap: 26px; margin-inline: calc(-1 * var(--edge)); padding-inline: calc(var(--edge) + 14px); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: calc(var(--edge) + 14px); scrollbar-width: none }
+  .near li { scroll-snap-align: start }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lit, .pan, .stage video { transition: none }
+  .lit.on { animation: none }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top"><img src="media/emblem.webp" width="220" height="145" alt="">Sierra Trails</a>
+  <nav aria-label="Sections">
+    <a href="#house">The house</a><a href="#food">Food</a><a href="#near">Nearby</a><a href="#know">Good to know</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn" href="#book" data-book>Check dates</a>
+  <button class="menu" popovertarget="menu">Menu</button>
+</header>
+<div id="menu" popover>
+  <button popovertarget="menu" popovertargetaction="hide">Close</button>
+  <a href="#house">The house</a><a href="#food">Food</a><a href="#near">Nearby</a><a href="#know">Good to know</a><a href="#book">Dates and prices</a><a href="#contact">Contact</a>
+</div>
+
+<main id="top">
+<section class="film" aria-label="The way to the villa">
+  <script>
+    // Runs before the first paint, so the pinned layout never replaces another one on screen.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.parentElement.classList.add('scrub');
+  </script>
+  <div class="stage">
+    <picture class="poster">
+      <source media="(max-aspect-ratio: 4/5)" srcset="media/film-poster-tall-486.webp" width="486" height="864">
+      <img src="media/film-poster-1280.webp" width="1280" height="720" alt="Green Western Ghats hillside from above, with a waterfall on the left and the villa among trees on the right" fetchpriority="high">
+    </picture>
+    <video muted playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="shade"></div>
+
+    <div class="say" data-at="-1 .13">
+      <h1>The road stops a kilometre before we do.</h1>
+      <p>Sierra Trails is a private five-bedroom villa with an infinity pool, on five acres of the Western Ghats in Parunthumpara, Kerala.</p>
+      <div class="go"><a class="btn" href="#book" data-book>Check dates</a><span>Next free weekend: <span data-next-weekend>see the calendar</span></span><span>Rated 4.78 by 37 Airbnb guests</span></div>
+    </div>
+    <div class="say" data-at=".19 .38">
+      <h2>Leave your car where the tar ends.</h2>
+      <p>There is a supervised parking spot close by, with room for cars, vans and even a bus.</p>
+    </div>
+    <div class="say" data-at=".43 .64">
+      <h2>Our Pajero takes it from here.</h2>
+      <p>The last kilometre is unpaved and rough. Please don’t try it in your own car. We pick you up when you arrive and drop you back when you leave.</p>
+    </div>
+    <div class="say" data-at=".69 .86">
+      <blockquote><p>“The off-road path to the property, was definitely scary, but also very exciting.”</p><cite>Lavanya, stayed December 2026</cite></blockquote>
+    </div>
+
+    <div class="stone count" aria-hidden="true"><span>സിയറ ട്രെയിൽസ്</span><b>1.0</b><i>കി.മീ.</i></div>
+
+    <div class="dusk">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="media/dusk-tall-788.webp" width="788" height="1704">
+        <img src="media/dusk-1920.webp" srcset="media/dusk-1000.webp 1000w, media/dusk-1920.webp 1920w" sizes="100vw" width="1920" height="1278" loading="lazy" alt="The villa at dusk, every window lit, with the pool on the left and forested hills behind">
+      </picture>
+      <p>Turn after turn, the hills lead you home.</p>
+    </div>
+  </div>
+</section>
+
+<section class="house" id="house">
+  <div class="wrap">
+    <h2>Look around the house</h2>
+    <p class="lead">The whole villa is yours, on three levels with the pool just across the yard. Choose a floor and its lights come on.</p>
+  </div>
+  <div class="tour" data-floor="first">
+    <figure class="estate">
+      <div class="pan">
+        <img src="media/estate-1600.webp" srcset="media/estate-900.webp 900w, media/estate-1600.webp 1600w" sizes="(max-width: 1000px) 146vw, 62vw" width="1600" height="825" loading="lazy" alt="The house seen from the hillside, with the pool to its left">
+        <img class="lit" data-lit="loft" src="media/lit-loft.webp" style="--x: 710; --y: 135; --w: 907" loading="lazy" alt="">
+        <img class="lit" data-lit="first" src="media/lit-first.webp" style="--x: 729; --y: 450; --w: 853" loading="lazy" alt="">
+        <img class="lit" data-lit="ground" src="media/lit-ground.webp" style="--x: 878; --y: 577; --w: 781" loading="lazy" alt="">
+        <img class="lit" data-lit="pool" src="media/lit-pool.webp" style="--x: 0; --y: 480; --w: 467" loading="lazy" alt="">
+        <svg viewBox="0 0 1900 980" aria-hidden="true"></svg>
+      </div>
+    </figure>
+    <div>
+      <div class="floors" role="tablist" aria-label="Floors" aria-orientation="vertical">
+        <button role="tab" id="t-loft" data-show="loft" aria-controls="loft loft-photos">Loft</button>
+        <button role="tab" id="t-first" data-show="first" aria-controls="first first-photos">First floor</button>
+        <button role="tab" id="t-ground" data-show="ground" aria-controls="ground ground-photos">Ground floor</button>
+        <button role="tab" id="t-pool" data-show="pool" aria-controls="pool pool-photos">Pool</button>
+      </div>
+      <div class="level" id="loft" role="tabpanel" aria-labelledby="t-loft" hidden>
+        <p>A glazed terrace lounge under the gables, for card games, karaoke or doing nothing at all.</p>
+        <ul><li><b>Three separate balconies</b> over the hills</li><li><b>Its own washroom</b></li></ul>
+      </div>
+      <div class="level" id="first" role="tabpanel" aria-labelledby="t-first">
+        <p>The heart of the house: a large living and dining room, a full kitchen, and three bedrooms with their own bathrooms.</p>
+        <ul><li><b>Bedroom one:</b> king bed and a floor mattress, glass on two sides, balcony chairs</li><li><b>Bedroom two:</b> king bed and a mattress, with a sitting corner</li><li><b>Bedroom five:</b> a bunk bed, just off the dining room</li></ul>
+      </div>
+      <div class="level" id="ground" role="tabpanel" aria-labelledby="t-ground" hidden>
+        <p>Two bedrooms either side of a sunken living room, with doors that fold right back onto the deck. Outside steps lead down here.</p>
+        <ul><li><b>Bedroom three:</b> queen bed and a mattress, writing desk, own bathroom</li><li><b>Bedroom four:</b> queen bed and a mattress, corner windows, own bathroom</li></ul>
+      </div>
+      <div class="level" id="pool" role="tabpanel" aria-labelledby="t-pool" hidden>
+        <p>An infinity pool on the edge of the slope, with a timber deck, a sunken seat beside the water and benches for the whole group.</p>
+        <ul><li><b>Open 7 am to 10 pm,</b> all year</li><li><b>Outdoor shower</b> on site</li></ul>
+      </div>
+    </div>
+    <div class="rail" id="loft-photos" tabindex="0" role="group" aria-label="Photos of the loft" hidden>
+      <figure><img src="media/gable-800.webp" srcset="media/gable-800.webp 800w, media/gable-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="533" loading="lazy" alt="Glazed gable of the loft with an outside staircase"><figcaption>The loft’s glass gable</figcaption></figure>
+      <figure><img src="media/loft-800.webp" srcset="media/loft-800.webp 800w, media/loft-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="600" loading="lazy" alt="The house from the yard at sunrise, loft windows above"><figcaption>Sunrise behind the loft</figcaption></figure>
+      <figure><img src="media/steps-640.webp" width="640" height="960" loading="lazy" alt="Stone steps climbing to the house"><figcaption>All three levels from below</figcaption></figure>
+    </div>
+    <div class="rail" id="first-photos" tabindex="0" role="group" aria-label="Photos of the first floor">
+      <figure><img src="media/living-800.webp" srcset="media/living-800.webp 800w, media/living-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="534" loading="lazy" alt="Living room with folding glass doors open to the hills"><figcaption>Living room</figcaption></figure>
+      <figure><img src="media/balcony-room-800.webp" srcset="media/balcony-room-800.webp 800w, media/balcony-room-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="534" loading="lazy" alt="Bedroom one looking through glass doors to the balcony and hills"><figcaption>Bedroom one</figcaption></figure>
+      <figure><img src="media/balcony-800.webp" srcset="media/balcony-800.webp 800w, media/balcony-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="534" loading="lazy" alt="Timber balcony with a chair facing a grassy hill"><figcaption>Its balcony</figcaption></figure>
+      <figure><img src="media/blue-room-640.webp" width="640" height="853" loading="lazy" alt="Bedroom two with a king bed and tall corner windows"><figcaption>Bedroom two</figcaption></figure>
+      <figure><img src="media/dining-800.webp" srcset="media/dining-800.webp 800w, media/dining-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="534" loading="lazy" alt="Long wooden dining table beside a glass wall"><figcaption>Dining table</figcaption></figure>
+      <figure><img src="media/bunk-room-480.webp" width="480" height="720" loading="lazy" alt="Bunk bed beside a mirrored wardrobe, with the dining table through the door"><figcaption>Bedroom five</figcaption></figure>
+      <figure><img src="media/bath-640.webp" width="640" height="853" loading="lazy" alt="Bathroom with a stone wall and glass shower"><figcaption>One of the five bathrooms</figcaption></figure>
+    </div>
+    <div class="rail" id="ground-photos" tabindex="0" role="group" aria-label="Photos of the ground floor" hidden>
+      <figure><img src="media/doors-900.webp" srcset="media/doors-900.webp 900w, media/doors-1600.webp 1600w" sizes="(max-width: 1000px) 390px, 645px" width="900" height="600" loading="lazy" alt="Folding doors opened onto a timber deck in the trees"><figcaption>Doors onto the deck</figcaption></figure>
+      <figure><img src="media/sunken-800.webp" srcset="media/sunken-800.webp 800w, media/sunken-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="600" loading="lazy" alt="Sunken living room with leather sofas"><figcaption>Sunken living room</figcaption></figure>
+      <figure><img src="media/glass-room-800.webp" srcset="media/glass-room-800.webp 800w, media/glass-room-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="600" loading="lazy" alt="Bedroom four with corner glass looking at the hills"><figcaption>Bedroom four</figcaption></figure>
+      <figure><img src="media/queen-room-640.webp" width="640" height="853" loading="lazy" alt="Bedroom three with a slatted timber headboard"><figcaption>Bedroom three</figcaption></figure>
+      <figure><img src="media/desk-800.webp" srcset="media/desk-800.webp 800w, media/desk-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="600" loading="lazy" alt="Writing desk with a kettle and a chair"><figcaption>Its writing desk</figcaption></figure>
+    </div>
+    <div class="rail" id="pool-photos" tabindex="0" role="group" aria-label="Photos of the pool" hidden>
+      <figure><img src="media/pool-edge-900.webp" srcset="media/pool-edge-900.webp 900w, media/pool-edge-1600.webp 1600w" sizes="(max-width: 1000px) 390px, 645px" width="900" height="600" loading="lazy" alt="The infinity edge at night with trees beyond"><figcaption>The infinity edge</figcaption></figure>
+      <figure><img src="media/pool-deck-900.webp" srcset="media/pool-deck-900.webp 900w, media/pool-deck-1600.webp 1600w" sizes="(max-width: 1000px) 390px, 645px" width="900" height="600" loading="lazy" alt="The deck and pool lit at night, house behind"><figcaption>The deck</figcaption></figure>
+      <figure><img src="media/pool-lounge-900.webp" srcset="media/pool-lounge-900.webp 900w, media/pool-lounge-1600.webp 1600w" sizes="(max-width: 1000px) 390px, 645px" width="900" height="600" loading="lazy" alt="Sunken seat and benches beside the pool"><figcaption>The sunken seat</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="swim">
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset="media/pool-tall-789.webp" width="789" height="1707">
+    <img src="media/pool-1920.webp" srcset="media/pool-1000.webp 1000w, media/pool-1920.webp 1920w" sizes="100vw" width="1920" height="1280" loading="lazy" alt="The pool glowing turquoise at night below the lit glass gable">
+  </picture>
+  <div><h2>Swim until ten at night</h2><p>The pool opens at seven in the morning and stays lit after dark.</p></div>
+</section>
+
+<section class="table" id="food">
+  <div class="wrap">
+    <div>
+      <h2>Kerala food, cooked in the house</h2>
+      <p class="lead">Breakfast comes with your stay. For everything else, order from our in-house chef before 9 pm, cook in the full kitchen yourself, or bring food with you. Our staff can’t prepare food brought from outside.</p>
+      <ul class="fun" aria-label="Things to do at the villa"><li>Plantation walks</li><li>Trekking</li><li>Birdwatching</li><li>Stargazing</li><li>Karaoke</li><li>Carrom, chess and ludo</li><li>Campfire, extra charge</li><li>Barbecue, extra charge</li></ul>
+      <blockquote><p>“We were served an unbelievable sadya in the open, surrounded by nature – this meal will remain in my mind for years to come.”</p><cite>Aman, stayed April 2025</cite></blockquote>
+    </div>
+    <figure>
+      <img src="media/night-table-1000.webp" srcset="media/night-table-640.webp 640w, media/night-table-1000.webp 1000w" sizes="(max-width: 1000px) 50vw, 26vw" width="1000" height="1333" loading="lazy" alt="Dining table under warm lamps at night">
+      <img src="media/fire-640.webp" width="640" height="853" loading="lazy" alt="Barbecue in the stone courtyard in the evening">
+    </figure>
+  </div>
+</section>
+
+<section class="near" id="near">
+  <div class="wrap">
+    <h2>What’s down the road</h2>
+    <ul tabindex="0" aria-label="Distances from the villa">
+      <li><div class="stone"><span>View Point</span><b>1.3</b><i>km</i></div><p>Parunthumpara’s clifftop view point, close enough to go twice.</p></li>
+      <li><div class="stone"><span>Sathram</span><b>10</b><i>km</i></div><p>Quiet trails and nature safaris.</p></li>
+      <li><div class="stone"><span>Thekkady</span><b>23</b><i>km</i></div><p>Wildlife sanctuary, Elephant Junction and spice gardens.</p></li>
+      <li><div class="stone"><span>Gavi</span><b>32</b><i>km</i></div><p>Dense forest and eco-tourism trips.</p></li>
+      <li><div class="stone"><span>Vagamon</span><b>36</b><i>km</i></div><p>Rolling meadows and pine forest.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="guests" id="guests">
+  <div class="wrap">
+    <div class="score"><h2>4.78 out of 5, from 37 reviews</h2><p>Aravind has been an Airbnb Superhost for two years. Guests score cleanliness, check-in, communication and location 4.8.</p></div>
+    <div class="quotes">
+      <blockquote><p>“We arrived from the US as guests and left three days later, almost in tears, feeling like family.”</p><cite>Devanjan, December 2026</cite></blockquote>
+      <blockquote><p>“Breathtaking location with 360-degree views of the mountains.”</p><cite>Shiv Sagar, a family of 16, June 2025</cite></blockquote>
+      <blockquote><p>“Bonus points for the sunken living room, it’s the first time I’ve seen one in an Indian Airbnb.”</p><cite>Aman, April 2025</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="know" id="know">
+  <div class="wrap">
+    <h2>Good to know before you come</h2>
+    <dl>
+      <div><dt>Arriving and leaving</dt><dd>Check in between 2 pm and 8 pm. Check out by 11 am. Aim to reach the parking spot in daylight.</dd></div>
+      <div><dt>Group size</dt><dd>The price covers up to 12 guests. Four more can join for a nightly charge, with extra beds set up for them.</dd></div>
+      <div><dt>Hill weather, no air conditioning</dt><dd>Every bedroom has a ceiling fan and hot water. There is no air conditioning or heating, so pack something warm.</dd></div>
+      <div><dt>Steps between floors</dt><dd>The two ground-floor bedrooms are reached by outside steps. Tell us if stairs are hard for anyone and we will plan the rooms.</dd></div>
+      <div><dt>Pets and smoking</dt><dd>Up to two pets are welcome. Smoking is fine outdoors only.</dd></div>
+      <div><dt>Offsites and shoots</dt><dd>Company offsites, celebrations and commercial shoots are all possible. Ask us before you book.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="hosts">
+  <div class="wrap">
+    <img src="media/arch-1000.webp" srcset="media/arch-640.webp 640w, media/arch-1000.webp 1000w" sizes="(max-width: 1000px) 92vw, 44vw" width="1000" height="1500" loading="lazy" alt="Stone archway and steps in morning light" style="aspect-ratio: 4 / 3.6; object-fit: cover">
+    <div>
+      <h2>A family project that grew</h2>
+      <p class="lead" style="margin-top: 22px">Sierra Trails began as our family’s passion project: a home on a five-acre plantation with streams running past it, built for unhurried mornings and long evenings together.</p>
+      <p class="lead">Aravind and Ananthu host every stay and usually reply within the hour. We are affiliated to Kerala Tourism.</p>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <header>
+      <h2><span data-weekends-left>See which dates are free</span></h2>
+      <blockquote><p>“If we could change one thing, it would be to have booked one more night!”</p><cite>Mathen, ten adults and five children, May 2025</cite></blockquote>
+    </header>
+    <div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://www.airbnb.com/rooms/1313214434808703005">open the calendar on Airbnb</a>.</p></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <img src="media/logo.webp" width="360" height="339" loading="lazy" alt="Sierra Trails logo: a peak and two firs">
+    <div><h3>Talk to us</h3><ul><li><a href="tel:+917025357700">+91 70253 57700</a></li><li><a href="tel:+918590931445">+91 85909 31445</a></li><li><a href="tel:+16172568515">+1 617 256 8515</a></li><li><a href="mailto:sierratrailsindia@gmail.com">sierratrailsindia@gmail.com</a></li></ul></div>
+    <div><h3>Find us</h3><ul><li>Parunthumpara, Idukki<br>Kerala 685 533, India</li><li>We send the exact pickup point once you book.</li></ul></div>
+    <div><h3>Follow and read</h3><ul><li><a href="https://www.instagram.com/sierratrailsindia">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it">Facebook</a></li><li><a href="https://www.airbnb.com/h/sierratrails">Airbnb listing</a></li><li><a href="https://sierratrails.in/privacy-policy/">Privacy policy</a></li></ul></div>
+    <small>Prototype for review. Photos are from the current website and Airbnb listing.</small>
+  </div>
+</footer>
+
+<script type="module">
+import { mountBooking } from './shared/booking.js';
+import { addArrows } from './shared/row.js';
+import { snapshot } from './shared/snapshot.js';
+
+mountBooking(document.querySelector('#calendar'), snapshot);
+
+const clamp = (v) => Math.min(1, Math.max(0, v));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- the film: scrolling moves the drone, the milestone and the words ----
+
+const film = document.querySelector('.film');
+const stage = film.querySelector('.stage');
+const video = film.querySelector('video');
+const count = film.querySelector('.count');
+const dusk = film.querySelector('.dusk');
+const lines = [...film.querySelectorAll('.say')].map((el) => ({ el, at: el.dataset.at.split(' ').map(Number) }));
+const FILM_END = 0.9;
+
+let shown = 0;
+let frame = 0;
+
+function draw() {
+  for (const { el, at: [from, to] } of lines) {
+    const seen = clamp((shown - from) / 0.04) * clamp((to - shown) / 0.04);
+    el.style.opacity = seen;
+    el.style.visibility = seen ? 'visible' : 'hidden';
+    el.style.translate = `0 ${(1 - seen) * (shown < to - 0.02 ? 28 : -28)}px`;
+  }
+  count.querySelector('b').textContent = (1 - clamp((shown - 0.16) / 0.72)).toFixed(1);
+
+  if (video.duration) {
+    const time = clamp(shown / FILM_END) * (video.duration - 0.08);
+    if (!video.seeking && Math.abs(video.currentTime - time) > 0.04) video.currentTime = time;
+  }
+
+  // Three gables rise from the ground until they fill the screen.
+  const rise = clamp((shown - 0.87) / 0.11) * 3.1;
+  const y = (height, lag) => 100 - Math.max(0, rise - lag) * height;
+  dusk.style.clipPath = `polygon(0 100%, 0 ${y(38, .3)}%, 22% ${y(92, 0)}%, 41% ${y(52, .32)}%, 60% ${y(80, .1)}%, 71% ${y(54, .32)}%, 84% ${y(70, .16)}%, 100% ${y(40, .3)}%, 100% 100%)`;
+}
+
+function follow() {
+  const box = film.getBoundingClientRect();
+  const target = clamp(-box.top / (box.height - stage.offsetHeight));
+  shown += (target - shown) * 0.18;
+  if (Math.abs(target - shown) < 0.0005) shown = target;
+  draw();
+  frame = shown === target ? 0 : requestAnimationFrame(follow);
+}
+const wake = () => (frame ||= requestAnimationFrame(follow));
+
+async function loadFilm() {
+  const { saveData, effectiveType = '4g' } = navigator.connection ?? {};
+  if (saveData || effectiveType !== '4g') return; // The poster stands in on slow or metered connections.
+  const mp4 = video.canPlayType('video/mp4; codecs="avc1.640020"');
+  const tall = matchMedia('(max-aspect-ratio: 4/5)').matches;
+  const file = mp4 ? (tall ? 'film-tall.mp4' : 'film-wide.mp4') : 'film-wide.webm';
+  const response = await fetch(`media/${file}`).catch(() => null);
+  if (!response?.ok) return;
+  video.addEventListener('seeked', () => {
+    video.classList.add('ready');
+    wake();
+  });
+  // Whole file first: seeking inside a half-downloaded video stutters.
+  video.src = URL.createObjectURL(await response.blob());
+  video.addEventListener('loadeddata', async () => {
+    await video.play().catch(() => {}); // iPhones only draw frames once a video has played.
+    video.pause();
+    wake();
+  }, { once: true });
+}
+
+if (!still) {
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', wake);
+  wake();
+  const idle = window.requestIdleCallback ?? ((run) => setTimeout(run, 200));
+  if (document.readyState === 'complete') idle(loadFilm);
+  else addEventListener('load', () => idle(loadFilm));
+}
+
+const top_ = document.querySelector('.top');
+new IntersectionObserver(([entry]) => top_.classList.toggle('solid', !entry.isIntersecting), { rootMargin: '-80px 0px 0px' }).observe(film);
+document.querySelector('#menu').addEventListener('click', (event) => {
+  if (event.target.closest('a')) event.currentTarget.hidePopover();
+});
+
+// ---- the house: pick a floor, its lights come on ----
+
+const OUTLINES = {
+  loft: '806,145 1285,160 1306,193 1507,182 1539,333 1607,460 1080,535 1023,467 740,447 720,353',
+  first: '740,460 1023,468 1080,535 1527,477 1570,520 1570,573 1040,685 1000,663 853,621 747,580',
+  ground: '887,683 1000,663 1040,685 1540,587 1647,647 1647,710 1600,807 1307,847 1040,858 987,827 893,700',
+  pool: '0,500 70,495 318,490 455,530 455,610 195,665 190,572 0,578',
+};
+const tour = document.querySelector('.tour');
+const tabs = [...tour.querySelectorAll('[role=tab]')];
+tour.querySelector('svg').innerHTML = Object.entries(OUTLINES)
+  .map(([floor, points]) => `<polygon class="hit" data-show="${floor}" points="${points}"/>`)
+  .join('');
+
+function show(floor) {
+  tour.dataset.floor = floor;
+  for (const light of tour.querySelectorAll('.lit')) light.classList.toggle('on', light.dataset.lit === floor);
+  for (const tab of tabs) {
+    const on = tab.dataset.show === floor;
+    tab.setAttribute('aria-selected', on);
+    tab.tabIndex = on ? 0 : -1;
+    for (const id of tab.getAttribute('aria-controls').split(' ')) document.getElementById(id).hidden = !on;
+  }
+}
+tour.addEventListener('click', (event) => {
+  const pick = event.target.closest('[data-show]');
+  if (pick) show(pick.dataset.show);
+});
+tour.querySelector('.floors').addEventListener('keydown', (event) => {
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  const next = tabs[(tabs.indexOf(event.target) + step + tabs.length) % tabs.length];
+  next.focus();
+  show(next.dataset.show);
+});
+show('first');
+document.querySelectorAll('.rail, .near ul').forEach(addArrows);
+</script>
+</body>
+</html>

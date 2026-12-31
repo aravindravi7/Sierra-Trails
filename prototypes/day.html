@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sierra Trails day site</title>
+<meta name="claude:search" content="Home page prototype for Sierra Trails, a private pool villa in the hills of Kerala. Visitors drag the sun across the sky to move the same valley from first light through cloud to dusk and the lit pool, then scroll through one day at the house hour by hour and choose dates on a calendar. Airy type and big photos whose colours run from morning mist to night; also called a day above the clouds or the sun version.">
+<meta name="description" content="A private five-bedroom villa with an infinity pool on five acres at Parunthumpara, Idukki, Kerala. For groups of up to 16. See free dates and prices.">
+<link rel="icon" href="media/icon.png">
+<meta name="theme-color" content="#0f2a26">
+<link rel="preload" href="fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/booking.css">
+<style>
+@font-face { font-family: Ysabeau; src: url(fonts/ysabeau.woff2) format('woff2'); font-weight: 1 1000; font-display: swap }
+@font-face { font-family: Ysabeau; src: url(fonts/ysabeau-italic.woff2) format('woff2'); font-weight: 1 1000; font-style: italic; font-display: swap }
+
+/* Stand-ins scaled to the same width, so lines don't jump when the real font arrives. */
+@font-face { font-family: 'Head stand-in'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); size-adjust: 91% }
+@font-face { font-family: 'Text stand-in'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); size-adjust: 96% }
+
+:root {
+  color-scheme: only light;
+  --edge: clamp(20px, 5.4vw, 96px);
+  --ink: #10261f; --mist: #dbe4ea; --leaf: #1d4a35; --sky: #cbe4f4; --night: #05090e;
+  --bk-paper: #fff; --bk-ink: #10261f; --bk-accent: #136a52; --bk-on: #fff; --bk-round: 22px;
+}
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: #fff; color: var(--ink); font: 450 20px/1.5 Ysabeau, 'Text stand-in', sans-serif; font-variant-numeric: lining-nums; overflow-x: clip }
+img { display: block; max-width: 100%; height: auto }
+h1, h2, h3, p, figure, blockquote, ul, dl, dd, ol { margin: 0 }
+ul, ol { padding: 0; list-style: none }
+h1, h2, .time { font-family: Ysabeau, 'Head stand-in', sans-serif; font-weight: 260; letter-spacing: -.028em; line-height: .95; text-wrap: balance }
+h2 { font-size: clamp(42px, 5.6vw, 88px) }
+h3 { font-size: 26px; font-weight: 560; line-height: 1.15; letter-spacing: -.01em }
+a { color: inherit; text-underline-offset: 4px }
+:focus-visible { outline: 3px solid #ff9b3d; outline-offset: 3px }
+.btn { display: inline-grid; place-items: center; min-height: 54px; padding: 6px 28px; border-radius: 27px; background: #fff; color: #10261f; font-weight: 640; text-decoration: none }
+.btn:hover { background: #ffe9bd }
+.lead { font-size: clamp(20px, 1.75vw, 26px); line-height: 1.42; max-width: 34em; margin-top: 24px }
+blockquote p { font-style: italic; font-weight: 360; font-size: clamp(25px, 2.3vw, 36px); line-height: 1.22; letter-spacing: -.012em; text-wrap: pretty }
+cite { display: block; margin-top: 12px; font-style: normal; font-size: 17px; opacity: .78 }
+
+/* the bar at the top carries a clock that follows the page */
+.top { position: fixed; z-index: 15; inset: 14px max(14px, calc(50vw - 560px)) auto; display: flex; align-items: center; gap: 22px; height: 60px; padding: 0 7px 0 22px; border-radius: 30px; background: #fff; color: #10261f; box-shadow: 0 6px 30px rgb(6 26 22 / .16) }
+.top > a:first-child { font-size: 24px; font-weight: 600; letter-spacing: -.02em; text-decoration: none; white-space: nowrap }
+.clock { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 560; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap }
+.clock svg { width: 38px; height: 22px; overflow: visible }
+.top nav { display: flex; gap: 4px; margin-left: auto }
+.top nav a { padding: 10px 11px; font-size: 18px; text-decoration: none }
+.top nav a:hover { text-decoration: underline }
+.top .btn { min-height: 46px; background: var(--bk-accent); color: #fff; font-size: 18px; padding-inline: 22px }
+.top .btn:hover { background: #0d4f3d }
+
+/* the sky you can drag */
+.sky { position: relative; height: 100svh; min-height: 600px; overflow: clip; color: #fff; background: #0f2a26; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none }
+.sky.drag { cursor: grabbing }
+.sky .view, .sky .view img, .dark, .veil { position: absolute; inset: 0; width: 100%; height: 100% }
+.sky .view img { object-fit: cover; object-position: 50% 62% }
+.sky .view { opacity: 0; pointer-events: none }
+.sky .view:first-child { opacity: 1 }
+.dark { background: #06121f; opacity: 0; pointer-events: none }
+.veil { background: linear-gradient(0deg, rgb(5 24 21 / .84), rgb(5 24 21 / .42) 38%, rgb(5 24 21 / 0) 62%); pointer-events: none }
+.arc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: rgb(255 255 255 / .55); stroke-width: 1.5; stroke-dasharray: 2 9; stroke-linecap: round }
+.sun { position: absolute; left: 0; top: 0; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; cursor: inherit }
+.sun::before { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: var(--c, #ffb64d); box-shadow: 0 0 0 10px color-mix(in srgb, var(--c, #ffb64d) 24%, transparent), 0 0 70px 26px color-mix(in srgb, var(--c, #ffb64d) 46%, transparent) }
+.sun:focus-visible { outline-color: #fff }
+.now { position: absolute; left: 0; top: 0; width: 200px; margin: -27px 0 0 52px; line-height: 1.2; pointer-events: none; text-shadow: 0 1px 14px rgb(5 24 21 / .6) }
+.now.left { margin-left: -252px; text-align: right }
+.now b { display: block; font-size: 25px; font-weight: 600; font-variant-numeric: lining-nums tabular-nums }
+.now span { font-size: 18px; font-weight: 500 }
+.now em { display: inline-block; margin-top: 8px; padding: 5px 14px; border-radius: 20px; background: #fff; color: #10261f; font-style: normal; font-size: 17px; font-weight: 600; text-shadow: none; transition: opacity .4s }
+.used .now em { opacity: 0 }
+.hello { position: absolute; left: var(--edge); right: var(--edge); bottom: clamp(32px, 5vw, 64px); pointer-events: none }
+.hello h1 { font-size: clamp(58px, 10.4vw, 178px); max-width: 8.4em }
+.hello p { max-width: 31em; margin-top: 18px; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.38 }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 24px; font-weight: 560; pointer-events: auto; width: fit-content; cursor: auto }
+
+/* hours */
+.time { display: block; font-size: clamp(76px, 12.4vw, 208px); font-weight: 170; letter-spacing: -.05em; line-height: .8; margin-bottom: clamp(20px, 2.6vw, 44px) }
+.time small { font-size: .42em; letter-spacing: -.02em; font-weight: 260; margin-left: .12em }
+.hour { padding: clamp(84px, 11vw, 190px) var(--edge) }
+
+.first { background: linear-gradient(#cfdae2, #eef3f5 70%); display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 112px); align-items: end; padding-right: 0 }
+.first img { width: 100%; height: clamp(480px, 60vw, 940px); object-fit: cover; object-position: 40% 50% }
+.first blockquote { margin-top: clamp(36px, 5vw, 80px); max-width: 26em }
+
+.eight { background: #fff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); padding-left: 0; column-gap: 24px; align-items: center }
+.eight figure { grid-column: 1 / 8; position: relative; padding-bottom: clamp(60px, 8vw, 140px) }
+.eight figure img:first-child { width: 100%; height: auto }
+.eight figure img + img { position: absolute; right: -5%; bottom: 0; width: 46%; height: auto; border: 12px solid #fff }
+.eight div { grid-column: 9 / -1 }
+
+.ten { background: var(--leaf); color: #e9f4ea }
+.ten header { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px clamp(32px, 6vw, 112px); align-items: end }
+.walk { display: grid; grid-template-columns: 1fr 1.24fr 1fr; gap: clamp(14px, 1.6vw, 28px); margin-top: clamp(40px, 6vw, 100px); align-items: start }
+.walk img { width: 100%; height: clamp(320px, 42vw, 660px); object-fit: cover }
+.walk figure:nth-child(2) { margin-top: clamp(28px, 5vw, 90px) }
+.walk figcaption { margin-top: 12px; font-size: 19px; line-height: 1.35; color: #cbe2cf }
+.ten blockquote { margin: clamp(48px, 6vw, 100px) auto 0; max-width: 28em; text-align: center }
+
+.one { background: #f1f5f2; padding-top: 0; padding-inline: 0 }
+.one > img { width: 100%; height: clamp(420px, 62vw, 960px); object-fit: cover; object-position: 50% 60% }
+.one > div { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px clamp(32px, 6vw, 112px); padding: 0 var(--edge); margin-top: clamp(-104px, -6.2vw, -38px) }
+.one .time { color: #10261f }
+.one blockquote { align-self: end }
+
+.four { background: var(--sky); display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 6vw, 112px); padding-block: 0; padding-left: 0 }
+.four > img { width: 100%; height: 100%; max-height: 1080px; object-fit: cover }
+.four > div { padding-block: clamp(84px, 9vw, 160px); align-self: center }
+.far { margin-top: clamp(28px, 3.4vw, 56px) }
+.far li { padding: 13px 0 0 }
+.far p { display: flex; justify-content: space-between; gap: 16px; align-items: baseline }
+.far b { font-size: 24px; font-weight: 580 }
+.far span { white-space: nowrap; font-variant-numeric: lining-nums tabular-nums }
+.far i { display: block; height: 7px; margin: 7px 0 5px; border-radius: 4px; width: var(--w); background: #1e6aa0 }
+.far small { font-size: 18px; line-height: 1.3; display: block }
+
+.dusk { position: relative; color: #fff; background: #2a2b45 }
+.dusk img { width: 100%; height: clamp(560px, 66vw, 1080px); object-fit: cover; object-position: 50% 60% }
+.dusk::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(0deg, rgb(8 20 20 / .82), rgb(8 20 20 / 0)) }
+.dusk div { position: absolute; z-index: 1; left: var(--edge); right: var(--edge); bottom: clamp(28px, 4vw, 64px) }
+.dusk .time { margin-bottom: clamp(12px, 1.4vw, 24px) }
+
+.eightpm { background: var(--night); color: #e2edf1; padding-top: 0; padding-inline: 0 }
+.eightpm > img { width: 100%; height: clamp(440px, 60vw, 960px); object-fit: cover; object-position: 50% 78% }
+.eightpm > div { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: clamp(20px, 3vw, 56px); padding: 0 var(--edge); margin-top: clamp(-170px, -10vw, -60px); align-items: end }
+.eightpm figure img { width: 100%; height: clamp(300px, 30vw, 480px); object-fit: cover }
+.eightpm figcaption { margin-top: 12px; font-size: 19px; line-height: 1.35; color: #b2c4cc }
+
+.sleep { background: linear-gradient(var(--night), #0c1a2b); color: #e4ecf4; padding-inline: 0 }
+.sleep header { padding: 0 var(--edge); display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px clamp(32px, 6vw, 112px); align-items: end }
+.rooms { display: flex; gap: clamp(14px, 1.6vw, 26px); margin-top: clamp(36px, 5vw, 80px); padding: 0 var(--edge) 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: thin; scrollbar-color: #3d546c transparent }
+.rooms li { flex: 0 0 clamp(264px, 25vw, 380px); scroll-snap-align: start }
+.rooms img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; margin-bottom: 16px }
+.arrows { display: flex; gap: 10px; padding: 14px var(--edge) 0 }
+.arrows[hidden] { display: none }
+.arrows button { width: 52px; height: 52px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgb(255 255 255 / .15); color: #fff; cursor: pointer }
+.arrows button:hover { background: rgb(255 255 255 / .27) }
+.walk + .arrows { padding-inline: 0 }
+.arrows button:disabled { opacity: .35; cursor: default }
+.rooms p { color: #b9c9d8; font-size: 19px; line-height: 1.4; margin-top: 5px }
+
+.eleven { position: relative }
+.eleven > img { width: 100%; height: clamp(620px, 66.6vw, 1080px); object-fit: cover; object-position: 50% 100% }
+.eleven > blockquote { position: absolute; top: clamp(80px, 9vw, 150px); left: var(--edge); right: var(--edge); color: #06223a }
+.eleven > blockquote p { font-style: normal; font-weight: 300; font-size: clamp(42px, 6.1vw, 108px); line-height: .98; letter-spacing: -.032em; max-width: 11.4em }
+.plan { position: relative; width: min(1240px, 100% - 2 * clamp(12px, 3vw, 40px)); margin: clamp(-190px, -11vw, -70px) auto 0; padding: clamp(22px, 3.6vw, 60px); background: #fff; border-radius: 28px; box-shadow: 0 30px 90px rgb(12 43 63 / .16) }
+.plan h2 { font-size: clamp(34px, 3.8vw, 58px); margin-bottom: clamp(22px, 2.6vw, 40px) }
+
+.way { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 112px); padding: clamp(84px, 10vw, 170px) var(--edge); align-items: center }
+.way img { width: 100%; height: clamp(320px, 38vw, 620px); object-fit: cover }
+.know { background: #eef3f1; padding: clamp(72px, 8vw, 140px) var(--edge) }
+.know dl { columns: 3 300px; column-gap: clamp(28px, 4vw, 72px); margin-top: clamp(28px, 3.6vw, 60px) }
+.know dl div { break-inside: avoid; padding-bottom: 26px }
+.know dt { font-size: 25px; font-weight: 580; line-height: 1.2 }
+.know dd { margin-top: 5px; line-height: 1.44 }
+
+footer { background: #0f2a26; color: #d5e4de; padding: clamp(56px, 7vw, 120px) var(--edge) 40px }
+footer > div { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 36px clamp(28px, 4vw, 72px) }
+footer p:first-child { font-size: clamp(34px, 3.6vw, 56px); font-weight: 260; line-height: 1; letter-spacing: -.025em; color: #fff }
+footer h3 { color: #fff; font-size: 22px; margin-bottom: 6px }
+footer li { padding: 3px 0 }
+footer li a { display: inline-block; padding: 5px 0 }
+footer small { display: block; margin-top: 48px; font-size: 16px; color: #a3bbb2 }
+.menu { display: none }
+
+@media (max-width: 1080px) {
+  .top nav { display: none }
+  .top { inset-inline: 14px }
+  .menu { display: inline-grid; place-items: center; min-height: 46px; margin-left: auto; padding: 0 20px; font: inherit; font-size: 18px; font-weight: 620; color: inherit; background: #e4ecea; border: 0; border-radius: 23px; cursor: pointer }
+  .menu + .btn { margin-left: -12px }
+  #menu { position: fixed; inset: 14px 14px auto; width: auto; margin: 0; padding: 16px 24px 24px; border: 0; border-radius: 30px; background: #fff; color: #10261f; box-shadow: 0 20px 80px rgb(6 26 22 / .4) }
+  #menu a { display: block; padding: 10px 0; font-size: 32px; font-weight: 300; line-height: 1.1; letter-spacing: -.02em; text-decoration: none; border-bottom: 1px solid #dfe8e4 }
+  #menu button { float: right; min-width: 44px; height: 44px; font: inherit; font-weight: 600; color: inherit; background: none; border: 0 }
+}
+@media (max-width: 860px) {
+  .first, .ten header, .one > div, .sleep header, .way { grid-template-columns: minmax(0, 1fr) }
+  .first { padding-right: var(--edge); align-items: start }
+  .first img { order: -1; width: calc(100% + 2 * var(--edge)); max-width: none; margin: calc(-1 * clamp(84px, 11vw, 190px)) calc(-1 * var(--edge)) 0; height: 118vw }
+  .eight { display: block; padding-inline: 0 }
+  .eight figure img + img { right: var(--edge) }
+  .eight div { padding: 40px var(--edge) 0 }
+  .walk { display: flex; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none }
+  .walk figure { flex: 0 0 72vw; scroll-snap-align: start }
+  .walk figure:nth-child(2) { margin-top: 0 }
+  .walk img { height: 98vw }
+  .four { grid-template-columns: minmax(0, 1fr); padding: 0; gap: 0 }
+  .four > img { height: 116vw }
+  .four > div { padding: 56px var(--edge) 84px }
+  .eightpm > div { grid-template-columns: 1fr 1fr; margin-top: -34px }
+  .eightpm > div > div { grid-column: 1 / -1; margin-bottom: 20px }
+  .eightpm figure img { height: 60vw }
+  .rooms li { flex-basis: 74vw }
+  footer > div { grid-template-columns: 1fr 1fr }
+  footer > div > div:first-child { grid-column: 1 / -1 }
+}
+@media (max-width: 760px) {
+  .top .btn { display: none }
+  .top { position: absolute }
+  .sky { height: calc(100svh - 66px) }
+  .hello .btn { display: none }
+  .hello { top: 96px; bottom: 24px; display: flex; flex-direction: column }
+  .hello h1 { font-size: clamp(50px, 15vw, 92px); margin-bottom: auto }
+  .veil { background: linear-gradient(0deg, rgb(5 24 21 / .9), rgb(5 24 21 / .5) 26%, rgb(5 24 21 / 0) 46%), linear-gradient(180deg, rgb(6 28 44 / .5), rgb(6 28 44 / .22) 40%, rgb(6 28 44 / 0) 54%) }
+  .go { margin-top: 14px; gap: 2px 22px; font-size: 19px }
+  .sun { width: 76px; height: 76px; margin: -38px 0 0 -38px }
+  .now { width: 180px; margin-left: 42px }
+  .now.left { margin-left: -222px }
+  .plan { border-radius: 22px }
+  footer > div { grid-template-columns: minmax(0, 1fr) }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="#top">Sierra Trails</a>
+  <span class="clock" aria-hidden="true"><svg viewBox="0 0 38 22"><path d="M3 20a16 16 0 0 1 32 0" fill="none" stroke="#9db4ab" stroke-width="2"/><circle r="5" cx="5" cy="14" fill="#f39a2b"/></svg><span></span></span>
+  <nav aria-label="Sections"><a href="#walk">Walks</a><a href="#trips">Trips</a><a href="#rooms">Rooms</a><a href="#way">Getting here</a></nav>
+  <button class="menu" popovertarget="menu">Menu</button>
+  <a class="btn" href="#book" data-book>Check dates</a>
+</header>
+<div id="menu" popover>
+  <button popovertarget="menu" popovertargetaction="hide">Close</button>
+  <a href="#walk">Walks</a><a href="#trips">Trips nearby</a><a href="#rooms">Rooms</a><a href="#book">Dates and prices</a><a href="#way">Getting here</a><a href="#know">Good to know</a><a href="#contact">Contact</a>
+</div>
+
+<main id="top">
+<section class="sky" data-hour="sunrise">
+  <picture class="view" data-view="dawn"><source media="(max-aspect-ratio: 4/5)" srcset="media/dawn-tall-714.webp"><img src="media/dawn-1600.webp" srcset="media/dawn-900.webp 900w, media/dawn-1600.webp 1600w" sizes="100vw" width="1600" height="1067" fetchpriority="high" alt="The valley below the villa at first light, a thread of mist between dark hills"></picture>
+  <div class="dark"></div>
+  <template><!-- the rest of the day loads after the first view is on screen -->
+    <picture class="view" data-view="low"><source media="(max-aspect-ratio: 4/5)" srcset="media/cloud-low-tall-714.webp"><img src="media/cloud-low-1600.webp" srcset="media/cloud-low-900.webp 900w, media/cloud-low-1600.webp 1600w" sizes="100vw" alt=""></picture>
+    <picture class="view" data-view="cloud"><source media="(max-aspect-ratio: 4/5)" srcset="media/cloud-tall-714.webp"><img src="media/cloud-1600.webp" srcset="media/cloud-900.webp 900w, media/cloud-1600.webp 1600w" sizes="100vw" alt=""></picture>
+    <picture class="view" data-view="clear"><source media="(max-aspect-ratio: 4/5)" srcset="media/clear-tall-714.webp"><img src="media/clear-1600.webp" srcset="media/clear-900.webp 900w, media/clear-1600.webp 1600w" sizes="100vw" alt=""></picture>
+    <picture class="view" data-view="dusk"><source media="(max-aspect-ratio: 4/5)" srcset="media/dusk-tall-788.webp"><img src="media/dusk-1920.webp" srcset="media/dusk-1000.webp 1000w, media/dusk-1920.webp 1920w" sizes="100vw" alt=""></picture>
+    <picture class="view" data-view="pool"><source media="(max-aspect-ratio: 4/5)" srcset="media/pool-tall-789.webp"><img src="media/pool-1920.webp" srcset="media/pool-1000.webp 1000w, media/pool-1920.webp 1920w" sizes="100vw" alt=""></picture>
+  </template>
+  <div class="veil"></div>
+  <svg class="arc" aria-hidden="true"><path/></svg>
+  <div class="now" aria-hidden="true"><b></b><span></span><br><em>Drag the sun</em></div>
+  <div class="sun" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="100"></div>
+  <div class="hello">
+    <h1>Wake up above the clouds.</h1>
+    <p>A private five-bedroom villa with an infinity pool, in the hills of Parunthumpara, Kerala.</p>
+    <div class="go"><a class="btn" href="#book" data-book>Check dates</a><span>Next free weekend: <span data-next-weekend>see the calendar</span></span><span>Rated 4.78 by 37 Airbnb guests</span></div>
+  </div>
+</section>
+
+<section class="hour first" data-hour="sunrise">
+  <div>
+    <span class="time" data-sun="rise">6:37<small>am</small></span>
+    <h2>Sunrise, with the valley full of cloud</h2>
+    <p class="lead">The balcony chairs, the glass loft and the deck all face the hills. Mornings are cool, so bring a sweater and take your coffee outside.</p>
+    <blockquote><p>“Mist floating through the valleys in the morning and golden sunsets in the evening make it feel like a scene straight out of a postcard.”</p><cite>Divina, October 2025</cite></blockquote>
+  </div>
+  <img src="media/deck-chair-1100.webp" srcset="media/deck-chair-700.webp 700w, media/deck-chair-1100.webp 1100w" sizes="(max-width: 860px) 100vw, 48vw" width="1100" height="1467" loading="lazy" alt="Wooden chair on the balcony at dawn with cloud in the valley behind it">
+</section>
+
+<section class="hour eight" data-hour="8">
+  <figure>
+    <img src="media/balcony-1400.webp" srcset="media/balcony-800.webp 800w, media/balcony-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 58vw" width="1400" height="934" loading="lazy" alt="Sunlit timber balcony facing a grassy hill">
+    <img src="media/dining-800.webp" width="800" height="534" loading="lazy" alt="Long wooden dining table beside a glass wall">
+  </figure>
+  <div>
+    <span class="time">8<small>am</small></span>
+    <h2>Breakfast is included</h2>
+    <p class="lead">Eat at the long table or carry it out to the balcony. The pool has been open since seven.</p>
+  </div>
+</section>
+
+<section class="hour ten" id="walk" data-hour="10">
+  <header>
+    <div><span class="time">10<small>am</small></span><h2>Walk your own hillside</h2></div>
+    <p class="lead">The villa stands on a five-acre plantation of its own, with streams running down beside it. Walk it with us, go birdwatching, or trek up into the grassland.</p>
+  </header>
+  <div class="walk" role="group" aria-label="On the walk" tabindex="0">
+    <figure><img src="media/cardamom-900.webp" srcset="media/cardamom-560.webp 560w, media/cardamom-900.webp 900w" sizes="(max-width: 860px) 72vw, 30vw" width="900" height="1600" loading="lazy" alt="Cardamom plants along a forest path"><figcaption>Cardamom on the plantation path</figcaption></figure>
+    <figure><img src="media/track-1400.webp" srcset="media/track-800.webp 800w, media/track-1400.webp 1400w" sizes="(max-width: 860px) 72vw, 38vw" width="1400" height="934" loading="lazy" alt="Track winding between grassy hills in evening sun"><figcaption>The track below the house</figcaption></figure>
+    <figure><img src="media/stream-900.webp" srcset="media/stream-560.webp 560w, media/stream-900.webp 900w" sizes="(max-width: 860px) 72vw, 30vw" width="900" height="1600" loading="lazy" alt="Clear stream over rocks under trees"><figcaption>One of the streams</figcaption></figure>
+  </div>
+  <blockquote><p>“Pradeep took us trekking through hills fragrant with lemongrass.”</p><cite>Devanjan, December 2026</cite></blockquote>
+</section>
+
+<section class="hour one" id="food" data-hour="13">
+  <img src="media/doors-1600.webp" srcset="media/doors-900.webp 900w, media/doors-1600.webp 1600w" sizes="100vw" width="1600" height="1067" loading="lazy" alt="Folding doors open from the sunken living room onto the deck and trees">
+  <div>
+    <div><span class="time">1<small>pm</small></span><h2>Lunch with the doors folded back</h2>
+    <p class="lead">Our in-house chef cooks Kerala dishes to order until 9 pm. You can also use the full kitchen yourself or bring food with you, though our staff can’t prepare food from outside.</p></div>
+    <blockquote><p>“We were served an unbelievable sadya in the open, surrounded by nature – this meal will remain in my mind for years to come.”</p><cite>Aman, April 2025</cite></blockquote>
+  </div>
+</section>
+
+<section class="hour four" id="trips" data-hour="16">
+  <img src="media/viewpoint-1000.webp" srcset="media/viewpoint-640.webp 640w, media/viewpoint-1000.webp 1000w" sizes="(max-width: 860px) 100vw, 42vw" width="1000" height="1778" loading="lazy" alt="Cliff edge at the view point with cloud pouring over the hills">
+  <div>
+    <span class="time">4<small>pm</small></span>
+    <h2>Go up to the cliffs, or make a day of it</h2>
+    <ul class="far">
+      <li style="--w: 3.6%"><p><b>Parunthumpara View Point</b><span>1.3 km</span></p><i></i><small>Clifftop views over the Ghats</small></li>
+      <li style="--w: 27.8%"><p><b>Sathram</b><span>10 km</span></p><i></i><small>Quiet trails and nature safaris</small></li>
+      <li style="--w: 63.9%"><p><b>Thekkady</b><span>23 km</span></p><i></i><small>Wildlife sanctuary, Elephant Junction, spice gardens</small></li>
+      <li style="--w: 88.9%"><p><b>Gavi</b><span>32 km</span></p><i></i><small>Dense forest and eco-tourism trips</small></li>
+      <li style="--w: 100%"><p><b>Vagamon</b><span>36 km</span></p><i></i><small>Rolling meadows and pine forest</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="dusk" data-hour="sunset">
+  <img src="media/dusk-1920.webp" srcset="media/dusk-1000.webp 1000w, media/dusk-1920.webp 1920w" sizes="100vw" width="1920" height="1278" loading="lazy" alt="The villa at dusk with every window lit and the pool to its left">
+  <div><span class="time" data-sun="set">6:12<small>pm</small></span><h2>Sunset, and the lights come on</h2></div>
+</section>
+
+<section class="hour eightpm" data-hour="20">
+  <img src="media/pool-edge-1600.webp" srcset="media/pool-edge-900.webp 900w, media/pool-edge-1600.webp 1600w" sizes="100vw" width="1600" height="1067" loading="lazy" alt="Infinity pool glowing turquoise at night with trees beyond its edge">
+  <div>
+    <div><span class="time">8<small>pm</small></span><h2>Swim, then light the fire</h2><p class="lead">The pool stays open until ten. We can set up a campfire or barbecue for an extra charge, and there is karaoke, carrom, chess and ludo indoors.</p></div>
+    <figure><img src="media/fire-1000.webp" srcset="media/fire-640.webp 640w, media/fire-1000.webp 1000w" sizes="(max-width: 860px) 45vw, 28vw" width="1000" height="1333" loading="lazy" alt="Barbecue in the stone courtyard in the evening"><figcaption>Barbecue in the stone courtyard</figcaption></figure>
+    <figure><img src="media/night-hill-900.webp" width="900" height="675" loading="lazy" alt="The villa as a small string of lights on a black hillside"><figcaption>The house from across the valley</figcaption></figure>
+  </div>
+</section>
+
+<section class="hour sleep" id="rooms" data-hour="22">
+  <header>
+    <div><span class="time">10<small>pm</small></span><h2>Five bedrooms, each with its own bathroom</h2></div>
+    <p class="lead">Room for sixteen, and only ever your group. Three bedrooms share the first floor with the living room and kitchen. Two more sit below, down the outside steps, around a lounge of their own.</p>
+  </header>
+  <ul class="rooms" tabindex="0" aria-label="Rooms">
+    <li><img src="media/corner-room-640.webp" width="640" height="853" loading="lazy" alt="King bed facing two walls of glass"><h3>Bedroom one</h3><p>First floor. King bed, floor mattress, glass on two sides and a balcony.</p></li>
+    <li><img src="media/blue-room-640.webp" width="640" height="853" loading="lazy" alt="King bed beside tall windows"><h3>Bedroom two</h3><p>First floor. King bed, extra mattress and a sitting corner.</p></li>
+    <li><img src="media/bunk-room-800.webp" width="800" height="1200" loading="lazy" alt="Bunk bed beside a mirrored wardrobe, with the dining table through the door"><h3>Bedroom five</h3><p>First floor. A bunk bed, just off the dining room.</p></li>
+    <li><img src="media/queen-room-640.webp" width="640" height="853" loading="lazy" alt="Queen bed under a slatted timber ceiling"><h3>Bedroom three</h3><p>Ground floor. Queen bed, extra mattress and a writing desk.</p></li>
+    <li><img src="media/glass-room-800.webp" width="800" height="600" loading="lazy" alt="Bed beside corner windows looking at the hills"><h3>Bedroom four</h3><p>Ground floor. Queen bed, extra mattress and corner windows.</p></li>
+    <li><img src="media/sunken-800.webp" width="800" height="600" loading="lazy" alt="Sunken living room with leather sofas"><h3>Sunken living room</h3><p>Ground floor. Two sofas, set into the floor between bedrooms three and four.</p></li>
+    <li><img src="media/gable-800.webp" width="800" height="533" loading="lazy" alt="Glass gable of the loft with its outside staircase"><h3>The loft</h3><p>Top floor. A glazed lounge with its own washroom and three balconies.</p></li>
+  </ul>
+</section>
+
+<section class="eleven" id="book" data-hour="11">
+  <img src="media/gate-1600.webp" srcset="media/gate-900.webp 900w, media/gate-1600.webp 1600w" sizes="100vw" width="1600" height="1067" loading="lazy" alt="The villa and hills under a clear blue sky, seen from the gate">
+  <blockquote><p>“If we could change one thing, it would be to have booked one more night!”</p><cite>Mathen, ten adults and five children, May 2025</cite></blockquote>
+  <div class="plan">
+    <h2><span data-weekends-left>See which dates are free</span></h2>
+    <div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://www.airbnb.com/rooms/1313214434808703005">open the calendar on Airbnb</a>.</p></div>
+  </div>
+</section>
+
+<section class="way" id="way" data-hour="14">
+  <div>
+    <h2>Getting here: we drive the last kilometre</h2>
+    <p class="lead">The final stretch is unpaved and rough, so please don’t take your own car down it. Leave it at our supervised parking spot, which has room for cars, vans and a bus. We pick you up in our Pajero and drop you back when you leave.</p>
+    <p class="lead">Check in between 2 pm and 8 pm, and check out by 11 am.</p>
+  </div>
+  <img src="media/film-poster-1280.webp" width="1280" height="720" loading="lazy" alt="Aerial view of the track crossing a green hillside to the villa">
+</section>
+
+<section class="know" id="know" data-hour="14">
+  <h2>Good to know</h2>
+  <dl>
+    <div><dt>Group size</dt><dd>The price covers up to 12 guests. Four more can join for a nightly charge, with extra beds set up for them.</dd></div>
+    <div><dt>Hill weather</dt><dd>Every bedroom has a ceiling fan and hot water. There is no air conditioning or heating.</dd></div>
+    <div><dt>Steps</dt><dd>The ground-floor bedrooms are reached from outside. If stairs are hard for anyone, tell us and we will plan the rooms.</dd></div>
+    <div><dt>Pets</dt><dd>Up to two are welcome.</dd></div>
+    <div><dt>Smoking</dt><dd>Outdoors only.</dd></div>
+    <div><dt>Offsites, celebrations and shoots</dt><dd>All possible. Ask us before you book.</dd></div>
+    <div><dt>Your hosts</dt><dd>Aravind, a Superhost for two years, and Ananthu. They usually reply within the hour.</dd></div>
+    <div><dt>Our story</dt><dd>Sierra Trails began as a family passion project and is affiliated to Kerala Tourism.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer id="contact">
+  <div>
+    <div><p>Turn after turn, the hills lead you home.</p></div>
+    <div><h3>Talk to us</h3><ul><li><a href="tel:+917025357700">+91 70253 57700</a></li><li><a href="tel:+918590931445">+91 85909 31445</a></li><li><a href="tel:+16172568515">+1 617 256 8515</a></li><li><a href="mailto:sierratrailsindia@gmail.com">sierratrailsindia@gmail.com</a></li></ul></div>
+    <div><h3>Find us</h3><ul><li>Parunthumpara, Idukki<br>Kerala 685 533, India</li></ul></div>
+    <div><h3>Follow and read</h3><ul><li><a href="https://www.instagram.com/sierratrailsindia">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it">Facebook</a></li><li><a href="https://www.airbnb.com/h/sierratrails">Airbnb listing</a></li><li><a href="https://sierratrails.in/privacy-policy/">Privacy policy</a></li></ul></div>
+  </div>
+  <small>Prototype for review. Photos are from the current website and Airbnb listing.</small>
+</footer>
+
+<script type="module">
+import { mountBooking } from './shared/booking.js';
+import { addArrows } from './shared/row.js';
+import { snapshot } from './shared/snapshot.js';
+
+mountBooking(document.querySelector('#calendar'), snapshot);
+document.querySelectorAll('.walk, .rooms').forEach(addArrows);
+
+const clamp = (v) => Math.min(1, Math.max(0, v));
+const between = (v, a, b) => clamp((v - a) / (b - a));
+const ease = (v) => v * v * (3 - 2 * v);
+
+// ---- today's sunrise and sunset at the villa ----
+
+/** Standard solar equations, good to about a minute. Returns minutes after midnight in India. */
+function sunTimes(instant, latitude, longitude) {
+  const rad = Math.PI / 180;
+  const noon = Math.round(instant / 864e5 - 10957.5) - longitude / 360;
+  const anomaly = (357.5291 + 0.98560028 * noon) * rad;
+  const along = anomaly + (1.9148 * Math.sin(anomaly) + 0.02 * Math.sin(2 * anomaly) + 282.9372) * rad;
+  const transit = noon + 0.0053 * Math.sin(anomaly) - 0.0069 * Math.sin(2 * along);
+  const tilt = Math.asin(Math.sin(along) * Math.sin(23.4397 * rad));
+  const half = Math.acos((Math.sin(-0.833 * rad) - Math.sin(latitude * rad) * Math.sin(tilt)) / (Math.cos(latitude * rad) * Math.cos(tilt))) / rad / 360;
+  const inIndia = (day) => ((((day + 0.5) * 1440 + 330) % 1440) + 1440) % 1440;
+  return { rise: inIndia(transit - half), set: inIndia(transit + half) };
+}
+
+const sun = sunTimes(Date.now(), 9.55, 77.04);
+const clockParts = (minutes) => {
+  const total = Math.round(minutes);
+  const hour = Math.floor(total / 60);
+  return [`${hour % 12 || 12}:${String(total % 60).padStart(2, '0')}`, hour < 12 ? 'am' : 'pm'];
+};
+const clock = (minutes) => clockParts(minutes).join(' ');
+for (const node of document.querySelectorAll('[data-sun]')) {
+  const [time, half] = clockParts(sun[node.dataset.sun]);
+  node.firstChild.data = time;
+  node.querySelector('small').textContent = half;
+}
+
+// ---- the clock in the bar follows the part of the day on screen ----
+
+const hand = document.querySelector('.clock circle');
+const face = document.querySelector('.clock span');
+const hourOf = (section) => ({ sunrise: sun.rise, sunset: sun.set })[section.dataset.hour] ?? Number(section.dataset.hour) * 60;
+function setClock(minutes) {
+  const angle = Math.PI * (1 - between(minutes, sun.rise, sun.set));
+  hand.setAttribute('cx', 19 + 16 * Math.cos(angle));
+  hand.setAttribute('cy', 20 - 16 * Math.sin(angle));
+  hand.setAttribute('fill', minutes > sun.set + 5 ? '#5b7cc0' : '#f39a2b');
+  face.textContent = clock(minutes);
+}
+
+// ---- the sky: one number, from before dawn (0) to night (1), drives everything ----
+
+const STOPS = [
+  { at: 0, time: sun.rise - 45, says: 'Before first light', colour: [255, 150, 70] },
+  { at: 0.17, time: sun.rise, says: 'Sunrise', colour: [255, 182, 77] },
+  { at: 0.36, time: 450, says: 'Cloud fills the valley', colour: [255, 226, 150] },
+  { at: 0.56, time: 570, says: 'The cloud lifts', colour: [255, 244, 206] },
+  { at: 0.78, time: sun.set, says: 'Sunset', colour: [255, 138, 74] },
+  { at: 0.9, time: 1170, says: 'The pool lights come on', colour: [214, 228, 255] },
+  { at: 1, time: 1320, says: 'Last swim', colour: [232, 240, 255] },
+];
+const VIEWS = { low: [0.17, 0.3], cloud: [0.25, 0.39], clear: [0.45, 0.58], dusk: [0.66, 0.77], pool: [0.83, 0.92] };
+
+const sky = document.querySelector('.sky');
+const disc = sky.querySelector('.sun');
+const now = sky.querySelector('.now');
+const dark = sky.querySelector('.dark');
+let views = {};
+let day = 0;
+
+const point = (t) => {
+  const { offsetWidth: w, offsetHeight: h } = sky;
+  const phone = w < 760;
+  const horizon = h * (phone ? 0.615 : 0.37);
+  const top = phone ? h * 0.52 : Math.max(118, h * 0.15);
+  const lift = t <= 0.8 ? Math.sin((Math.PI * t) / 0.8) : Math.sin(((t - 0.8) / 0.4) * Math.PI) * 0.8;
+  return [w * (0.09 + 0.82 * t), horizon - lift * (horizon - top)];
+};
+
+function setDay(t) {
+  day = clamp(t);
+  for (const [name, [from, to]] of Object.entries(VIEWS)) if (views[name]) views[name].style.opacity = ease(between(day, from, to));
+  dark.style.opacity = 0.62 * (1 - between(day, 0, 0.17));
+
+  const next = Math.max(1, STOPS.findIndex((s) => s.at >= day));
+  const [a, b] = [STOPS[next - 1], STOPS[next]];
+  const k = between(day, a.at, b.at);
+  const near = k < 0.5 ? a : b;
+  const [x, y] = point(day);
+  disc.style.translate = `${x}px ${y}px`;
+  disc.style.setProperty('--c', `rgb(${a.colour.map((c, i) => Math.round(c + (b.colour[i] - c) * k)).join(' ')})`);
+  now.style.translate = `${x}px ${y}px`;
+  now.classList.toggle('left', x > sky.offsetWidth * 0.55);
+  const minutes = a.time + (b.time - a.time) * k;
+  const time = clock(minutes);
+  if (scrollY < sky.offsetHeight / 2) setClock(minutes);
+  now.children[0].textContent = time;
+  now.children[1].textContent = near.says;
+  disc.setAttribute('aria-valuenow', Math.round(day * 100));
+  disc.setAttribute('aria-valuetext', `${time}, ${near.says}`);
+}
+
+function drawArc() {
+  const points = Array.from({ length: 65 }, (_, i) => point((i / 64) * 0.8).map(Math.round).join(' '));
+  sky.querySelector('.arc path').setAttribute('d', `M${points.join('L')}`);
+  setDay(day);
+}
+
+let playing = 0;
+function play(to, ms) {
+  const from = day;
+  const start = performance.now();
+  const step = (t) => {
+    const k = clamp((t - start) / ms);
+    setDay(from + (to - from) * ease(k));
+    playing = k < 1 ? requestAnimationFrame(step) : 0;
+  };
+  playing = requestAnimationFrame(step);
+}
+function take() {
+  cancelAnimationFrame(playing);
+  sky.classList.add('used');
+}
+
+const toDay = (event) => (event.clientX / sky.offsetWidth - 0.09) / 0.82;
+sky.addEventListener('pointerdown', (event) => {
+  if (event.target.closest('a') || event.button) return;
+  sky.setPointerCapture(event.pointerId);
+  sky.dataset.from = event.clientX - (event.target === disc ? day * 0.82 * sky.offsetWidth + 0.09 * sky.offsetWidth : event.clientX);
+  if (event.pointerType === 'mouse') {
+    take();
+    sky.classList.add('drag');
+    setDay(toDay({ clientX: event.clientX - sky.dataset.from }));
+  }
+});
+sky.addEventListener('pointermove', (event) => {
+  if (!sky.hasPointerCapture(event.pointerId)) return;
+  take();
+  setDay(toDay({ clientX: event.clientX - sky.dataset.from }));
+});
+for (const type of ['pointerup', 'pointercancel']) sky.addEventListener(type, () => sky.classList.remove('drag'));
+disc.addEventListener('keydown', (event) => {
+  const step = { ArrowRight: 0.03, ArrowUp: 0.03, ArrowLeft: -0.03, ArrowDown: -0.03, Home: -1, End: 1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  take();
+  setDay(day + step);
+});
+addEventListener('resize', drawArc);
+drawArc();
+
+async function loadDay() {
+  const template = sky.querySelector('template');
+  const layers = template.content.cloneNode(true);
+  const images = [...layers.querySelectorAll('img')];
+  views = Object.fromEntries([...layers.querySelectorAll('.view')].map((v) => [v.dataset.view, v]));
+  template.replaceWith(layers);
+  await Promise.all(images.slice(0, 2).map((img) => img.decode().catch(() => {})));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) setDay(0.36);
+  else if (!sky.classList.contains('used')) play(0.38, 4200);
+}
+if (document.readyState === 'complete') loadDay();
+else addEventListener('load', loadDay);
+
+const watch = new IntersectionObserver((entries) => {
+  for (const entry of entries) if (entry.isIntersecting) setClock(hourOf(entry.target));
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('[data-hour]').forEach((section) => watch.observe(section));
+
+document.querySelector('#menu').addEventListener('click', (event) => {
+  if (event.target.closest('a')) event.currentTarget.hidePopover();
+});
+</script>
+</body>
+</html>

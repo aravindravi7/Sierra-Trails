@@ -1,0 +1,47 @@
+# Sierra Trails
+
+The new website for Sierra Trails, a private pool villa at Parunthumpara, Kerala.
+
+The project is at the prototype stage. There are three different home pages to choose from. All three use the same calendar, prices and facts.
+
+| Page | Idea |
+| --- | --- |
+| `prototypes/film.html` | Scrolling plays the drone film of the last kilometre while a milestone counts down to zero. |
+| `prototypes/day.html` | One day at the villa. Drag the sun to change the time in the valley. |
+| `prototypes/map.html` | A 3D model of the real hills, a bed planner for groups and a board of coming weekends. |
+
+## See the prototypes
+
+They are plain HTML, CSS and JavaScript, with nothing to install. From this folder, start any static file server:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000/prototypes/film.html>.
+
+`npm run stage` copies each prototype to `dist/prototypes/`, with only the files it needs, ready to upload.
+
+## Change facts and prices
+
+- `prototypes/shared/villa.js` holds the group size, WhatsApp number, Airbnb link and prices. The prices are Airbnb's totals from 31 December 2026, until there is a direct rate.
+- `prototypes/shared/snapshot.js` holds the booked dates the prototypes show. They are a copy of the Airbnb calendar on 1 January 2027 and don't update.
+
+## Live availability
+
+`api/availability.js` reads the Airbnb calendar and returns booked dates only. It is ready but not connected yet:
+
+1. In Airbnb, open the listing's calendar, then **Availability**, then **Connect calendars**, and copy the export link.
+2. Save the link as `CALENDAR_FEED_URLS` in the hosting provider's private settings. To add calendars from other sites, separate the links with a space.
+
+**Never put that link in this repository or in a web page.** The calendar behind it contains reservation links and parts of guests' phone numbers.
+
+If a calendar can't be read, the endpoint answers with an error and no dates, so a booked night can never look free. The function is written for Vercel. Another host may need a small wrapper around `GET`.
+
+## Tests
+
+```bash
+npm test
+```
+
+Needs Node 20 or later.

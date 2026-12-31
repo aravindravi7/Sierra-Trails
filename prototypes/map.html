@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sierra Trails map site</title>
+<meta name="claude:search" content="Home page prototype for Sierra Trails, a private pool villa in the hills of Kerala. Visitors turn a 3D relief model of the real hills and raise a sea of cloud until only the villa’s ridge stays clear, fill a dollhouse of room photos with their group to see beds and price per head, and pick from a board of coming weekends. Bold park-brochure look with black bands, contour green and signal orange; also called hill country or the terrain version.">
+<meta name="description" content="A private five-bedroom villa with an infinity pool on five acres at Parunthumpara, Idukki, Kerala. For groups of up to 16. See free dates and prices.">
+<link rel="icon" href="media/icon.png">
+<meta name="theme-color" content="#0e1a14">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/booking.css">
+<style>
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 400 900; font-stretch: 100% 125%; font-display: swap }
+
+/* Stand-ins scaled to the same width, so lines don't jump when the real font arrives. */
+@font-face { font-family: 'Head stand-in'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 112% }
+@font-face { font-family: 'Text stand-in'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); size-adjust: 98% }
+
+:root {
+  color-scheme: only light;
+  --edge: clamp(16px, 3.4vw, 56px);
+  --ink: #0e1a14; --paper: #fbfcf9; --leaf: #1f6b45; --cloud: #dceef6; --flag: #ff5126;
+  --bk-paper: #fbfcf9; --bk-ink: #0e1a14; --bk-accent: #ff5126; --bk-on: #0e1a14; --bk-round: 4px;
+}
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 64px; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 430 17px/1.5 Archivo, 'Text stand-in', system-ui, sans-serif; overflow-x: clip }
+img { display: block; max-width: 100%; height: auto }
+h1, h2, h3, p, figure, blockquote, ul, ol, dl, dd { margin: 0 }
+ul, ol { padding: 0; list-style: none }
+h1, h2 { font-family: Archivo, 'Head stand-in', sans-serif }
+h1 { font-size: clamp(40px, 5.7vw, 92px); font-weight: 790; font-stretch: 112%; line-height: .96; letter-spacing: -.035em; text-wrap: balance }
+h2 { font-size: clamp(24px, 2.4vw, 36px); font-weight: 760; font-stretch: 110%; line-height: 1.05; letter-spacing: -.022em }
+h3 { font-size: 20px; font-weight: 720; line-height: 1.2; letter-spacing: -.01em }
+a { color: inherit; text-underline-offset: 4px }
+:focus-visible { outline: 3px solid var(--flag); outline-offset: 3px }
+.btn { display: inline-grid; place-items: center; min-height: 52px; padding: 6px 24px; border-radius: 4px; background: var(--flag); color: var(--ink); font-weight: 700; text-decoration: none; border: 0; font-size: 17px; cursor: pointer }
+.btn:hover { background: #ff7a57 }
+.band { background: var(--ink); color: #fff; padding: 17px var(--edge) }
+.pad { padding: clamp(28px, 4.4vw, 72px) var(--edge) clamp(48px, 6.4vw, 104px) }
+
+.top { position: sticky; top: 0; z-index: 15; display: flex; align-items: center; gap: 8px; height: 64px; padding: 0 var(--edge); background: var(--ink); color: #fff }
+.top > a:first-child { margin-right: auto; line-height: 44px; font-size: clamp(22px, 2vw, 28px); font-weight: 800; font-stretch: 116%; letter-spacing: -.035em; text-decoration: none; white-space: nowrap }
+.top nav a { display: inline-grid; place-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-weight: 540 }
+.top nav a:hover { color: #ffb29c }
+.top .btn { min-height: 44px; margin-left: 12px }
+.menu { display: none }
+
+/* the hills */
+.hills { position: relative; height: calc(100svh - 64px); min-height: 640px; overflow: clip }
+.model { position: absolute; inset: 0 }
+.model canvas, .model img { position: absolute; inset: 0; width: 100%; height: 100% }
+.model img { object-fit: cover; object-position: 62% 50%; transition: opacity .4s }
+.model canvas { opacity: 0; touch-action: pan-y; cursor: grab; transition: opacity .4s }
+.model canvas.drag { cursor: grabbing }
+.model.live canvas { opacity: 1 }
+.model.live img { opacity: 0 }
+.spot { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-weight: 640; font-size: 15px; line-height: 1.2; opacity: 0 }
+.live .spot { opacity: 1 }
+.live .spot.gone { opacity: 0 }
+.spot span { display: block; translate: -50% -50%; padding: 3px 7px; background: var(--paper); border-radius: 3px }
+.spot.left span { translate: 0 -50% }
+.spot.right span { translate: -100% -50% }
+.spot.villa span { translate: 0 -92px; padding: 8px 12px 9px; background: var(--flag); font-size: 18px; font-weight: 780; border-radius: 0 3px 3px 3px }
+.spot.villa { z-index: 1 }
+.spot.villa::before { content: ''; position: absolute; left: 0; top: -92px; width: 3px; height: 92px; background: var(--flag) }
+.spot.villa::after { content: ''; position: absolute; left: -6px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--flag); box-shadow: 0 0 0 3px var(--ink) }
+.intro { position: relative; width: min(47vw, 760px); padding: clamp(28px, 4.4vw, 68px) 0 0 var(--edge); pointer-events: none }
+.intro p { margin-top: 22px; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.46; max-width: 26em }
+.intro div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 26px; font-weight: 600; pointer-events: auto; width: fit-content }
+.level { position: absolute; left: var(--edge); bottom: clamp(20px, 3vw, 40px); width: min(400px, 100% - 2 * var(--edge)) }
+.level label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700 }
+.level output { font-size: 28px; font-weight: 780; letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.level small { display: block; font-size: 15px; line-height: 1.4; color: #41504a }
+input[type=range] { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer }
+input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--track, var(--ink)) var(--at, 50%), var(--rest, #c9d6d0) var(--at, 50%)) }
+input[type=range]::-moz-range-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--track, var(--ink)) var(--at, 50%), var(--rest, #c9d6d0) var(--at, 50%)) }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -12px; border-radius: 50%; border: 4px solid var(--ink); background: #fff }
+input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; border: 4px solid var(--ink); background: #fff }
+.turn { position: absolute; right: var(--edge); top: clamp(20px, 3vw, 40px); display: flex; gap: 8px; align-items: center; font-weight: 600 }
+.turn span { padding-right: 6px }
+.turn button { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 4px; background: var(--ink); color: #fff; cursor: pointer }
+.turn button:hover { background: #2a3d33 }
+
+/* the villa */
+.villa-photo img { width: 100%; height: clamp(420px, 62vw, 1000px); object-fit: cover; object-position: 50% 62% }
+.quick { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--paper) }
+.quick li { padding: 20px var(--edge) 22px 18px; border-left: 1px solid #c4d0ca; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.3; font-weight: 600 }
+.quick li:first-child { border: 0; padding-left: var(--edge) }
+
+/* the dollhouse */
+.sleep { background: var(--leaf); color: #fff }
+.sleep .pad { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 2.1fr); gap: clamp(28px, 4.4vw, 80px); align-items: start }
+.ask { position: sticky; top: 96px }
+.ask label { font-size: clamp(24px, 2.4vw, 36px); font-weight: 720; letter-spacing: -.02em; line-height: 1.1; display: block }
+.ask output { display: block; font-size: clamp(120px, 14vw, 230px); font-weight: 820; font-stretch: 112%; line-height: .86; letter-spacing: -.06em; margin: 14px 0 8px -6px; font-variant-numeric: tabular-nums }
+.ask input { --track: var(--flag); --rest: #174f34 }
+.ask p { margin-top: 14px; max-width: 32em }
+.ask .each b { font-size: 26px; letter-spacing: -.02em }
+.ask .btn { margin-top: 20px }
+.doll { display: grid; gap: 8px; filter: drop-shadow(0 20px 40px rgb(5 28 17 / .3)) }
+.roof { position: relative; aspect-ratio: 3.9; background: #fff; clip-path: polygon(0 100%, 22% 3%, 45% 62%, 60% 20%, 74% 62%, 86% 26%, 100% 100%) }
+.roof img { position: absolute; inset: 8px 8px 0; width: calc(100% - 16px); height: calc(100% - 8px); object-fit: cover; object-position: 50% 30%; clip-path: polygon(0 100%, 22% 5%, 45% 64%, 60% 23%, 74% 65%, 86% 30%, 99.6% 100%) }
+.roof p { position: absolute; left: 13%; bottom: 14px; padding: 6px 10px; background: #fff; color: var(--ink); font-size: 15px; line-height: 1.3; border-radius: 2px }
+.storey { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; padding: 8px; background: #fff; color: var(--ink) }
+.storey.low { margin-left: 9% }
+.room { grid-column: span 2; display: flex; flex-direction: column }
+.room.half { grid-column: span 3 }
+.room img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover }
+.room.half img { aspect-ratio: 2.3 }
+.room h3 { font-size: 17px; margin-top: 8px; padding-inline: 4px }
+.room p { font-size: 15px; line-height: 1.32; color: #41504a; padding-inline: 4px }
+.beds { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding: 8px 4px 4px }
+.beds i { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 2px #b8c5be; transition: background-color .2s, box-shadow .2s }
+.beds i.mat { border-radius: 5px }
+.beds i.in { background: var(--flag); box-shadow: inset 0 0 0 2px var(--ink) }
+
+/* outside */
+.mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px }
+.mosaic figure { position: relative; grid-column: span 4 }
+.mosaic img { width: 100%; height: 100%; object-fit: cover }
+.mosaic figcaption { position: absolute; left: 0; bottom: 0; padding: 7px 12px 6px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 560 }
+.mosaic figure:nth-child(1) { grid-column: span 8; grid-row: span 2; min-height: clamp(300px, 46vw, 720px) }
+.mosaic figure:nth-child(4), .mosaic figure:nth-child(5) { grid-column: span 3; aspect-ratio: 3 / 4 }
+.mosaic figure:nth-child(6) { grid-column: span 6 }
+.facts { columns: 3 300px; column-gap: clamp(24px, 3.4vw, 56px); margin-top: clamp(24px, 3vw, 44px) }
+.facts p { break-inside: avoid; margin-bottom: 16px }
+
+/* reach */
+.reach { background: var(--ink); color: #fff }
+.reach li { display: grid; grid-template-columns: 2.1fr 3fr 4fr; gap: 6px clamp(16px, 3vw, 48px); align-items: baseline; padding: 14px var(--edge) 12px; border-top: 1px solid #33443b }
+.reach b { font-size: clamp(44px, 6.6vw, 108px); font-weight: 800; font-stretch: 108%; line-height: .92; letter-spacing: -.05em; font-variant-numeric: tabular-nums }
+.reach b small { font-size: .36em; letter-spacing: -.01em; margin-left: .15em; font-weight: 640 }
+.reach h3 { font-size: clamp(22px, 2.2vw, 34px); letter-spacing: -.02em }
+.reach p { color: #c6d3cb; font-size: clamp(16px, 1.3vw, 19px) }
+
+/* arrival */
+.arrive { background: var(--cloud) }
+.reach ul { padding-bottom: clamp(18px, 2.6vw, 40px) }
+.reach + .arrive .band { border-top: 1px solid #33443b }
+.arrive .pad { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 4.4vw, 80px); align-items: center }
+.arrive img { width: 100%; height: clamp(320px, 40vw, 620px); object-fit: cover }
+.arrive li { padding: 18px 0; border-top: 3px solid var(--ink) }
+.arrive li h3 { font-size: clamp(22px, 2.1vw, 30px); letter-spacing: -.02em }
+.arrive li p { margin-top: 5px; max-width: 36em }
+
+/* guests */
+.said { background: var(--flag) }
+.said .pad { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(28px, 4.4vw, 80px); align-items: end; padding-top: clamp(24px, 3vw, 48px) }
+.said > div > div:first-child b { display: block; font-size: clamp(120px, 21vw, 340px); font-weight: 830; font-stretch: 100%; line-height: .8; letter-spacing: -.075em; margin: 12px 0 22px -.04em }
+.bars li { display: grid; grid-template-columns: 74px 1fr 44px; gap: 12px; align-items: center; font-weight: 600; padding: 3px 0 }
+.bars i { height: 14px; width: var(--w); background: var(--ink) }
+.said blockquote { padding: 18px 0 20px; border-top: 3px solid var(--ink) }
+.said blockquote p { font-size: clamp(21px, 1.9vw, 29px); font-weight: 640; line-height: 1.22; letter-spacing: -.018em; text-wrap: pretty }
+.said cite { display: block; margin-top: 8px; font-style: normal; font-size: 16px }
+
+/* small print */
+.spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 72px) }
+.spec div { display: grid; grid-template-columns: 9.4em 1fr; gap: 16px; padding: 13px 0; border-top: 1px solid #c4d0ca }
+.spec dt { font-weight: 700 }
+
+/* weekends */
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: clamp(36px, 4.6vw, 72px) }
+.board button, .board div { min-height: 124px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; font: inherit; color: inherit; border: 0; border-radius: 4px; line-height: 1.25 }
+.board b { font-size: clamp(22px, 2.3vw, 34px); font-weight: 780; font-stretch: 106%; letter-spacing: -.03em; line-height: 1 }
+.board button { background: #bfe0c6; cursor: pointer }
+.board button:hover { background: #a3d3ae }
+.board button span { font-weight: 640 }
+.board div { background: #ecf0ed; color: #56645d }
+.board div b { text-decoration: line-through; text-decoration-thickness: 2px; font-weight: 640 }
+
+footer { background: var(--ink); color: #d3ded7 }
+footer .pad { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 32px clamp(24px, 4vw, 72px) }
+footer img { width: 150px; height: auto }
+footer h3 { color: #fff; margin-bottom: 6px }
+footer li { padding: 2px 0 }
+footer li a { display: inline-block; padding: 5px 0 }
+footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top: 1px solid #33443b; padding-top: 18px }
+
+@media (max-width: 1080px) {
+  .top nav { display: none }
+  .menu { display: inline-grid; place-items: center; min-height: 44px; padding: 0 16px; font: inherit; font-weight: 640; color: inherit; background: #2a3d33; border: 0; border-radius: 4px; cursor: pointer }
+  #menu { position: fixed; inset: 0 0 auto; width: 100%; margin: 0; padding: 14px var(--edge) 24px; border: 0; background: var(--ink); color: #fff }
+  #menu a { display: block; padding: 11px 0; font-size: 28px; font-weight: 740; letter-spacing: -.02em; line-height: 1.1; text-decoration: none; border-bottom: 1px solid #33443b }
+  #menu button { float: right; min-width: 44px; height: 44px; font: inherit; font-weight: 600; color: inherit; background: none; border: 0 }
+}
+@media (max-width: 860px) {
+  .villa-photo img { height: auto; max-height: 84svh }
+  .hills { height: auto; min-height: 0; display: flex; flex-direction: column }
+  .intro { display: contents }
+  .intro h1 { order: -2; padding: 22px var(--edge) 0; position: relative; z-index: 1; pointer-events: none }
+  .model { order: -1; position: relative; inset: auto; height: 96vw; margin-top: -8px }
+  .model img { object-fit: contain }
+  .level { position: static; width: auto; margin: 0 var(--edge) }
+  .intro p { margin: 26px var(--edge) 0; order: 1 }
+  .intro div { margin: 16px var(--edge) 32px; order: 2 }
+  .turn, .north { display: none }
+  .sleep .pad, .arrive .pad, .said .pad { grid-template-columns: minmax(0, 1fr) }
+  .ask { position: static; display: grid; grid-template-columns: 1fr auto; align-items: end }
+  .ask output { font-size: 104px; margin: 0 }
+  .ask input, .ask p, .ask .btn { grid-column: 1 / -1 }
+  .storey { gap: 5px; padding: 5px }
+  .storey.low { margin-left: 0 }
+  .doll { gap: 5px }
+  .room h3 { font-size: 15px }
+  .room p { font-size: 13.5px }
+  .beds i { width: 17px; height: 17px }
+  .roof { aspect-ratio: 2.7 }
+  .roof p { left: 10%; bottom: 8px; font-size: 14px }
+  .mosaic figure { grid-column: span 6; aspect-ratio: 1 }
+  .mosaic figure:nth-child(1), .mosaic figure:nth-child(6) { grid-column: 1 / -1; min-height: 0; aspect-ratio: 3 / 2 }
+  .mosaic figure:nth-child(4), .mosaic figure:nth-child(5) { grid-column: span 6; aspect-ratio: 1 }
+  .quick { grid-template-columns: 1fr 1fr }
+  .quick li, .quick li:first-child { padding: 14px var(--edge) 15px; border: 0; border-bottom: 1px solid #c4d0ca }
+  .quick li:nth-child(even) { border-left: 1px solid #c4d0ca; padding-left: 16px }
+  .reach li { grid-template-columns: minmax(0, 1fr) }
+  .reach b { font-size: 76px }
+  .spec { grid-template-columns: minmax(0, 1fr) }
+  .board { grid-template-columns: 1fr 1fr }
+  footer .pad { grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 760px) {
+  .top .btn { display: none }
+  .intro .btn { display: none }
+  .intro div { gap: 4px 20px; margin-top: 16px }
+  .spec div { grid-template-columns: 7.6em 1fr }
+  footer .pad { grid-template-columns: minmax(0, 1fr) }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="#top">Sierra Trails</a>
+  <nav aria-label="Sections"><a href="#villa">The villa</a><a href="#house">Bedrooms</a><a href="#outside">Outside</a><a href="#reach">Nearby</a><a href="#arrive">Getting here</a><a href="#know">Details</a></nav>
+  <button class="menu" popovertarget="menu">Menu</button>
+  <a class="btn" href="#book" data-book>Check dates</a>
+</header>
+<div id="menu" popover>
+  <button popovertarget="menu" popovertargetaction="hide">Close</button>
+  <a href="#villa">The villa</a><a href="#house">Bedrooms</a><a href="#outside">Outside</a><a href="#reach">Nearby</a><a href="#arrive">Getting here</a><a href="#know">Details</a><a href="#book">Dates and prices</a><a href="#contact">Contact</a>
+</div>
+
+<main id="top">
+<section class="hills">
+  <div class="model">
+    <img src="media/hills-poster-1440.webp" srcset="media/hills-poster-860.webp 860w, media/hills-poster-1440.webp 1440w" sizes="100vw" width="1440" height="836" fetchpriority="high" alt="Relief model of the hills around Parunthumpara, with a steep escarpment to the west and the villa on its edge">
+    <canvas aria-hidden="true"></canvas>
+    <div class="spot villa" data-at=".5148 .5616 1018"><span>Sierra Trails</span></div>
+    <div class="spot" data-at="1.02 .37 1000"><span>Thekkady, 23 km</span></div>
+    <div class="spot" data-at="-.02 .03 1180"><span>Vagamon, 36 km</span></div>
+    <div class="spot" data-at="1.02 1.0 1000"><span>Gavi, 32 km</span></div>
+    <div class="spot north" data-at=".5 -.03 1250"><span>North</span></div>
+  </div>
+  <div class="intro">
+    <h1>A whole hillside, for up to sixteen of you.</h1>
+    <p>Sierra Trails is a private five-bedroom villa with an infinity pool, on the edge of the Western Ghats at Parunthumpara, Kerala.</p>
+    <div><a class="btn" href="#book" data-book>Check dates</a><span>Next free weekend: <span data-next-weekend>see the calendar</span><br>Rated 4.78 by 37 Airbnb guests</span></div>
+  </div>
+  <div class="level">
+    <label for="cloud">Raise the morning cloud <output for="cloud" id="cloud-at">980 m</output></label>
+    <input type="range" id="cloud" min="300" max="1300" step="10" value="980">
+    <small>These are the real hills around us. The villa stands about 1,000 m up; the pin is approximate until you book.</small>
+  </div>
+  <div class="turn"><span>Drag to turn</span>
+    <button type="button" data-turn="-.5" aria-label="Turn the hills left"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v5h5M5.6 14.5A7 7 0 1 0 7 7.2L5 10"/></svg></button>
+    <button type="button" data-turn=".5" aria-label="Turn the hills right"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v5h-5M18.4 14.5A7 7 0 1 1 17 7.2L19 10"/></svg></button>
+  </div>
+</section>
+
+<section class="villa-photo" id="villa">
+  <div class="band"><h2>This is the villa on the pin</h2></div>
+  <picture><source media="(max-width: 700px)" srcset="media/dusk-tall-788.webp" width="788" height="1704"><img src="media/dusk-1920.webp" srcset="media/dusk-1000.webp 1000w, media/dusk-1920.webp 1920w" sizes="100vw" width="1920" height="1278" loading="lazy" alt="The villa at dusk, three glass gables lit up on a wooded slope with green hills behind"></picture>
+  <ul class="quick"><li>The whole house is yours, with no other guests</li><li>Five bedrooms, each with its own bathroom</li><li>Infinity pool, open until 10 pm</li><li>Breakfast included, and a chef for the rest</li></ul>
+</section>
+
+<section class="sleep" id="house">
+  <div class="band"><h2>Who sleeps where</h2></div>
+  <div class="pad">
+    <div class="ask">
+      <label for="party">How many of you are coming?</label>
+      <output for="party">12</output>
+      <input type="range" id="party" min="1" max="16" value="12">
+      <p class="each"><b></b> each per night, over a two-night stay</p>
+      <a class="btn" href="#book" data-book>Check dates for 12</a>
+      <p>This is one way to fit your group. You decide who goes where. Round marks are places in beds, square ones are floor mattresses. Every bedroom has its own bathroom.</p>
+    </div>
+    <div class="doll">
+      <div class="roof"><img src="media/gable-1400.webp" srcset="media/gable-800.webp 800w, media/gable-1400.webp 1400w" sizes="(max-width: 860px) 92vw, 62vw" width="1400" height="934" loading="lazy" alt="Glass gable of the loft"><p><b>The loft</b><br>Glazed lounge, washroom, three balconies</p></div>
+      <div class="storey">
+        <div class="room"><img src="media/corner-room-640.webp" srcset="media/corner-room-400.webp 400w, media/corner-room-640.webp 640w" sizes="(max-width: 860px) 31vw, 20vw" width="640" height="853" loading="lazy" alt="King bed facing two walls of glass"><h3>Bedroom one</h3><p>King, balcony</p><div class="beds" data-beds="2 1" aria-hidden="true"></div></div>
+        <div class="room"><img src="media/blue-room-640.webp" srcset="media/blue-room-400.webp 400w, media/blue-room-640.webp 640w" sizes="(max-width: 860px) 31vw, 20vw" width="640" height="853" loading="lazy" alt="King bed beside tall windows"><h3>Bedroom two</h3><p>King, sitting corner</p><div class="beds" data-beds="2 1" aria-hidden="true"></div></div>
+        <div class="room"><img src="media/bunk-room-800.webp" srcset="media/bunk-room-400.webp 400w, media/bunk-room-800.webp 800w" sizes="(max-width: 860px) 31vw, 20vw" width="800" height="1200" loading="lazy" alt="Bunk bed beside a mirrored wardrobe, with the dining table through the door" style="object-position: 50% 62%"><h3>Bedroom five</h3><p>Bunk bed</p><div class="beds" data-beds="2 0" aria-hidden="true"></div></div>
+        <div class="room half"><img src="media/living-800.webp" srcset="media/living-400.webp 400w, media/living-800.webp 800w" sizes="(max-width: 860px) 47vw, 30vw" width="800" height="534" loading="lazy" alt="Living room with folding glass doors"><h3>Living room</h3><p>Sofas, TV, sound system</p></div>
+        <div class="room half"><img src="media/dining-800.webp" srcset="media/dining-400.webp 400w, media/dining-800.webp 800w" sizes="(max-width: 860px) 47vw, 30vw" width="800" height="534" loading="lazy" alt="Long wooden dining table"><h3>Dining and kitchen</h3><p>Long table, full kitchen</p></div>
+      </div>
+      <div class="storey low">
+        <div class="room"><img src="media/queen-room-640.webp" srcset="media/queen-room-400.webp 400w, media/queen-room-640.webp 640w" sizes="(max-width: 860px) 31vw, 20vw" width="640" height="853" loading="lazy" alt="Queen bed under a slatted timber ceiling"><h3>Bedroom three</h3><p>Queen, writing desk</p><div class="beds" data-beds="2 2" aria-hidden="true"></div></div>
+        <div class="room"><img src="media/sunken-800.webp" srcset="media/sunken-400.webp 400w, media/sunken-800.webp 800w" sizes="(max-width: 860px) 31vw, 20vw" width="800" height="600" loading="lazy" alt="Sunken living room with leather sofas"><h3>Sunken lounge</h3><p>Opens to the deck</p></div>
+        <div class="room"><img src="media/glass-room-800.webp" srcset="media/glass-room-400.webp 400w, media/glass-room-800.webp 800w" sizes="(max-width: 860px) 31vw, 20vw" width="800" height="600" loading="lazy" alt="Bed beside corner windows looking at the hills"><h3>Bedroom four</h3><p>Queen, corner glass</p><div class="beds" data-beds="2 2" aria-hidden="true"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="outside">
+  <div class="band"><h2>Pool, balconies and five acres of plantation</h2></div>
+  <div class="pad">
+    <div class="mosaic">
+      <figure><img src="media/pool-1920.webp" srcset="media/pool-1000.webp 1000w, media/pool-1920.webp 1920w" sizes="(max-width: 860px) 100vw, 64vw" width="1920" height="1280" loading="lazy" alt="Pool glowing turquoise at night with the lit glass gable of the villa behind it" style="object-position: 78% 50%"><figcaption>The pool, from 7 am to 10 pm</figcaption></figure>
+      <figure><img src="media/balcony-800.webp" srcset="media/balcony-400.webp 400w, media/balcony-800.webp 800w" sizes="(max-width: 860px) 47vw, 31vw" width="800" height="534" loading="lazy" alt="Timber balcony facing a grassy hill"><figcaption>Bedroom one’s balcony</figcaption></figure>
+      <figure><img src="media/doors-900.webp" srcset="media/doors-400.webp 400w, media/doors-900.webp 900w" sizes="(max-width: 860px) 47vw, 31vw" width="900" height="600" loading="lazy" alt="Folding doors opened onto a timber deck in the trees"><figcaption>Lower deck</figcaption></figure>
+      <figure><img src="media/cardamom-560.webp" srcset="media/cardamom-400.webp 400w, media/cardamom-560.webp 560w" sizes="(max-width: 860px) 47vw, 23vw" width="560" height="996" loading="lazy" alt="Cardamom plants along a forest path"><figcaption>Cardamom</figcaption></figure>
+      <figure><img src="media/stream-560.webp" srcset="media/stream-400.webp 400w, media/stream-560.webp 560w" sizes="(max-width: 860px) 47vw, 23vw" width="560" height="996" loading="lazy" alt="Clear stream over rocks under trees"><figcaption>Stream</figcaption></figure>
+      <figure><img src="media/clear-1600.webp" srcset="media/clear-900.webp 900w, media/clear-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 48vw" width="1600" height="1067" loading="lazy" alt="Cloud filling the valley below the villa in the morning"><figcaption>The valley in the morning</figcaption></figure>
+    </div>
+    <div class="facts">
+      <p><b>Food.</b> Breakfast is included. Our in-house chef cooks Kerala dishes to order until 9 pm. Bring your own food if you like, though our staff can’t prepare it.</p>
+      <p><b>On foot.</b> Plantation walks, trekking into the grassland, birdwatching, and stargazing on clear nights.</p>
+      <p><b>Evenings.</b> Karaoke, carrom, chess and ludo. We can set up a campfire or barbecue for an extra charge.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reach" id="reach">
+  <div class="band"><h2>Within reach</h2></div>
+  <ul>
+    <li><b>1.3<small>km</small></b><h3>Parunthumpara View Point</h3><p>Clifftop views over the Ghats</p></li>
+    <li><b>10<small>km</small></b><h3>Sathram</h3><p>Quiet trails and nature safaris</p></li>
+    <li><b>23<small>km</small></b><h3>Thekkady</h3><p>Wildlife sanctuary, Elephant Junction and spice gardens</p></li>
+    <li><b>32<small>km</small></b><h3>Gavi</h3><p>Dense forest and eco-tourism trips</p></li>
+    <li><b>36<small>km</small></b><h3>Vagamon</h3><p>Rolling meadows and pine forest</p></li>
+  </ul>
+</section>
+
+<section class="arrive" id="arrive">
+  <div class="band"><h2>Don’t drive the last kilometre</h2></div>
+  <div class="pad">
+    <img src="media/track-1400.webp" srcset="media/track-800.webp 800w, media/track-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 50vw" width="1400" height="934" loading="lazy" alt="Unpaved track winding between steep grassy hills">
+    <ol>
+      <li><h3>Park where the road ends</h3><p>There is a supervised parking spot with room for cars, vans and a bus.</p></li>
+      <li><h3>We collect you in our Pajero</h3><p>The track to the villa is unpaved and rough, so please don’t take your own car down it. We drop you back when you leave.</p></li>
+      <li><h3>Check in from 2 pm to 8 pm</h3><p>Check-out is by 11 am.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="said" id="said">
+  <div class="band"><h2>What 37 groups said on Airbnb</h2></div>
+  <div class="pad">
+    <div>
+      <b>4.78</b>
+      <ul class="bars" aria-label="Share of reviews by stars">
+        <li><span>5 stars</span><i style="--w: 86%"></i><span>86%</span></li>
+        <li><span>4 stars</span><i style="--w: 11%"></i><span>11%</span></li>
+        <li><span>1 star</span><i style="--w: 3%"></i><span>3%</span></li>
+      </ul>
+    </div>
+    <div>
+      <blockquote><p>“We arrived from the US as guests and left three days later, almost in tears, feeling like family.”</p><cite>Devanjan, December 2026</cite></blockquote>
+      <blockquote><p>“We were served an unbelievable sadya in the open, surrounded by nature – this meal will remain in my mind for years to come.”</p><cite>Aman, April 2025</cite></blockquote>
+      <blockquote><p>“If we could change one thing, it would be to have booked one more night!”</p><cite>Mathen, ten adults and five children, May 2025</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="know">
+  <div class="band"><h2>Details</h2></div>
+  <div class="pad">
+    <dl class="spec">
+      <div><dt>Space</dt><dd>Entire villa on three levels, five bedrooms, two living rooms, loft</dd></div>
+      <div><dt>Group size</dt><dd>Up to 12 at one price. Four more for a nightly charge, extra beds set up</dd></div>
+      <div><dt>Climate</dt><dd>Ceiling fans and hot water. No air conditioning or heating</dd></div>
+      <div><dt>Steps</dt><dd>Ground-floor bedrooms are reached from outside. Tell us if stairs are hard for anyone</dd></div>
+      <div><dt>Work</dt><dd>Wi-Fi and a desk. Hill internet can be slow, so tell us if you need it for calls</dd></div>
+      <div><dt>Pets</dt><dd>Up to two</dd></div>
+      <div><dt>Smoking</dt><dd>Outdoors only</dd></div>
+      <div><dt>Events</dt><dd>Offsites, celebrations and commercial shoots by arrangement</dd></div>
+      <div><dt>Hosts</dt><dd>Aravind, Superhost for two years, and Ananthu. They usually reply within the hour</dd></div>
+      <div><dt>Story</dt><dd>Began as a family passion project. Affiliated to Kerala Tourism</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="book">
+  <div class="band"><h2>The next eight weekends</h2></div>
+  <div class="pad">
+    <div class="board"></div>
+    <div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://www.airbnb.com/rooms/1313214434808703005">open the calendar on Airbnb</a>.</p></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="pad">
+    <img src="media/logo.webp" width="360" height="339" loading="lazy" alt="Sierra Trails logo: a peak and two firs">
+    <div><h3>Talk to us</h3><ul><li><a href="tel:+917025357700">+91 70253 57700</a></li><li><a href="tel:+918590931445">+91 85909 31445</a></li><li><a href="tel:+16172568515">+1 617 256 8515</a></li><li><a href="mailto:sierratrailsindia@gmail.com">sierratrailsindia@gmail.com</a></li></ul></div>
+    <div><h3>Find us</h3><ul><li>Parunthumpara, Idukki<br>Kerala 685 533, India</li></ul></div>
+    <div><h3>Follow and read</h3><ul><li><a href="https://www.instagram.com/sierratrailsindia">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it">Facebook</a></li><li><a href="https://www.airbnb.com/h/sierratrails">Airbnb listing</a></li><li><a href="https://sierratrails.in/privacy-policy/">Privacy policy</a></li></ul></div>
+    <small>Prototype for review. Photos are from the current website and Airbnb listing. Relief from Mapzen terrain tiles with SRTM data courtesy of the U.S. Geological Survey, heights exaggerated.</small>
+  </div>
+</footer>
+
+<script type="module">
+import { mountBooking } from './shared/booking.js';
+import { drawHills } from './shared/hills.js';
+import { snapshot } from './shared/snapshot.js';
+import { quote, rupees } from './shared/villa.js';
+
+const slot = document.querySelector('#calendar');
+const booking = mountBooking(slot, snapshot);
+
+const clamp = (v) => Math.min(1, Math.max(0, v));
+const fill = (input) => input.style.setProperty('--at', `${((input.value - input.min) / (input.max - input.min)) * 100}%`);
+
+// ---- weekends: free ones open the calendar with those dates chosen ----
+
+const board = document.querySelector('.board');
+board.append(
+  ...booking.weekends(8).map(({ checkIn, checkOut, label, free }) => {
+    const card = document.createElement(free ? 'button' : 'div');
+    const title = document.createElement('b');
+    title.textContent = label;
+    const note = document.createElement('span');
+    note.textContent = free ? `Free, ${rupees(quote(2, 12).perPersonNight)} each a night for 12` : 'Booked';
+    card.append(title, note);
+    if (free) {
+      card.type = 'button';
+      card.addEventListener('click', () => {
+        booking.setStay(checkIn, checkOut);
+        booking.open();
+      });
+    }
+    return card;
+  }),
+);
+
+// ---- the dollhouse fills up: beds first, then a mattress in each room, then the rest ----
+
+const party = document.querySelector('#party');
+const ask = document.querySelector('.ask');
+const beds = [...document.querySelectorAll('.beds')].map((row) => {
+  const [inBeds, onMattresses] = row.dataset.beds.split(' ').map(Number);
+  row.innerHTML = '<i></i>'.repeat(inBeds) + '<i class="mat"></i>'.repeat(onMattresses);
+  return row;
+});
+const places = [...beds.flatMap((row) => [...row.querySelectorAll('i:not(.mat)')]), ...beds.flatMap((row) => [...row.querySelectorAll('.mat')].slice(0, 1)), ...beds.flatMap((row) => [...row.querySelectorAll('.mat')].slice(1))];
+
+function seat(guests) {
+  party.value = guests;
+  fill(party);
+  places.forEach((spot, i) => spot.classList.toggle('in', i < guests));
+  ask.querySelector('output').textContent = guests;
+  ask.querySelector('.each b').textContent = rupees(quote(2, guests).perPersonNight);
+  ask.querySelector('.btn').textContent = `Check dates for ${guests}`;
+}
+party.addEventListener('input', () => booking.setGuests(Number(party.value)));
+slot.addEventListener('stay', ({ detail }) => seat(detail.guests));
+seat(booking.guests);
+
+// ---- the hills ----
+
+const model = document.querySelector('.model');
+const canvas = model.querySelector('canvas');
+const cloud = document.querySelector('#cloud');
+const spots = [...model.querySelectorAll('.spot')].map((el) => {
+  const [u, v, metres] = el.dataset.at.split(' ').map(Number);
+  return { el, at: [u, v], metres };
+});
+const small = matchMedia('(max-width: 860px)');
+const START = { turn: -1.05, cloud: 300 };
+const REST = { turn: -0.38, cloud: Number(cloud.value) };
+const view = { ...START, tilt: 0.6, distance: 4, shift: [0, 0], drift: 0 };
+let draw = () => {};
+let moving = 0;
+
+const frameModel = () => {
+  Object.assign(view, small.matches ? { distance: 4.35, shift: [0, 0.06], tilt: 0.66 } : { distance: 4.3, shift: [0.42, 0.02], tilt: 0.6 });
+  draw();
+};
+
+function label(place) {
+  const { clientWidth: width, clientHeight: height } = canvas;
+  for (const { el, at, metres } of spots) {
+    const [x, y] = place(at, Math.max(metres, el.classList.contains('villa') ? metres : view.cloud + 40));
+    el.style.translate = `${x * width}px ${y * height}px`;
+    el.classList.toggle('left', x < 0.12);
+    el.classList.toggle('right', x > 0.88);
+    el.classList.toggle('gone', x < 0 || x > 1 || y < 0.03 || y > 0.97);
+  }
+}
+const showLevel = () => {
+  cloud.value = view.cloud;
+  document.querySelector('#cloud-at').textContent = `${(Math.round(view.cloud / 10) * 10).toLocaleString('en-IN')} m`;
+  fill(cloud);
+};
+
+function glide(to, ms) {
+  cancelAnimationFrame(moving);
+  const from = { turn: view.turn, cloud: view.cloud, drift: view.drift };
+  const start = performance.now();
+  const step = (now) => {
+    const k = clamp((now - start) / ms);
+    const e = 1 - (1 - k) ** 3;
+    for (const key of Object.keys(to)) view[key] = from[key] + (to[key] - from[key]) * e;
+    view.drift = from.drift + (ms / 1000) * 0.5 * e;
+    if ('cloud' in to) showLevel();
+    draw();
+    moving = k < 1 ? requestAnimationFrame(step) : 0;
+  };
+  moving = requestAnimationFrame(step);
+}
+
+cloud.addEventListener('input', () => {
+  cancelAnimationFrame(moving);
+  view.cloud = Number(cloud.value);
+  view.drift += 0.02;
+  showLevel();
+  draw();
+});
+showLevel();
+
+let grip = null;
+canvas.addEventListener('pointerdown', (event) => {
+  cancelAnimationFrame(moving);
+  canvas.setPointerCapture(event.pointerId);
+  canvas.classList.add('drag');
+  grip = event.clientX;
+});
+canvas.addEventListener('pointermove', (event) => {
+  if (grip === null) return;
+  view.turn += (event.clientX - grip) * 0.0065;
+  grip = event.clientX;
+  draw();
+});
+for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type, () => {
+  grip = null;
+  canvas.classList.remove('drag');
+});
+document.querySelector('.turn').addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (button) glide({ turn: view.turn + Number(button.dataset.turn) }, 700);
+});
+
+async function startModel() {
+  try {
+    draw = await drawHills(canvas, 'media/hills.webp', view, label);
+  } catch {
+    document.querySelectorAll('.level, .turn').forEach((el) => (el.hidden = true)); // The picture stays in place.
+    return;
+  }
+  frameModel();
+  model.classList.add('live');
+  new ResizeObserver(frameModel).observe(canvas);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    Object.assign(view, REST);
+    showLevel();
+    draw();
+  } else {
+    glide(REST, 3600);
+  }
+}
+// The picture is already there, so the 3D version can wait until the page is ready to use.
+addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(startModel));
+
+document.querySelector('#menu').addEventListener('click', (event) => {
+  if (event.target.closest('a')) event.currentTarget.hidePopover();
+});
+</script>
+</body>
+</html>
