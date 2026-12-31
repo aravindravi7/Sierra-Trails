@@ -464,7 +464,8 @@ html:has(.bk-dialog[open]) {
     justify-content: space-between;
     gap: 12px;
     padding: 10px 16px max(10px, env(safe-area-inset-bottom));
-    background: var(--bk-paper);
+    /* Not quite solid: over a WebGL canvas, Chrome hides the wrong strip behind a solid bar. */
+    background: color-mix(in srgb, var(--bk-paper) 98.5%, transparent);
     border-top: 1px solid var(--line);
     transition: translate 0.25s;
   }
