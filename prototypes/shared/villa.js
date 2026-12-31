@@ -1,6 +1,8 @@
 // The facts and prices every prototype shows, so each is changed in one place.
 import { addDays, weekday } from '../../src/lib/calendar/dates.js';
 
+export { addDays, weekday };
+
 export const villa = {
   timeZone: 'Asia/Kolkata',
   maxGuests: 16,

@@ -374,7 +374,7 @@ footer :focus-visible, .printer :focus-visible, #house :focus-visible { outline-
     <div><h3>Arriving and leaving</h3><p>Check in from 2 pm to 8 pm, check out by 11 am.</p></div>
     <div><h3>Room for 16</h3><p>In beds and on mattresses we set up before you arrive. Every bedroom has its own bathroom, with hot water.</p></div>
     <div><h3>Your kitchen or ours</h3><p>Our chef cooks to order and you only pay for what you ask for. The full kitchen is yours too.</p></div>
-    <div><h3>Evenings in</h3><p>Karaoke, carrom, chess and ludo in the loft. Campfires and barbecues are set up on request, for an extra charge.</p></div>
+    <div><h3>Evenings in</h3><p>Karaoke, carrom, chess and ludo are all here. Campfires and barbecues are set up on request, for an extra charge.</p></div>
     <div><h3>Cool hill air</h3><p>Evenings are cool up here, so bring something warm. There is Wi-Fi, and a desk in bedroom three.</p></div>
     <div><h3>Steps between floors</h3><p>The two ground-floor bedrooms are reached by outside steps. Tell us if stairs are hard for anyone and we will plan the rooms.</p></div>
     <div><h3>Pets, offsites, parties</h3><p>Bring up to two pets. Offsites, celebrations and shoots are all possible, just tell us what you have in mind.</p></div>
@@ -404,14 +404,13 @@ footer :focus-visible, .printer :focus-visible, #house :focus-visible { outline-
 </footer>
 
 <script type="module">
-import { addDays, weekday } from '../src/lib/calendar/dates.js';
 import { mountBooking } from './shared/booking.js';
 import { enquiry, plural, whatsAppLink } from './shared/enquiry.js';
 import { loadMenu } from './shared/menu.js';
 import { rooms } from './shared/rooms.js';
 import { snapshot } from './shared/snapshot.js';
 import { mountTour } from './shared/tour.js';
-import { quote, rupees, villa } from './shared/villa.js';
+import { addDays, quote, rupees, villa, weekday } from './shared/villa.js';
 
 const $ = (selector, within = document) => within.querySelector(selector);
 const $$ = (selector, within = document) => [...within.querySelectorAll(selector)];

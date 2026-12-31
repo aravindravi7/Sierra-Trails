@@ -1,71 +1,71 @@
-group,dish,details,kind,price,show
-Breakfast,Idli combo,"4 idlis, chutney, sambar, tea or coffee",veg,200,yes
-Breakfast,Dosa combo,"3 dosas, chutney, sambar, tea or coffee",veg,200,yes
-Breakfast,Puttu and kadala curry,2 pieces,veg,225,yes
-Breakfast,Puttu and egg curry,2 pieces,egg,250,yes
-Breakfast,Appam with kadala or veg korma,3 pieces,veg,225,yes
-Breakfast,Appam with egg roast,3 pieces,egg,250,yes
-Breakfast,Chapathi with kadala or veg korma,3 pieces,veg,225,yes
-Breakfast,Chapathi with egg roast,3 pieces,egg,250,yes
-Breakfast,Porotta with kadala or veg korma,3 pieces,veg,250,yes
-Breakfast,Porotta with egg roast,3 pieces,egg,275,yes
-Breakfast,"Bread toast, jam and butter",4 pieces,veg,120,yes
-Breakfast,American breakfast,"Sausage or bacon, eggs, beans, toast and a drink",meat,380,yes
-Snacks,Chicken spring roll,6 pieces,meat,180,yes
-Snacks,Chicken sausage,,meat,180,yes
-Snacks,Cocktail sausage,,meat,200,yes
-Snacks,Bacon,,meat,200,yes
-Snacks,Chicken nuggets,6 pieces,meat,180,yes
-Snacks,Chicken cutlet,3 pieces,meat,200,yes
-Snacks,French fries,,veg,160,yes
-Snacks,Egg omelette,,egg,60,yes
-Snacks,Egg bull’s eye,,egg,60,yes
-Snacks,Egg burji,,egg,100,yes
-Snacks,Egg Maggi,,egg,120,yes
-Barbecue,Chicken barbecue,6 pieces,meat,1400,yes
-Barbecue,Pork barbecue,6 pieces,meat,1600,yes
-Barbecue,Pineapple barbecue,,veg,800,yes
-Barbecue,Paneer barbecue,,veg,1000,yes
-Barbecue,Potato barbecue,,veg,800,yes
-Chicken,Butter chicken masala,,meat,320,yes
-Chicken,Chicken pasta,White or red sauce,meat,350,yes
-Chicken,Garlic chicken,,meat,300,yes
-Chicken,Chilly chicken,,meat,300,yes
-Chicken,Chicken stew,,meat,300,yes
-Chicken,Chicken fry,,meat,270,yes
-Chicken,Chicken 65,10 pieces,meat,300,yes
-Chicken,Chicken masala,,meat,250,yes
-Chicken,Kappa biryani,,meat,250,yes
-Beef and pork,Beef chilly,,meat,340,yes
-Beef and pork,Beef pepper fry,,meat,350,yes
-Beef and pork,Beef coconut fry,,meat,350,yes
-Beef and pork,Beef pasta,White or red sauce,meat,380,yes
-Beef and pork,Beef masala,,meat,320,yes
-Beef and pork,Pork masala,,meat,320,yes
-Beef and pork,Pork fry,,meat,350,yes
-Beef and pork,Chilly pork,,meat,340,yes
-Egg and vegetables,Egg masala,,egg,180,yes
-Egg and vegetables,Paneer butter masala,,veg,300,yes
-Egg and vegetables,Gobi Manchurian,,veg,280,yes
-Egg and vegetables,Chilly gobi,,veg,280,yes
-Egg and vegetables,Vegetable kurma,,veg,200,yes
-Egg and vegetables,Vegetable stew,,veg,230,yes
-Egg and vegetables,Dal makhani,,veg,200,yes
-Egg and vegetables,Dal fry,,veg,180,yes
-Rice,Chicken fried rice,,meat,300,yes
-Rice,Beef fried rice,,meat,350,yes
-Rice,Mixed fried rice,,meat,350,yes
-Rice,Egg fried rice,,egg,250,yes
-Rice,Veg fried rice,,veg,230,yes
-Rice,Ghee rice,,veg,200,yes
-Rice,Curd rice,,veg,200,yes
-Rice,Veg pulao,,veg,230,yes
-Breads,Chapathi,,veg,30,yes
-Breads,Kerala parotta,,veg,35,yes
-Breads,Wheat parotta,,veg,40,yes
-Breads,Appam,,veg,30,yes
-Breads,Puttu,2 pieces,veg,80,yes
-Breads,Poori,2 pieces,veg,60,yes
-Breads,Bread toast,,veg,80,yes
-Breads,Bread and peanut butter,,veg,80,yes
-Breads,Bread and jam,,veg,80,yes
+group,dish,details,kind
+Breakfast,Idli combo,"4 idlis, chutney, sambar, tea or coffee",veg
+Breakfast,Dosa combo,"3 dosas, chutney, sambar, tea or coffee",veg
+Breakfast,Puttu and kadala curry,2 pieces,veg
+Breakfast,Puttu and egg curry,2 pieces,egg
+Breakfast,Appam with kadala or veg korma,3 pieces,veg
+Breakfast,Appam with egg roast,3 pieces,egg
+Breakfast,Chapathi with kadala or veg korma,3 pieces,veg
+Breakfast,Chapathi with egg roast,3 pieces,egg
+Breakfast,Porotta with kadala or veg korma,3 pieces,veg
+Breakfast,Porotta with egg roast,3 pieces,egg
+Breakfast,"Bread toast, jam and butter",4 pieces,veg
+Breakfast,American breakfast,"Sausage or bacon, eggs, beans, toast and a drink",meat
+Snacks,Chicken spring roll,6 pieces,meat
+Snacks,Chicken sausage,,meat
+Snacks,Cocktail sausage,,meat
+Snacks,Bacon,,meat
+Snacks,Chicken nuggets,6 pieces,meat
+Snacks,Chicken cutlet,3 pieces,meat
+Snacks,French fries,,veg
+Snacks,Egg omelette,,egg
+Snacks,Egg bull’s eye,,egg
+Snacks,Egg burji,,egg
+Snacks,Egg Maggi,,egg
+Barbecue,Chicken barbecue,6 pieces,meat
+Barbecue,Pork barbecue,6 pieces,meat
+Barbecue,Pineapple barbecue,,veg
+Barbecue,Paneer barbecue,,veg
+Barbecue,Potato barbecue,,veg
+Chicken,Butter chicken masala,,meat
+Chicken,Chicken pasta,White or red sauce,meat
+Chicken,Garlic chicken,,meat
+Chicken,Chilly chicken,,meat
+Chicken,Chicken stew,,meat
+Chicken,Chicken fry,,meat
+Chicken,Chicken 65,10 pieces,meat
+Chicken,Chicken masala,,meat
+Chicken,Kappa biryani,,meat
+Beef and pork,Beef chilly,,meat
+Beef and pork,Beef pepper fry,,meat
+Beef and pork,Beef coconut fry,,meat
+Beef and pork,Beef pasta,White or red sauce,meat
+Beef and pork,Beef masala,,meat
+Beef and pork,Pork masala,,meat
+Beef and pork,Pork fry,,meat
+Beef and pork,Chilly pork,,meat
+Egg and vegetables,Egg masala,,egg
+Egg and vegetables,Paneer butter masala,,veg
+Egg and vegetables,Gobi Manchurian,,veg
+Egg and vegetables,Chilly gobi,,veg
+Egg and vegetables,Vegetable kurma,,veg
+Egg and vegetables,Vegetable stew,,veg
+Egg and vegetables,Dal makhani,,veg
+Egg and vegetables,Dal fry,,veg
+Rice,Chicken fried rice,,meat
+Rice,Beef fried rice,,meat
+Rice,Mixed fried rice,,meat
+Rice,Egg fried rice,,egg
+Rice,Veg fried rice,,veg
+Rice,Ghee rice,,veg
+Rice,Curd rice,,veg
+Rice,Veg pulao,,veg
+Breads,Chapathi,,veg
+Breads,Kerala parotta,,veg
+Breads,Wheat parotta,,veg
+Breads,Appam,,veg
+Breads,Puttu,2 pieces,veg
+Breads,Poori,2 pieces,veg
+Breads,Bread toast,,veg
+Breads,Bread and peanut butter,,veg
+Breads,Bread and jam,,veg

@@ -2,14 +2,20 @@
 
 The new website for Sierra Trails, a private pool villa at Parunthumpara, Kerala.
 
-The project is at the prototype stage. There are four different home pages to choose from. All four use the same calendar, prices and facts.
+The project is at the prototype stage. There are eight different home pages to choose from. All of them use the same calendar, prices and facts.
 
 | Page | Idea |
 | --- | --- |
+| `prototypes/kit.html` | The villa as a boxed toy: a 3D model that turns to night, comes apart floor by floor as you scroll and fills up with your people. |
+| `prototypes/drive.html` | A playable road painted like a Kerala lorry. Hold the pedal, blow the horn at the goats and arrive at the lit villa. |
+| `prototypes/ticket.html` | One giant sentence to finish. The letters stretch to fill the screen, then your trip prints as a ticket. |
+| `prototypes/wall.html` | The whole site as one endless painted wall of photos to drag in any direction. |
 | `prototypes/fly.html` | Scrolling flies down through the cloud over the real hills to the house, where the 3D model turns into the photograph. |
 | `prototypes/film.html` | Scrolling plays the drone film of the last kilometre while a milestone counts down to zero. |
 | `prototypes/day.html` | One day at the villa. Drag the sun to change the time in the valley. |
 | `prototypes/map.html` | Fly around the real hills in 3D, a bed planner for groups and a board of coming weekends. |
+
+The last four (`fly`, `film`, `day` and `map`) are frozen: they only get corrections to facts and prices.
 
 ## See the prototypes
 
@@ -19,7 +25,7 @@ They are plain HTML, CSS and JavaScript, with nothing to install. From this fold
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000/prototypes/fly.html>.
+Then open <http://localhost:8000/prototypes/kit.html>.
 
 `npm run stage` copies each prototype to `dist/prototypes/`, with only the files it needs, ready to upload.
 
@@ -29,6 +35,26 @@ Then open <http://localhost:8000/prototypes/fly.html>.
 - `prototypes/shared/rooms.js` holds the rooms, their photos and descriptions for the house tour.
 - `prototypes/shared/enquiry.js` writes the WhatsApp message people send, from their name, dates, adults and kids.
 - `prototypes/shared/snapshot.js` holds the booked dates the prototypes show. They are a copy of the Airbnb calendar on 1 January 2027 and don't update.
+
+## The menu
+
+Every page shows dish names with a vegetarian, egg or meat mark, and no prices. The prototypes read them from `prototypes/shared/menu.csv`.
+
+The finished site is meant to read a Google Sheet, so that changing a dish or a price needs no developer. `api/menu.js` is ready for that:
+
+1. Make a Google Sheet with the columns `group`, `dish`, `details`, `kind` (veg, egg or meat), `price` and `show`. Type `no` under `show` to hide a dish for a while.
+2. In the sheet, choose **File**, **Share**, **Publish to web**, pick the menu tab and **Comma-separated values**, and save the link as `MENU_SHEET_URL` in the hosting provider's settings.
+3. To show prices, also set `MENU_SHOW_PRICES` to `yes`. Until then prices never leave the server.
+
+The site picks up a change within a few minutes. If the sheet can't be read, guests see the saved copy instead of an empty menu.
+
+## The painted road
+
+`prototypes/shared/road.js` runs the drive and `prototypes/shared/lorry.js` draws everything on it. The road rises and falls like the real track and the horizon is the real skyline, both from Copernicus DEM GLO-30. The villa is traced from the dusk photograph.
+
+## The toy villa
+
+The pictures named `media/kit-*` are renders of a 3D model of the villa, made in Blender from the photographs and the room plan. The model is a drawing, not a survey: sizes and furniture are approximate.
 
 ## The 3D hills
 

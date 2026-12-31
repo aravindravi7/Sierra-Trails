@@ -1,16 +1,19 @@
 // Copies each prototype to dist/prototypes/<name>/ with only the files it uses, so every
 // one can be uploaded to a static host on its own.
-import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT = join(ROOT, 'dist', 'prototypes');
+const media = await readdir(join(ROOT, 'prototypes', 'media'));
 
 function* linksIn(text, path) {
   for (const [, link] of text.matchAll(/\bfrom '(\.[^']+)'/g)) yield posix.join(posix.dirname(path), link);
   for (const [link] of text.matchAll(/\b(?:media|fonts|shared)\/[\w-]+\.\w+/g)) yield link;
   for (const [, film] of text.matchAll(/'([\w-]+\.(?:mp4|webm))'/g)) yield `media/${film}`;
+  // A page that builds numbered names itself says so in a comment, such as media/kit-seq-*.webp.
+  for (const [, start, end] of text.matchAll(/\bmedia\/([\w-]+-)\*(\.\w+)/g)) yield* media.filter((name) => name.startsWith(start) && name.endsWith(end)).map((name) => `media/${name}`);
 }
 
 async function stage(name) {
@@ -36,4 +39,4 @@ async function stage(name) {
   console.log(`dist/prototypes/${name}: ${done.size} files`);
 }
 
-for (const name of ['fly', 'film', 'day', 'map']) await stage(name);
+for (const name of ['fly', 'film', 'day', 'map', 'wall', 'ticket', 'drive', 'kit']) await stage(name);
