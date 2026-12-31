@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sierra Trails map site</title>
-<meta name="claude:search" content="Home page prototype for Sierra Trails, a private pool villa in the hills of Kerala. Visitors turn a 3D relief model of the real hills and raise a sea of cloud until only the villa’s ridge stays clear, fill a dollhouse of room photos with their group to see beds and price per head, and pick from a board of coming weekends. Bold park-brochure look with black bands, contour green and signal orange; also called hill country or the terrain version.">
+<meta name="claude:search" content="Home page prototype for Sierra Trails, a private pool villa in the hills of Kerala. Visitors fly around the real hills, trees, village and villa in 3D, built from elevation and satellite data, and raise a sea of cloud through the valleys, fill a dollhouse of room photos with their group to see beds and price per head, and pick from a board of coming weekends. Bold park-brochure look with black bands, contour green and signal orange; also called hill country or the terrain version.">
 <meta name="description" content="A private five-bedroom villa with an infinity pool on five acres at Parunthumpara, Idukki, Kerala. For groups of up to 16. See free dates and prices.">
 <link rel="icon" href="media/icon.png">
 <meta name="theme-color" content="#0e1a14">
@@ -48,40 +48,45 @@ a { color: inherit; text-underline-offset: 4px }
 .menu { display: none }
 
 /* the hills */
-.hills { position: relative; height: calc(100svh - 64px); min-height: 600px; overflow: clip }
-.model { position: absolute; inset: 0 }
+.hills { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: calc(100svh - 64px); min-height: 580px; background: var(--cloud) }
+.model { grid-area: 1 / 1; position: relative; overflow: hidden }
 .model canvas, .model img { position: absolute; inset: 0; width: 100%; height: 100% }
-.model img { object-fit: cover; object-position: 62% 50%; transition: opacity .4s }
-.model canvas { opacity: 0; touch-action: pan-y; cursor: grab; transition: opacity .4s }
+.model img { object-fit: cover; transition: opacity .6s }
+.model canvas { opacity: 0; touch-action: pan-y; cursor: grab; transition: opacity .6s }
 .model canvas.drag { cursor: grabbing }
 .model.live canvas { opacity: 1 }
 .model.live img { opacity: 0 }
-.spot { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-weight: 640; font-size: 15px; line-height: 1.2; opacity: 0 }
+.spot { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-weight: 640; font-size: 15px; line-height: 1.2; opacity: 0; transition: opacity .25s }
 .live .spot { opacity: 1 }
 .live .spot.gone { opacity: 0 }
-.spot span { display: block; translate: -50% -50%; padding: 3px 7px; background: var(--paper); border-radius: 3px }
-.spot.left span { translate: 0 -50% }
-.spot.right span { translate: -100% -50% }
-.spot.villa span { translate: 0 -92px; padding: 8px 12px 9px; background: var(--flag); font-size: 18px; font-weight: 780; border-radius: 0 3px 3px 3px }
-.spot.villa { z-index: 1 }
-.spot.villa::before { content: ''; position: absolute; left: 0; top: -92px; width: 3px; height: 92px; background: var(--flag) }
-.spot.villa::after { content: ''; position: absolute; left: -6px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--flag); box-shadow: 0 0 0 3px var(--ink) }
-.intro { position: relative; width: min(47vw, 760px); padding: clamp(28px, 4.4vw, 68px) 0 0 var(--edge); pointer-events: none }
-.intro p { margin-top: 22px; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.46; max-width: 26em }
-.intro div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 26px; font-weight: 600; pointer-events: auto; width: fit-content }
-.level { position: absolute; left: var(--edge); bottom: clamp(20px, 3vw, 40px); width: min(400px, 100% - 2 * var(--edge)) }
-.level label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700 }
-.level output { font-size: 28px; font-weight: 780; letter-spacing: -.02em; font-variant-numeric: tabular-nums }
-.level small { display: block; font-size: 15px; line-height: 1.4; color: #41504a }
+.spot span { position: absolute; left: 0; bottom: var(--up, 34px); padding: 4px 8px; background: var(--paper); border-radius: 0 3px 3px 3px }
+.spot::before { content: ''; position: absolute; left: 0; bottom: 0; width: 2px; height: var(--up, 34px); background: var(--paper) }
+.spot.far { font-size: 14px }
+.spot.far span { translate: -50% 0; background: none; text-align: center; padding: 0 0 3px }
+.spot.far::before { width: 1.5px; background: var(--ink); opacity: .6 }
+.spot.villa { --up: 76px; z-index: 1 }
+.spot.villa span { padding: 8px 12px 9px; background: var(--flag); font-size: 18px; font-weight: 780 }
+.spot.villa::before { width: 3px; background: var(--flag) }
+.intro { grid-area: 1 / 1; position: relative; z-index: 2; align-self: start; padding: clamp(18px, 4.6vh, 48px) var(--edge) 0; pointer-events: none }
+.intro h1 { font-size: clamp(38px, min(5.2vw, 8.6vh), 88px); max-width: 13.4em }
+.intro div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: clamp(12px, 2.4vh, 22px); font-weight: 600 }
+.intro p { max-width: 29em; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.4; font-weight: 520 }
+.intro a { pointer-events: auto }
+.intro::before { content: ''; position: absolute; inset: 0 24% -90px 0; z-index: -1; background: radial-gradient(farthest-side at 20% 45%, rgb(213 230 238 / .85), rgb(213 230 238 / .5) 55%, rgb(213 230 238 / 0)) }
+.deck { grid-row: 2; display: grid; grid-template-columns: minmax(230px, 1fr) auto auto; gap: 10px clamp(20px, 3vw, 48px); align-items: center; padding: 12px var(--edge); background: var(--ink); color: #fff; z-index: 3 }
+.level { display: grid; grid-template-columns: auto minmax(90px, 1fr) auto; gap: 0 16px; align-items: center; font-weight: 640; --track: #fff; --rest: #3d5247 }
+.level output { font-size: 20px; font-weight: 760; font-variant-numeric: tabular-nums; min-width: 4em; text-align: right }
 input[type=range] { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer }
 input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--track, var(--ink)) var(--at, 50%), var(--rest, #c9d6d0) var(--at, 50%)) }
 input[type=range]::-moz-range-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--track, var(--ink)) var(--at, 50%), var(--rest, #c9d6d0) var(--at, 50%)) }
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -12px; border-radius: 50%; border: 4px solid var(--ink); background: #fff }
 input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; border: 4px solid var(--ink); background: #fff }
-.turn { position: absolute; right: var(--edge); top: clamp(20px, 3vw, 40px); display: flex; gap: 8px; align-items: center; font-weight: 600 }
-.turn span { padding-right: 6px }
-.turn button { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 4px; background: var(--ink); color: #fff; cursor: pointer }
-.turn button:hover { background: #2a3d33 }
+.deck button { min-height: 44px; border: 0; border-radius: 4px; background: #2a3d33; color: #fff; font: inherit; font-weight: 620; cursor: pointer }
+.deck button:hover { background: #3a5145 }
+.looks, .turn { display: flex; gap: 6px }
+.looks button { flex: none; padding: 0 16px; white-space: nowrap }
+.deck .looks [aria-pressed=true] { background: #fff; color: var(--ink) }
+.turn button { width: 48px; display: grid; place-items: center }
 
 /* the villa */
 .villa-photo img { width: 100%; height: clamp(420px, 62vw, 1000px); object-fit: cover; object-position: 50% 62% }
@@ -181,7 +186,8 @@ footer li a { display: inline-block; padding: 5px 0 }
 footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top: 1px solid #33443b; padding-top: 18px }
 
 @media (max-width: 1080px) {
-  .hills { min-height: 660px }
+  .deck { grid-template-columns: minmax(0, 1fr) auto }
+  .level { grid-column: 1 / -1 }
   .top nav { display: none }
   .menu { display: inline-grid; place-items: center; min-height: 44px; padding: 0 16px; font: inherit; font-weight: 640; color: inherit; background: #2a3d33; border: 0; border-radius: 4px; cursor: pointer }
   #menu { position: fixed; inset: 0 0 auto; width: 100%; margin: 0; padding: 14px var(--edge) 24px; border: 0; background: var(--ink); color: #fff }
@@ -190,15 +196,17 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
 }
 @media (max-width: 860px) {
   .villa-photo img { height: auto; max-height: 84svh }
-  .hills { height: auto; min-height: 0; display: flex; flex-direction: column }
+  .hills { height: auto; min-height: 0; display: flex; flex-direction: column; background: none }
   .intro { display: contents }
-  .intro h1 { order: -2; padding: 22px var(--edge) 0; position: relative; z-index: 1; pointer-events: none }
-  .model { order: -1; position: relative; inset: auto; height: min(96vw, 88svh); margin-top: -8px }
-  .model img { object-fit: contain }
-  .level { position: static; width: auto; margin: 0 var(--edge) }
-  .intro p { margin: 26px var(--edge) 0; order: 1 }
-  .intro div { margin: 16px var(--edge) 32px; order: 2 }
-  .turn, .north { display: none }
+  .intro::before { display: none }
+  .intro h1 { order: -2; padding: 22px var(--edge) 18px; max-width: none }
+  .model { order: -1; height: min(104vw, 62svh) }
+  .deck { order: 0; grid-template-columns: minmax(0, 1fr); padding-block: 8px 12px }
+  .level { grid-template-columns: 1fr auto }
+  .level input { grid-column: 1 / -1; grid-row: 2 }
+  .looks { overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge) }
+  .turn { display: none }
+  .intro div { order: 1; margin: 20px var(--edge) 30px }
   .sleep .pad, .arrive .pad, .said .pad { grid-template-columns: minmax(0, 1fr) }
   .ask { position: static; display: grid; grid-template-columns: 1fr auto; align-items: end }
   .ask output { font-size: 104px; margin: 0 }
@@ -226,7 +234,6 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
 @media (max-width: 760px) {
   .top .btn { display: none }
   .intro .btn { display: none }
-  .intro div { gap: 4px 20px; margin-top: 16px }
   .spec div { grid-template-columns: 7.6em 1fr }
   footer .pad { grid-template-columns: minmax(0, 1fr) }
 }
@@ -248,27 +255,35 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
 <main id="top">
 <section class="hills">
   <div class="model">
-    <img src="media/hills-poster-1440.webp" srcset="media/hills-poster-860.webp 860w, media/hills-poster-1440.webp 1440w" sizes="100vw" width="1440" height="836" fetchpriority="high" alt="Relief model of the hills around Parunthumpara, with a steep escarpment to the west and the villa on its edge">
+    <picture><source media="(max-width: 860px)" srcset="media/land-poster-780.webp" width="780" height="810"><img src="media/land-poster-1440.webp" width="1440" height="760" fetchpriority="high" alt="The hills around the villa in morning light: a grassy ridge with the house on its far side, a village on the right and cloud filling the valleys behind"></picture>
     <canvas aria-hidden="true"></canvas>
-    <div class="spot villa" data-at=".5148 .5616 1018"><span>Sierra Trails</span></div>
-    <div class="spot" data-at="1.02 .37 1000"><span>Thekkady, 23 km</span></div>
-    <div class="spot" data-at="-.02 .03 1180"><span>Vagamon, 36 km</span></div>
-    <div class="spot" data-at="1.02 1.0 1000"><span>Gavi, 32 km</span></div>
-    <div class="spot north" data-at=".5 -.03 1250"><span>North</span></div>
+    <div class="spot far" data-toward="0"><span>North</span></div>
+    <div class="spot far" data-toward="78"><span>Thekkady<br>23 km</span></div>
+    <div class="spot far" data-toward="126"><span>Sathram<br>10 km</span></div>
+    <div class="spot far" data-toward="136"><span>Gavi<br>32 km</span></div>
+    <div class="spot far" data-toward="180"><span>South</span></div>
+    <div class="spot far" data-toward="270"><span>West</span></div>
+    <div class="spot far" data-toward="316"><span>Vagamon<br>36 km</span></div>
+    <div class="spot" data-at="-757 -141 8"><span>Parunthumpara View Point</span></div>
+    <div class="spot" data-at="640 -820 10"><span>Tea estates</span></div>
+    <div class="spot" data-at="-470 162 4"><span>The last kilometre</span></div>
+    <div class="spot villa" data-at="0 0 12"><span>Sierra Trails</span></div>
   </div>
   <div class="intro">
     <h1>A whole hillside, for up to sixteen of you.</h1>
-    <p>Sierra Trails is a private five-bedroom villa with an infinity pool, on the edge of the Western Ghats at Parunthumpara, Kerala.</p>
-    <div><a class="btn" href="#book" data-book>Check dates</a><span>Next free weekend: <span data-next-weekend>see the calendar</span><br>Rated 4.78 by 37 guests</span></div>
+    <div><p>Sierra Trails is a private five-bedroom villa with an infinity pool, 1,040 metres up in the Western Ghats at Parunthumpara, Kerala.</p><a class="btn" href="#book" data-book>Check dates</a><span>Next free weekend: <span data-next-weekend>see the calendar</span><br>Rated 4.78 by 37 guests</span></div>
   </div>
-  <div class="level">
-    <label for="cloud">Raise the morning cloud <output for="cloud" id="cloud-at">980 m</output></label>
-    <input type="range" id="cloud" min="300" max="1300" step="10" value="980">
-    <small>These are the real hills around us. The villa stands about 1,000 m up; the pin is approximate until you book.</small>
-  </div>
-  <div class="turn"><span>Drag to turn</span>
-    <button type="button" data-turn="-.5" aria-label="Turn the hills left"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v5h5M5.6 14.5A7 7 0 1 0 7 7.2L5 10"/></svg></button>
-    <button type="button" data-turn=".5" aria-label="Turn the hills right"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v5h-5M18.4 14.5A7 7 0 1 1 17 7.2L19 10"/></svg></button>
+  <div class="deck">
+    <div class="level">
+      <label for="cloud">Raise the morning cloud</label>
+      <input type="range" id="cloud" min="400" max="1150" step="10" value="950">
+      <output for="cloud" id="cloud-at">950 m</output>
+    </div>
+    <div class="looks" role="group" aria-label="Look at"><button type="button" data-look="home" aria-pressed="true">The hills</button><button type="button" data-look="villa" aria-pressed="false">The villa</button><button type="button" data-look="cliffs" aria-pressed="false">View point</button><button type="button" data-look="tea" aria-pressed="false">Tea estates</button><button type="button" data-look="whole" aria-pressed="false">From above</button></div>
+    <div class="turn">
+      <button type="button" data-turn="-35" aria-label="Turn left"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v5h5M5.6 14.5A7 7 0 1 0 7 7.2L5 10"/></svg></button>
+      <button type="button" data-turn="35" aria-label="Turn right"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v5h-5M18.4 14.5A7 7 0 1 1 17 7.2L19 10"/></svg></button>
+    </div>
   </div>
 </section>
 
@@ -397,13 +412,13 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
     <div><h3>Talk to us</h3><ul><li><a href="#book" data-book>WhatsApp</a></li><li><a href="tel:+917025357700">+91 70253 57700</a></li><li><a href="tel:+918590931445">+91 85909 31445</a></li><li><a href="tel:+16172568515">+1 617 256 8515</a></li><li><a href="mailto:sierratrailsindia@gmail.com">sierratrailsindia@gmail.com</a></li></ul></div>
     <div><h3>Find us</h3><ul><li>Parunthumpara, Idukki<br>Kerala 685 533, India</li></ul></div>
     <div><h3>Follow and read</h3><ul><li><a href="https://www.instagram.com/sierratrailsindia">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it">Facebook</a></li><li><a href="https://sierratrails.in/privacy-policy/">Privacy policy</a></li></ul></div>
-    <small>Prototype for review. Photos are from the current website and Airbnb listing. Relief from Mapzen terrain tiles with SRTM data courtesy of the U.S. Geological Survey, heights exaggerated.</small>
+    <small>We are also on <a href="https://www.airbnb.com/h/sierratrails">Airbnb</a>, where service charges make the total higher. Prototype for review. Photos are from the current website and listing. Hills: Copernicus DEM GLO-30, © DLR and Airbus 2010–2014, provided under COPERNICUS by the European Union and ESA. Colours contain modified Copernicus Sentinel data 2022–2026. Buildings and places: © OpenStreetMap contributors, Microsoft and Google Open Buildings, via Overture Maps Foundation.</small>
   </div>
 </footer>
 
 <script type="module">
 import { mountBooking } from './shared/booking.js';
-import { drawHills } from './shared/hills.js';
+import { between, openLand } from './shared/land.js';
 import { snapshot } from './shared/snapshot.js';
 import { quote, rupees } from './shared/villa.js';
 
@@ -464,102 +479,143 @@ seat(booking.guests);
 const model = document.querySelector('.model');
 const canvas = model.querySelector('canvas');
 const cloud = document.querySelector('#cloud');
-const spots = [...model.querySelectorAll('.spot')].map((el) => {
-  const [u, v, metres] = el.dataset.at.split(' ').map(Number);
-  return { el, at: [u, v], metres };
-});
+const looks = [...document.querySelectorAll('[data-look]')];
+const spots = [...model.querySelectorAll('.spot')].map((el) => ({ el, toward: Number(el.dataset.toward), at: el.dataset.at?.split(' ').map(Number) }));
 const small = matchMedia('(max-width: 860px)');
-const START = { turn: -1.05, cloud: 300 };
-const REST = { turn: -0.38, cloud: Number(cloud.value) };
-const view = { ...START, tilt: 0.6, distance: 4, shift: [0, 0], drift: 0 };
-let draw = () => {};
-let moving = 0;
-
-const frameModel = () => {
-  Object.assign(view, small.matches ? { distance: 4.35, shift: [0, 0.06], tilt: 0.66 } : { distance: 4.3, shift: [0.42, 0.02], tilt: 0.6 });
-  draw();
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LOOKS = {
+  home: { at: [0, 0, 1020], bearing: 52, tilt: 13, distance: 1350, haze: 0.5 },
+  villa: { at: [-6, 2, 1044], bearing: 58, tilt: 14, distance: 210, haze: 0.4 },
+  cliffs: { at: [-700, -240, 1010], bearing: 68, tilt: 13, distance: 1050, haze: 0.5 },
+  tea: { at: [620, -860, 980], bearing: 158, tilt: 14, distance: 1200, haze: 0.5 },
+  whole: { at: [0, 0, 760], bearing: 62, tilt: 27, distance: 9400, haze: 0 },
 };
+const framed = (look) => ({ ...LOOKS[look], shift: small.matches ? [0, -0.06] : look === 'whole' ? [0.36, -0.21] : [0, -0.3], ...(small.matches && { distance: LOOKS[look].distance * 1.25 }) });
+let look = 'home';
+let view = { ...framed('home'), bearing: 40, cloud: still ? Number(cloud.value) : 700, drift: 6, drawn: still ? 1 : 0 };
+let land = null;
+let moving = 0;
+let touched = performance.now();
 
-function label(place) {
+function paint() {
+  if (!land) return;
+  land.draw(view);
   const { clientWidth: width, clientHeight: height } = canvas;
-  for (const { el, at, metres } of spots) {
-    const [x, y] = place(at, Math.max(metres, el.classList.contains('villa') ? metres : view.cloud + 40));
-    el.style.translate = `${x * width}px ${y * height}px`;
-    el.classList.toggle('left', x < 0.12);
-    el.classList.toggle('right', x > 0.88);
-    el.classList.toggle('gone', x < 0 || x > 1 || y < 0.03 || y > 0.97);
+  const headline = small.matches ? 0 : document.querySelector('.intro').offsetHeight / height;
+  for (const { el, toward, at } of spots) {
+    const { x, y, hidden } = at ? land.place(at, at[2]) : land.toward(toward);
+    const outside = hidden || x < 0.02 || x > 0.97 || y < 0.05 || y > 0.98;
+    const crowded = at ? !el.matches('.villa') && (view.distance < 400 || view.distance > 4000) : view.haze < 0.1 || (x < 0.72 && y < headline + 0.09);
+    const lost = outside || crowded;
+    el.classList.toggle('gone', lost);
+    if (!hidden) el.style.translate = `${x * width}px ${y * height}px`;
   }
 }
-const showLevel = () => {
+function showLevel() {
   cloud.value = view.cloud;
   document.querySelector('#cloud-at').textContent = `${(Math.round(view.cloud / 10) * 10).toLocaleString('en-IN')} m`;
   fill(cloud);
-};
+}
 
-function glide(to, ms) {
+/** Moves the camera to another view. */
+function glide(to, ms = 2200) {
   cancelAnimationFrame(moving);
-  const from = { turn: view.turn, cloud: view.cloud, drift: view.drift };
+  const from = view;
+  const goal = { ...view, ...to };
   const start = performance.now();
+  if (still) ms = 1;
   const step = (now) => {
-    const k = clamp((now - start) / ms);
-    const e = 1 - (1 - k) ** 3;
-    for (const key of Object.keys(to)) view[key] = from[key] + (to[key] - from[key]) * e;
-    view.drift = from.drift + (ms / 1000) * 0.5 * e;
+    const k = land?.tired ? 1 : clamp((now - start) / ms);
+    const eased = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+    view = { ...between(from, goal, eased), drift: from.drift + (now - start) / 1600 };
     if ('cloud' in to) showLevel();
-    draw();
+    paint();
     moving = k < 1 ? requestAnimationFrame(step) : 0;
   };
   moving = requestAnimationFrame(step);
+  touched = start;
 }
-
+function choose(name) {
+  look = name;
+  for (const button of looks) button.setAttribute('aria-pressed', String(button.dataset.look === name));
+  glide(framed(name), name === 'whole' || view.distance > 4000 ? 3200 : 2200);
+}
+document.querySelector('.looks').addEventListener('click', (event) => {
+  const name = event.target.closest('button')?.dataset.look;
+  if (name) choose(name);
+});
+document.querySelector('.turn').addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (button) glide({ bearing: view.bearing + Number(button.dataset.turn) }, 900);
+});
 cloud.addEventListener('input', () => {
   cancelAnimationFrame(moving);
-  view.cloud = Number(cloud.value);
-  view.drift += 0.02;
+  moving = 0;
+  touched = performance.now();
+  view = { ...view, cloud: Number(cloud.value), drawn: 1 };
   showLevel();
-  draw();
+  paint();
 });
 showLevel();
 
 let grip = null;
 canvas.addEventListener('pointerdown', (event) => {
   cancelAnimationFrame(moving);
+  moving = 0;
   canvas.setPointerCapture(event.pointerId);
   canvas.classList.add('drag');
   grip = event.clientX;
 });
 canvas.addEventListener('pointermove', (event) => {
   if (grip === null) return;
-  view.turn += (event.clientX - grip) * 0.0065;
+  view = { ...view, bearing: view.bearing - (event.clientX - grip) * 0.22, drawn: 1 };
   grip = event.clientX;
-  draw();
+  touched = performance.now();
+  paint();
 });
 for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type, () => {
   grip = null;
   canvas.classList.remove('drag');
 });
-document.querySelector('.turn').addEventListener('click', (event) => {
-  const button = event.target.closest('button');
-  if (button) glide({ turn: view.turn + Number(button.dataset.turn) }, 700);
-});
+
+/** The cloud keeps drifting while someone is looking, then rests to save the battery. */
+function drift() {
+  let shown = true;
+  let last = 0;
+  const step = (now) => {
+    if (land.tired) return;
+    requestAnimationFrame(step);
+    if (!shown || moving || grip !== null || now - last < 40 || now - touched > 45000) return;
+    view = { ...view, drift: view.drift + Math.min(now - last, 100) / 2600 };
+    last = now;
+    paint();
+  };
+  new IntersectionObserver(([entry]) => (shown = entry.isIntersecting)).observe(canvas);
+  requestAnimationFrame(step);
+}
 
 async function startModel() {
   try {
-    draw = await drawHills(canvas, 'media/hills.webp', view, label);
+    const size = small.matches ? 1024 : 1536;
+    land = await openLand(canvas, {
+      picture: size === 1024 ? 'media/land-1024.webp' : 'media/land-1536.webp',
+      heights: 'media/land-heights.webp',
+      farPicture: 'media/land-far.webp',
+      farHeights: 'media/land-far-heights.webp',
+    });
   } catch {
-    document.querySelectorAll('.level, .turn').forEach((el) => (el.hidden = true)); // The picture stays in place.
+    document.querySelector('.deck').hidden = true; // The picture stays in place.
     return;
   }
-  frameModel();
+  paint();
   model.classList.add('live');
-  new ResizeObserver(frameModel).observe(canvas);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    Object.assign(view, REST);
-    showLevel();
-    draw();
-  } else {
-    glide(REST, 3600);
-  }
+  new ResizeObserver(() => {
+    if (!moving) view = { ...view, ...framed(look), bearing: view.bearing };
+    paint();
+  }).observe(canvas);
+  if (still) return;
+  glide({ ...framed('home'), cloud: Number(cloud.max) - 200, drawn: 1 }, 4200);
+  drift();
 }
 // The picture is already there, so the 3D version can wait until the page is ready to use.
 addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(startModel));

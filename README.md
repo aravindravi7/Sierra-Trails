@@ -8,7 +8,7 @@ The project is at the prototype stage. There are three different home pages to c
 | --- | --- |
 | `prototypes/film.html` | Scrolling plays the drone film of the last kilometre while a milestone counts down to zero. |
 | `prototypes/day.html` | One day at the villa. Drag the sun to change the time in the valley. |
-| `prototypes/map.html` | A 3D model of the real hills, a bed planner for groups and a board of coming weekends. |
+| `prototypes/map.html` | Fly around the real hills in 3D, a bed planner for groups and a board of coming weekends. |
 
 ## See the prototypes
 
@@ -27,6 +27,16 @@ Then open <http://localhost:8000/prototypes/film.html>.
 - `prototypes/shared/villa.js` holds the group size, WhatsApp number and the direct price per night, one figure for Friday, Saturday and Sunday nights and one for the rest. **Both figures are samples** until the real rates are set.
 - `prototypes/shared/enquiry.js` writes the WhatsApp message people send, from their name, dates, adults and kids.
 - `prototypes/shared/snapshot.js` holds the booked dates the prototypes show. They are a copy of the Airbnb calendar on 1 January 2027 and don't update.
+
+## The 3D hills
+
+`prototypes/shared/land.js` draws the land around the villa from five small files, `media/land-*.webp`, and the building list in `shared/houses.js`. They were made once from open data and only need remaking if the area should change:
+
+- heights: Copernicus DEM GLO-30, 30 m apart
+- colours: seven clear Sentinel-2 satellite photos from 2022 to 2026, blended, with the light added afterwards
+- buildings and place names: Overture Maps, which includes OpenStreetMap
+
+The line of the last kilometre is traced from the satellite photos. It lives at the top of `land.js`, in metres from the house. The pages credit these sources in their footers, which the licences ask for.
 
 ## Live availability
 
