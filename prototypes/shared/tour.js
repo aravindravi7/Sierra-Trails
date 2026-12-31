@@ -13,13 +13,14 @@ const LIT = [
   { room: 'sunken', src: 'media/lit-sunken.webp', at: [1161, 609, 378] },
   { room: 'bed4', src: 'media/lit-bed4.webp', at: [1371, 583, 183] },
   { room: 'pool', src: 'media/lit-pool.webp', at: [0, 424, 468] },
-  // The bunk room is at the back, so its light only reaches the front through the living room.
-  { room: 'bunk', src: 'media/lit-living.webp', at: [1190, 431, 288], glow: 0.5 },
+  // The bunk room is at the back, but its own windows show on the pool side, behind the loft stairs.
+  { room: 'bunk', src: 'media/lit-bunk.webp', at: [714, 425, 188] },
 ];
 
 const OUTLINES = {
   loft: '806,145 1285,160 1306,193 1507,182 1539,333 1607,460 1080,535 1023,467 740,447 720,353',
   bed2: '866,486 982,507 1014,497 1045,486 1082,533 1257,512 1257,634 1036,684 992,662 980,655 868,618',
+  bunk: '764,474 813,468 855,484 855,547 824,541 814,561 789,559 764,552',
   living: '1257,512 1424,490 1424,602 1257,634',
   bed1: '1424,490 1527,476 1532,520 1574,516 1574,574 1424,603',
   bed3: '900,690 925,697 983,663 1000,690 1036,685 1228,655 1228,805 1045,860 985,812 960,770 905,712',
@@ -45,7 +46,7 @@ const TOUR = `
   <div>
     <div class="estate"><div class="pan">
       <img src="media/estate-1600.webp" srcset="media/estate-900.webp 900w, media/estate-1600.webp 1600w" sizes="(max-width: 1000px) 175vw, 52vw" width="1600" height="825" loading="lazy" alt="The house at dusk seen from the hillside, with the pool to its left">
-      ${LIT.map(({ room, src, at: [x, y, w], glow = 1 }) => `<img class="lit" data-room="${room}" src="${src}" style="--x: ${x}; --y: ${y}; --w: ${w}; --glow: ${glow}" loading="lazy" alt="">`).join('')}
+      ${LIT.map(({ room, src, at: [x, y, w] }) => `<img class="lit" data-room="${room}" src="${src}" style="--x: ${x}; --y: ${y}; --w: ${w}" loading="lazy" alt="">`).join('')}
       <svg viewBox="0 0 1900 980" aria-hidden="true">${Object.entries(OUTLINES).map(([room, points]) => `<polygon class="hit" data-room="${room}" points="${points}"/>`).join('')}</svg>
     </div></div>
     <div class="plan" role="group" aria-label="Rooms, placed as in the photo">

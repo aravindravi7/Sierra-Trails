@@ -65,9 +65,7 @@ const COMPONENT = `
       <a class="bk-go" data-bk="whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a>
     </div>
     <figure class="bk-note"><figcaption>The message we’ll get</figcaption><p data-bk="message"></p></figure>
-    <p class="bk-fine">Nothing to pay now. We usually reply within the hour, and booking with us adds no service fees.${
-      rates.sample ? ' <mark>Sample prices for this prototype.</mark>' : ''
-    } Free dates as of <span data-bk="read"></span>.</p>
+    <p class="bk-fine">Nothing to pay now. We usually reply within the hour, and booking with us adds no service fees. Free dates as of <span data-bk="read"></span>.</p>
     <a class="bk-share" data-bk="share" target="_blank" rel="noopener">Send this plan to your group</a>
   </div>
 </div>`;

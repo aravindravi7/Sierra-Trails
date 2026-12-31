@@ -9,9 +9,8 @@ export const villa = {
 };
 
 // What the whole villa costs per night when booked with us. Friday, Saturday and Sunday
-// nights are weekend nights. SAMPLE FIGURES: replace both numbers with the real rates,
-// then set `sample` to false to take the "sample prices" note off the pages.
-export const rates = { weekday: 24000, weekend: 28000, sample: true };
+// nights are weekend nights.
+export const rates = { weekday: 32990, weekend: 35990 };
 
 export const isWeekendNight = (night) => [5, 6, 0].includes(weekday(night));
 

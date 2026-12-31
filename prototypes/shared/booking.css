@@ -361,12 +361,6 @@
   line-height: 1.45;
   color: var(--soft);
 }
-.bk-fine mark {
-  padding: 1px 5px;
-  color: #2b2000;
-  background: #ffe08a;
-  border-radius: 3px;
-}
 
 @container (min-width: 600px) {
   .bk-months {
