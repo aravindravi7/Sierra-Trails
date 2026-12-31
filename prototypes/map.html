@@ -502,11 +502,13 @@ function paint() {
   if (!land) return;
   land.draw(view);
   const { clientWidth: width, clientHeight: height } = canvas;
-  const headline = small.matches ? 0 : document.querySelector('.intro').offsetHeight / height;
+  const intro = document.querySelector('.intro');
+  const headline = small.matches ? 0 : intro.offsetHeight / height;
+  const textEnd = (intro.querySelector('div').lastElementChild.getBoundingClientRect().right + 48) / width;
   for (const { el, toward, at } of spots) {
     const { x, y, hidden } = at ? land.place(at, at[2]) : land.toward(toward);
     const outside = hidden || x < 0.02 || x > 0.97 || y < 0.05 || y > 0.98;
-    const crowded = at ? !el.matches('.villa') && (view.distance < 400 || view.distance > 4000) : view.haze < 0.1 || (x < 0.72 && y < headline + 0.09);
+    const crowded = at ? !el.matches('.villa') && (view.distance < 400 || view.distance > 4000) : view.haze < 0.1 || (x < textEnd && y < headline + 0.09);
     const lost = outside || crowded;
     el.classList.toggle('gone', lost);
     if (!hidden) el.style.translate = `${x * width}px ${y * height}px`;
