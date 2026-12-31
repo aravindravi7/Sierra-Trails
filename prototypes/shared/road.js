@@ -97,7 +97,8 @@ async function paintSprites(scale) {
     const h = Math.ceil(box.h * size * scale);
     const picture = new Image();
     picture.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${box.w} ${box.h}">${inside}</svg>`)}`;
-    await picture.decode();
+    // Some browsers won't decode a drawing ahead of time, but still load it.
+    await picture.decode().catch(() => picture.complete || new Promise((resume) => (picture.onload = picture.onerror = resume)));
     const canvas = document.createElement('canvas');
     canvas.width = w;
     canvas.height = h;
@@ -672,6 +673,11 @@ export async function openRoad(stage, tell) {
   let seen = true;
   function frame(now) {
     if (!running) return;
+    // Parked, only birds and clouds move, so a third of the frames is plenty and saves the battery.
+    if (!car.pedal && !rush && car.v < 1 && now - last < 46) {
+      requestAnimationFrame(frame);
+      return;
+    }
     const dt = clamp(0.001, (now - last) / 1000, 0.034);
     last = now;
     const hum = drive(dt, now);
