@@ -212,8 +212,8 @@ footer .end { margin-top: 30px; font-size: 16px; color: #cfcbf5 }
   .show { height: 460vh }
   .toy { left: 50%; top: 54%; --size: min(136vw, 82svh) }
   .box { width: auto; right: var(--edge); top: 10px }
-  .brand { margin-bottom: 2px; font-size: 19px }
-  .brand img { width: 42px }
+  .brand { gap: 7px; margin-bottom: 2px; font-size: clamp(16px, 4.900vw, 19px) }
+  .brand img { width: clamp(34px, 10.500vw, 42px) }
   .box h1 { font-size: clamp(36px, min(11.600vw, 7.400svh), 74px) }
   .box h1 br { display: none }
   .box p { max-width: 27em; margin-block: 10px; font-size: 16px }
@@ -225,12 +225,12 @@ footer .end { margin-top: 30px; font-size: 16px; color: #cfcbf5 }
   .dark .lights i::before { translate: 36px 0 }
   .contains { display: block; border-width: 3px; bottom: max(12px, env(safe-area-inset-bottom)) }
   .contains h2 { justify-items: start; padding: 3px 12px; font-size: 16px; min-height: 28px }
-  .contains ul { grid-template-columns: 1fr 1fr 1.200fr }
-  .contains li { flex-direction: row; align-items: center; justify-content: start; gap: 7px; padding: 7px 10px; font-size: 15px }
+  .contains ul { grid-template-columns: 1.180fr 1fr 1.150fr }
+  .contains li { flex-direction: row; align-items: center; justify-content: start; gap: 6px; padding: 7px clamp(6px, 2.300vw, 10px); font-size: clamp(13px, 3.800vw, 15px) }
   .contains li + li { border-left-width: 2px }
   .contains li:nth-child(4) { border-left: 0 }
   .contains li:nth-child(n + 4) { border-top: 2px solid currentColor }
-  .contains b { font-size: 24px }
+  .contains b { font-size: clamp(20px, 6vw, 24px) }
   .steps li { top: auto; bottom: 18px; width: auto; right: var(--edge); translate: 0 40px; padding: 16px 18px; border-radius: 20px; background: var(--ink); color: #fff }
   .steps li.on { translate: 0 0 }
   .steps h2 { font-size: 30px }
@@ -250,6 +250,13 @@ footer .end { margin-top: 30px; font-size: 16px; color: #cfcbf5 }
   .caution { grid-template-columns: minmax(0, 1fr) }
   footer .cols { grid-template-columns: minmax(0, 1fr) }
   .showing .bk-bar { translate: 0 101% }
+}
+@media (max-width: 860px) and (max-height: 740px) {
+  .box p .long { display: none }
+  .toy { top: 56%; --size: min(112vw, 66svh) }
+  .sticker { width: 104px; font-size: 13px; bottom: calc(150px + 7svh) }
+  .sticker b { font-size: 23px }
+  .lights { bottom: 150px }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important }
@@ -272,7 +279,7 @@ footer .end { margin-top: 30px; font-size: 16px; color: #cfcbf5 }
     <div class="box">
       <a class="brand" href="#rooms"><img src="media/emblem.webp" width="96" height="63" alt="">Sierra Trails</a>
       <h1>One whole <br>villa. <br>People not <br>included.</h1>
-      <p>A private five-bedroom villa with an infinity pool in the hills above Parunthumpara, Kerala. Just add your own people.</p>
+      <p>A private five-bedroom villa with an infinity pool in the hills above Parunthumpara, Kerala.<span class="long"> Just add your own people.</span></p>
       <a class="btn" href="#book" data-book>Check dates</a>
     </div>
     <p class="sticker"><b data-each>₹2,999</b><span>each a night<br>for <span data-many>12</span> people</span></p>

@@ -956,7 +956,6 @@ document.fonts.ready.then(() => {
 refresh();
 aim(true);
 stretchAll();
-pad.classList.add('ready');
 new ResizeObserver(() => {
   if (pad.clientWidth === room.w && pad.clientHeight === room.h) return;
   for (const b of bands) b.done = false;

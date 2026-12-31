@@ -164,7 +164,6 @@ export async function openRoad(stage, tell) {
   const camera = { x: 60, y: 0 };
   let rush = null; // a quick ride to one end of the road
   let dust = [];
-  let honk = -9;
   let arrived = false;
   const birds = Array.from({ length: 7 }, (_, i) => ({ x: 0.5 + ((i * 37) % 40) / 100, y: 0.2 + ((i * 23) % 17) / 100, size: 0.7 + ((i * 13) % 7) / 10, up: 0 }));
   const stars = Array.from({ length: 90 }, () => [roll(), roll() * 0.62, 0.6 + roll() * 1.5]);
@@ -733,7 +732,6 @@ export async function openRoad(stage, tell) {
       car.pedal = false;
     },
     horn() {
-      honk = performance.now();
       try {
         toot();
       } catch {

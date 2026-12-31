@@ -340,7 +340,6 @@ import { mountTour } from './shared/tour.js';
 import { rates, rupees } from './shared/villa.js';
 
 const $ = (selector, within = document) => within.querySelector(selector);
-const $$ = (selector, within = document) => [...within.querySelectorAll(selector)];
 const node = (tag, className = '', text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const drawing = (inside, { w, h, x = 0, y = 0 }, width = w) => `<svg width="${width}" height="${(h * width) / w}" viewBox="${x} ${y} ${w} ${h}">${inside}</svg>`;

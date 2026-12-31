@@ -682,7 +682,7 @@ function place() {
     const near = Math.abs(dx) < reachX + t.w / 2 + 60 && Math.abs(dy) < reachY + t.h / 2 + 60;
     if (near !== t.near) {
       t.near = near;
-      if (t.picture?.tagName === 'VIDEO' && !calm && !held) near ? t.picture.play().catch(() => {}) : t.picture.pause();
+      if (t.picture?.tagName === 'VIDEO' && !calm) near ? t.picture.play().catch(() => {}) : t.picture.pause();
       if (near && t.picture?.loading === 'lazy') t.picture.loading = 'eager';
     }
     if (near && t.picture && !calm && !t.tile.matches('.board')) {
@@ -716,7 +716,6 @@ function mark(current) {
 
 let ticking = false;
 let last = 0;
-let held = false;
 let finger = null; // where the mouse or the first finger went down, and where it is now
 
 function tick(now) {
