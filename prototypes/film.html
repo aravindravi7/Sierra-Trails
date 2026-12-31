@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sierra Trails film site</title>
-<meta name="claude:search" content="Home page prototype for Sierra Trails, a private pool villa in the hills of Kerala. Scrolling plays a drone film of the last off-road kilometre while a painted milestone counts down to zero. Visitors tap a floor of the house to light it up, see how far the sights are and choose dates on a live-looking calendar. Dark fern green with pool turquoise; also called the last kilometre or the drone version.">
+<meta name="claude:search" content="Home page prototype for Sierra Trails, a private pool villa in the hills of Kerala. Scrolling plays a drone film of the last off-road kilometre while a painted milestone counts down to zero. Visitors choose a room, or swipe through the photos, and that room lights up on a picture of the house, see how far the sights are and send a filled-in WhatsApp enquiry from the calendar. Dark fern green with pool turquoise; also called the last kilometre or the drone version.">
 <meta name="description" content="A private five-bedroom villa with an infinity pool on five acres at Parunthumpara, Idukki, Kerala. For groups of up to 16. See free dates and prices.">
 <link rel="icon" href="media/icon.png">
 <meta name="theme-color" content="#0b1711">
@@ -90,37 +90,60 @@ cite { display: block; font-style: normal; font-size: 15px; margin-top: 14px; op
 .scrub .dusk p { bottom: calc(100lvh - 100svh + 48px) }
 
 /* the house */
-.house { padding-block: clamp(72px, 9vw, 140px) 0; color: #eaf1ea; background: var(--night) }
+.house { --lamp: #ffc873; padding-block: clamp(72px, 9vw, 140px) 0; color: #eaf1ea; background: var(--night) }
+.house .intro { padding-inline: var(--edge) }
 .house .lead { margin-top: 20px; color: #bccabd }
-.tour { display: grid; grid-template-columns: minmax(0, 1.66fr) minmax(320px, 1fr); gap: 0 clamp(24px, 3.4vw, 56px); padding-right: var(--edge); margin-top: clamp(32px, 4vw, 56px); align-items: start }
-.estate { position: relative; overflow: hidden; border-radius: 0 14px 14px 0; background: #13221a }
+.tour { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 clamp(24px, 3.4vw, 56px); padding-right: var(--edge); margin-top: clamp(28px, 3.4vw, 48px); align-items: start }
+.estate { overflow: hidden; border-radius: 0 14px 14px 0; background: #13221a }
 .pan { position: relative }
 .pan > img:first-child { width: 100%; height: auto }
 .pan svg { position: absolute; inset: 0; width: 100%; height: 100% }
 .lit { position: absolute; left: calc(var(--x) / 1900 * 100%); top: calc(var(--y) / 980 * 100%); width: calc(var(--w) / 1900 * 100%); opacity: 0; transition: opacity .25s; pointer-events: none }
-.hit { fill: transparent; stroke: transparent; stroke-width: 5; stroke-linejoin: round; cursor: pointer }
-.hit:hover { stroke: rgb(255 255 255 / .8) }
-.lit.on { opacity: 1; animation: lamp .5s }
-@keyframes lamp { 0% { opacity: 0 } 16% { opacity: .75 } 28% { opacity: .2 } 100% { opacity: 1 } }
-.floors { display: grid; border-top: 1.5px solid #35493c }
-.floors button { min-height: 58px; padding: 8px 0; text-align: left; font: inherit; font-size: clamp(26px, 2.5vw, 36px); line-height: 1.1; font-weight: 640; font-stretch: 80%; color: #8fa695; background: none; border: 0; border-bottom: 1.5px solid #35493c; cursor: pointer }
-.floors button:hover { color: #fff }
-.floors [aria-selected=true] { color: var(--pool) }
-.level { padding-top: 20px }
-.level ul { margin-top: 14px }
-.level li { padding: 9px 0; border-bottom: 1px solid #24372b; line-height: 1.4 }
-.level li b { font-weight: 640 }
-.rail { grid-column: 1 / -1; margin: clamp(24px, 3vw, 40px) calc(-1 * var(--edge)) 0 0; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 var(--edge) 6px; scroll-padding-inline: var(--edge); scrollbar-width: thin; scrollbar-color: #44604e transparent }
-.rail figure { flex: none; scroll-snap-align: start }
-.rail img { height: clamp(260px, 32vw, 430px); width: auto; border-radius: 10px; background: #13221a }
-.rail figcaption { margin-top: 8px; font-size: 15px; color: #bccabd }
-.arrows { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 14px; padding-inline: var(--edge) }
-.near .arrows { padding-inline: 0 }
-.arrows[hidden] { display: none }
+.lit.hint { opacity: calc(var(--glow, 1) * .55) }
+.lit.on { opacity: var(--glow, 1); animation: lamp .5s }
+@keyframes lamp { 0% { opacity: 0 } 16% { opacity: calc(var(--glow, 1) * .75) } 28% { opacity: .1 } }
+.hit { fill: transparent; stroke: transparent; stroke-width: 4; stroke-linejoin: round; cursor: pointer }
+.hit:hover { stroke: rgb(255 255 255 / .7) }
+
+/* the plan: the same rooms, in the same places, as buttons */
+.plan { display: grid; gap: 4px; margin: 14px 0 0 var(--edge); grid-template: "a loft loft loft loft b" 74px "pool bed2 living bunk bed1 first" 54px "pool bed3 sunken sunken bed4 ground" 54px / .6fr 1fr 1fr .62fr 1fr auto }
+.plan button { position: relative; padding: 4px 8px; font: inherit; font-size: 17px; line-height: 1.12; font-weight: 600; font-stretch: 82%; color: #dbe7dc; background: #1c3226; border: 0; border-radius: 3px; cursor: pointer; transition: background-color .15s }
+.plan button:hover, .plan .hint { color: #fff; background: #2c4b3a }
+.plan [data-room=bunk] { background: none; border: 1.5px dashed #4f7260 }
+.plan [data-room=loft] { display: grid; align-content: end; padding-bottom: 11px; background: none; isolation: isolate }
+.plan [data-room=loft]::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #1c3226; clip-path: polygon(0 100%, 0 64%, 20% 0, 41% 52%, 60% 14%, 71% 46%, 85% 24%, 100% 62%, 100% 100%); transition: background-color .15s }
+.plan [data-room=loft]:hover::before, .plan [data-room=loft].hint::before { background: #2c4b3a }
+.plan .on, .plan .on:hover { color: #1d1405; background: var(--lamp); border-color: transparent; box-shadow: 0 0 28px rgb(255 190 97 / .4) }
+.plan [data-room=loft].on { background: none; box-shadow: none; filter: drop-shadow(0 0 12px rgb(255 190 97 / .45)) }
+.plan [data-room=loft].on::before { background: var(--lamp) }
+.plan [data-room=pool].on { background: var(--pool); box-shadow: 0 0 28px rgb(63 208 207 / .4) }
+.plan p { align-self: center; padding-left: 10px; font-size: 15px; color: #a5b9a9 }
+
+/* the walk: one long row of photos through every room */
+.stroll { position: relative; container-type: inline-size }
+.walk { --shot: 100cqw; --tall: calc(var(--shot) / 1.5); --gap: 12px; position: relative; display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none }
+.walk::-webkit-scrollbar { display: none }
+.walk:focus-visible { outline-offset: -3px }
+.room { flex: none }
+.shots, .pair { display: flex; gap: var(--gap) }
+.shots > * { flex: none; width: var(--shot); scroll-snap-align: start }
+.pair figure { flex: 1 }
+.shots img { width: 100%; height: var(--tall); object-fit: cover; border-radius: 10px; background: #13221a }
+.shots figcaption { margin-top: 8px; font-size: 15px; line-height: 1.3; color: #a5b9a9 }
+.about { position: sticky; left: 0; width: var(--shot); margin-top: 16px; opacity: 0; transition: opacity .3s }
+.room.on .about { opacity: 1 }
+.about h3 { padding-right: 116px; font-size: clamp(28px, 2.6vw, 40px); line-height: 1; font-weight: 700; font-stretch: 78% }
+.about p { margin-top: 10px; max-width: 54ch; line-height: 1.45; color: #d3dfd4 }
+.about .where { margin-top: 6px; padding-right: 116px; color: var(--lamp) }
+.about .has { margin-top: 6px; font-weight: 600; color: #fff }
+.stroll .arrows { position: absolute; right: 0; top: calc(100cqw / 1.5 + 44px); margin: 0; padding: 0 }
+.arrows { display: flex; gap: 8px; margin-top: 14px }
 .arrows button { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgb(255 255 255 / .13); color: #fff; cursor: pointer }
 .arrows button:hover { background: rgb(255 255 255 / .24) }
 .arrows button:disabled { opacity: .35; cursor: default }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 [hidden] { display: none !important }
+@media (scripting: none) { .about { opacity: 1 } }
 
 /* the pool */
 .swim { position: relative; margin-top: clamp(64px, 8vw, 120px); color: #fff; background: #04090a }
@@ -138,6 +161,9 @@ cite { display: block; font-style: normal; font-size: 15px; margin-top: 14px; op
 .table blockquote { margin-top: 34px; padding-top: 26px; border-top: 1.5px solid #b9c8ba }
 .table blockquote p { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.22; font-weight: 560; font-stretch: 88%; text-wrap: pretty }
 .fun { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px }
+.table .ask { margin-top: 14px; font-weight: 620 }
+.table .ask a { display: inline-block; padding: 8px 0 }
+.table .small { margin-top: 12px; font-size: 15px; color: #44564a }
 .fun li { padding: 7px 14px; border-radius: 99px; background: #fff; font-weight: 560; font-size: 16px }
 
 /* distances */
@@ -164,6 +190,9 @@ cite { display: block; font-style: normal; font-size: 15px; margin-top: 14px; op
 .know dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 52px); margin-top: clamp(32px, 4vw, 60px) }
 .know dt { font-size: 24px; line-height: 1.15; font-weight: 680; font-stretch: 84%; margin-bottom: 8px }
 .know dd { color: #c3d3c5 }
+.rules { margin-top: clamp(32px, 4vw, 56px); padding-top: 14px; border-top: 1px solid #35573f; color: #c3d3c5; font-size: 16px }
+.rules summary { width: fit-content; line-height: 44px; cursor: pointer }
+.rules p { max-width: 64ch }
 
 /* hosts */
 .hosts { background: var(--mist) }
@@ -190,15 +219,17 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top
   #menu { position: fixed; inset: 0 0 auto; width: 100%; margin: 0; border: 0; padding: 16px var(--edge) 24px; background: var(--night); color: #fff }
   #menu a { display: block; padding: 11px 0; font-size: 28px; line-height: 1.1; font-weight: 640; font-stretch: 80%; text-decoration: none; border-bottom: 1px solid #26392d }
   #menu button { float: right; width: 44px; height: 44px; font: inherit; font-size: 17px; color: inherit; background: none; border: 0 }
-  .tour { grid-template-columns: minmax(0, 1fr); padding-right: 0; gap: 0 }
+  .tour { grid-template-columns: minmax(0, 1fr); padding-right: 0; gap: 26px }
   .estate { border-radius: 0; aspect-ratio: 4 / 3 }
-  .pan { width: 145.4%; transition: translate .7s cubic-bezier(.3, .7, .2, 1); translate: -31.2% 0 }
-  [data-floor=pool] .pan { translate: 0 0 }
-  .floors { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 4px; border: 0; padding: 8px var(--edge) 0 }
-  .floors button { font-size: 20px; border: 0; min-height: 52px; box-shadow: inset 0 -2px #35493c }
-  .floors [aria-selected=true] { box-shadow: inset 0 -3px var(--pool) }
-  .level { padding: 18px var(--edge) 0 }
-  .rail { margin-right: 0 }
+  .pan { width: 175%; translate: -38% -6%; transition: translate .7s cubic-bezier(.3, .7, .2, 1) }
+  [data-at=pool] .pan { translate: 0 -10% }
+  .plan { margin: 14px var(--edge) 0; grid-template: "a loft loft loft" 62px "pool first first first" auto "pool bed2 living bed1" 48px "pool bed2 bunk bed1" 44px "pool ground ground ground" auto "pool bed3 sunken bed4" 52px / .62fr 1fr 1.36fr 1fr }
+  .plan button { padding-inline: 5px; font-size: 16px }
+  .plan p { padding: 7px 0 0 2px; font-size: 14px; line-height: 1 }
+  .walk { --shot: min(80vw, 420px); --tall: var(--shot); padding-inline: var(--edge); scroll-padding-inline: var(--edge) }
+  .pair { display: contents }
+  .pair figure { flex: none; width: var(--shot); scroll-snap-align: start }
+  .stroll .arrows { right: var(--edge); top: calc(min(80vw, 420px) + 44px) }
   .film:not(.scrub) .dusk { aspect-ratio: 4 / 5 }
   .shade + .say .go { max-width: calc(100% - 150px) } /* room for the milestone */
   .table .wrap, .hosts .wrap, .book header { grid-template-columns: minmax(0, 1fr) }
@@ -234,7 +265,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top
   .count { --w: 76px }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lit, .pan, .stage video { transition: none }
+  .lit, .pan, .about, .stage video { transition: none }
   .lit.on { animation: none }
 }
 </style>
@@ -271,7 +302,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top
     <div class="say" data-at="-1 .13">
       <h1>The road stops a kilometre before we do.</h1>
       <p>Sierra Trails is a private five-bedroom villa with an infinity pool, on five acres of the Western Ghats in Parunthumpara, Kerala.</p>
-      <div class="go"><a class="btn" href="#book" data-book>Check dates</a><span>Next free weekend: <span data-next-weekend>see the calendar</span></span><span>Rated 4.78 by 37 Airbnb guests</span></div>
+      <div class="go"><a class="btn" href="#book" data-book>Check dates</a><span>Next free weekend: <span data-next-weekend>see the calendar</span></span><span>Rated 4.78 by 37 guests</span></div>
     </div>
     <div class="say" data-at=".19 .38">
       <h2>Leave your car where the tar ends.</h2>
@@ -279,7 +310,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top
     </div>
     <div class="say" data-at=".43 .64">
       <h2>Our Pajero takes it from here.</h2>
-      <p>The last kilometre is unpaved and rough. Please don’t try it in your own car. We pick you up when you arrive and drop you back when you leave.</p>
+      <p>The last kilometre is a proper off-road track, and half the fun of arriving. We pick you up when you get here and drop you back when you leave.</p>
     </div>
     <div class="say" data-at=".69 .86">
       <blockquote><p>“The off-road path to the property, was definitely scary, but also very exciting.”</p><cite>Lavanya, stayed December 2026</cite></blockquote>
@@ -298,70 +329,134 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top
 </section>
 
 <section class="house" id="house">
-  <div class="wrap">
+  <div class="intro">
     <h2>Look around the house</h2>
-    <p class="lead">The whole villa is yours, on three levels with the pool just across the yard. Choose a floor and its lights come on.</p>
+    <p class="lead">Five bedrooms, two living rooms, a glass loft and a pool, all for your group alone. Pick a room and its lights come on.</p>
   </div>
-  <div class="tour" data-floor="first">
-    <figure class="estate">
-      <div class="pan">
-        <img src="media/estate-1600.webp" srcset="media/estate-900.webp 900w, media/estate-1600.webp 1600w" sizes="(max-width: 1000px) 146vw, 62vw" width="1600" height="825" loading="lazy" alt="The house seen from the hillside, with the pool to its left">
-        <img class="lit" data-lit="loft" src="media/lit-loft.webp" style="--x: 710; --y: 135; --w: 907" loading="lazy" alt="">
-        <img class="lit" data-lit="first" src="media/lit-first.webp" style="--x: 729; --y: 450; --w: 853" loading="lazy" alt="">
-        <img class="lit" data-lit="ground" src="media/lit-ground.webp" style="--x: 878; --y: 577; --w: 781" loading="lazy" alt="">
-        <img class="lit" data-lit="pool" src="media/lit-pool.webp" style="--x: 0; --y: 480; --w: 467" loading="lazy" alt="">
-        <svg viewBox="0 0 1900 980" aria-hidden="true"></svg>
-      </div>
-    </figure>
+  <div class="tour" data-at="living">
     <div>
-      <div class="floors" role="tablist" aria-label="Floors" aria-orientation="vertical">
-        <button role="tab" id="t-loft" data-show="loft" aria-controls="loft loft-photos">Loft</button>
-        <button role="tab" id="t-first" data-show="first" aria-controls="first first-photos">First floor</button>
-        <button role="tab" id="t-ground" data-show="ground" aria-controls="ground ground-photos">Ground floor</button>
-        <button role="tab" id="t-pool" data-show="pool" aria-controls="pool pool-photos">Pool</button>
+      <div class="estate">
+        <div class="pan">
+          <img src="media/estate-1600.webp" srcset="media/estate-900.webp 900w, media/estate-1600.webp 1600w" sizes="(max-width: 1000px) 175vw, 52vw" width="1600" height="825" loading="lazy" alt="The house at dusk seen from the hillside, with the pool to its left">
+          <img class="lit" data-room="loft" src="media/lit-loft.webp" style="--x: 710; --y: 135; --w: 906" loading="lazy" alt="">
+          <img class="lit" data-room="bed2" src="media/lit-bed2.webp" style="--x: 859; --y: 462; --w: 431" loading="lazy" alt="">
+          <img class="lit on" data-room="living" src="media/lit-living.webp" style="--x: 1190; --y: 431; --w: 288" loading="lazy" alt="">
+          <img class="lit" data-room="bed1" src="media/lit-bed1.webp" style="--x: 1359; --y: 442; --w: 234" loading="lazy" alt="">
+          <img class="lit" data-room="bed3" src="media/lit-bed3.webp" style="--x: 894; --y: 644; --w: 379" loading="lazy" alt="">
+          <img class="lit" data-room="sunken" src="media/lit-sunken.webp" style="--x: 1161; --y: 609; --w: 378" loading="lazy" alt="">
+          <img class="lit" data-room="bed4" src="media/lit-bed4.webp" style="--x: 1371; --y: 583; --w: 183" loading="lazy" alt="">
+          <img class="lit" data-room="pool" src="media/lit-pool.webp" style="--x: 0; --y: 424; --w: 468" loading="lazy" alt="">
+          <img class="lit" data-room="bunk" src="media/lit-living.webp" style="--x: 1190; --y: 431; --w: 288; --glow: .5" loading="lazy" alt="">
+          <svg viewBox="0 0 1900 980" aria-hidden="true"></svg>
+        </div>
       </div>
-      <div class="level" id="loft" role="tabpanel" aria-labelledby="t-loft" hidden>
-        <p>A glazed terrace lounge under the gables, for card games, karaoke or doing nothing at all.</p>
-        <ul><li><b>Three separate balconies</b> over the hills</li><li><b>Its own washroom</b></li></ul>
-      </div>
-      <div class="level" id="first" role="tabpanel" aria-labelledby="t-first">
-        <p>The heart of the house: a large living and dining room, a full kitchen, and three bedrooms with their own bathrooms.</p>
-        <ul><li><b>Bedroom one:</b> king bed and a floor mattress, glass on two sides, balcony chairs</li><li><b>Bedroom two:</b> king bed and a mattress, with a sitting corner</li><li><b>Bedroom five:</b> a bunk bed, just off the dining room</li></ul>
-      </div>
-      <div class="level" id="ground" role="tabpanel" aria-labelledby="t-ground" hidden>
-        <p>Two bedrooms either side of a sunken living room, with doors that fold right back onto the deck. Outside steps lead down here.</p>
-        <ul><li><b>Bedroom three:</b> queen bed and a mattress, writing desk, own bathroom</li><li><b>Bedroom four:</b> queen bed and a mattress, corner windows, own bathroom</li></ul>
-      </div>
-      <div class="level" id="pool" role="tabpanel" aria-labelledby="t-pool" hidden>
-        <p>An infinity pool on the edge of the slope, with a timber deck, a sunken seat beside the water and benches for the whole group.</p>
-        <ul><li><b>Open 7 am to 10 pm,</b> all year</li><li><b>Outdoor shower</b> on site</li></ul>
+      <div class="plan" role="group" aria-label="Rooms, placed as in the photo">
+        <button type="button" data-room="loft" style="grid-area: loft"><span>Loft</span></button>
+        <p style="grid-area: first">First floor</p>
+        <button type="button" data-room="bed2" style="grid-area: bed2">Bedroom two</button>
+        <button type="button" class="on" aria-current="true" data-room="living" style="grid-area: living">Living and dining</button>
+        <button type="button" data-room="bunk" style="grid-area: bunk">Bunk room</button>
+        <button type="button" data-room="bed1" style="grid-area: bed1">Bedroom one</button>
+        <p style="grid-area: ground">Ground floor</p>
+        <button type="button" data-room="bed3" style="grid-area: bed3">Bedroom three</button>
+        <button type="button" data-room="sunken" style="grid-area: sunken">Sunken living</button>
+        <button type="button" data-room="bed4" style="grid-area: bed4">Bedroom four</button>
+        <button type="button" data-room="pool" style="grid-area: pool">Pool</button>
       </div>
     </div>
-    <div class="rail" id="loft-photos" tabindex="0" role="group" aria-label="Photos of the loft" hidden>
-      <figure><img src="media/gable-800.webp" srcset="media/gable-800.webp 800w, media/gable-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="533" loading="lazy" alt="Glazed gable of the loft with an outside staircase"><figcaption>The loft’s glass gable</figcaption></figure>
-      <figure><img src="media/loft-800.webp" srcset="media/loft-800.webp 800w, media/loft-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="600" loading="lazy" alt="The house from the yard at sunrise, loft windows above"><figcaption>Sunrise behind the loft</figcaption></figure>
-      <figure><img src="media/steps-640.webp" width="640" height="960" loading="lazy" alt="Stone steps climbing to the house"><figcaption>All three levels from below</figcaption></figure>
-    </div>
-    <div class="rail" id="first-photos" tabindex="0" role="group" aria-label="Photos of the first floor">
-      <figure><img src="media/living-800.webp" srcset="media/living-800.webp 800w, media/living-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="534" loading="lazy" alt="Living room with folding glass doors open to the hills"><figcaption>Living room</figcaption></figure>
-      <figure><img src="media/balcony-room-800.webp" srcset="media/balcony-room-800.webp 800w, media/balcony-room-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="534" loading="lazy" alt="Bedroom one looking through glass doors to the balcony and hills"><figcaption>Bedroom one</figcaption></figure>
-      <figure><img src="media/balcony-800.webp" srcset="media/balcony-800.webp 800w, media/balcony-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="534" loading="lazy" alt="Timber balcony with a chair facing a grassy hill"><figcaption>Its balcony</figcaption></figure>
-      <figure><img src="media/blue-room-640.webp" width="640" height="853" loading="lazy" alt="Bedroom two with a king bed and tall corner windows"><figcaption>Bedroom two</figcaption></figure>
-      <figure><img src="media/dining-800.webp" srcset="media/dining-800.webp 800w, media/dining-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="534" loading="lazy" alt="Long wooden dining table beside a glass wall"><figcaption>Dining table</figcaption></figure>
-      <figure><img src="media/bunk-room-480.webp" width="480" height="720" loading="lazy" alt="Bunk bed beside a mirrored wardrobe, with the dining table through the door"><figcaption>Bedroom five</figcaption></figure>
-      <figure><img src="media/bath-640.webp" width="640" height="853" loading="lazy" alt="Bathroom with a stone wall and glass shower"><figcaption>One of the five bathrooms</figcaption></figure>
-    </div>
-    <div class="rail" id="ground-photos" tabindex="0" role="group" aria-label="Photos of the ground floor" hidden>
-      <figure><img src="media/doors-900.webp" srcset="media/doors-900.webp 900w, media/doors-1600.webp 1600w" sizes="(max-width: 1000px) 390px, 645px" width="900" height="600" loading="lazy" alt="Folding doors opened onto a timber deck in the trees"><figcaption>Doors onto the deck</figcaption></figure>
-      <figure><img src="media/sunken-800.webp" srcset="media/sunken-800.webp 800w, media/sunken-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="600" loading="lazy" alt="Sunken living room with leather sofas"><figcaption>Sunken living room</figcaption></figure>
-      <figure><img src="media/glass-room-800.webp" srcset="media/glass-room-800.webp 800w, media/glass-room-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="600" loading="lazy" alt="Bedroom four with corner glass looking at the hills"><figcaption>Bedroom four</figcaption></figure>
-      <figure><img src="media/queen-room-640.webp" width="640" height="853" loading="lazy" alt="Bedroom three with a slatted timber headboard"><figcaption>Bedroom three</figcaption></figure>
-      <figure><img src="media/desk-800.webp" srcset="media/desk-800.webp 800w, media/desk-1400.webp 1400w" sizes="(max-width: 1000px) 390px, 645px" width="800" height="600" loading="lazy" alt="Writing desk with a kettle and a chair"><figcaption>Its writing desk</figcaption></figure>
-    </div>
-    <div class="rail" id="pool-photos" tabindex="0" role="group" aria-label="Photos of the pool" hidden>
-      <figure><img src="media/pool-edge-900.webp" srcset="media/pool-edge-900.webp 900w, media/pool-edge-1600.webp 1600w" sizes="(max-width: 1000px) 390px, 645px" width="900" height="600" loading="lazy" alt="The infinity edge at night with trees beyond"><figcaption>The infinity edge</figcaption></figure>
-      <figure><img src="media/pool-deck-900.webp" srcset="media/pool-deck-900.webp 900w, media/pool-deck-1600.webp 1600w" sizes="(max-width: 1000px) 390px, 645px" width="900" height="600" loading="lazy" alt="The deck and pool lit at night, house behind"><figcaption>The deck</figcaption></figure>
-      <figure><img src="media/pool-lounge-900.webp" srcset="media/pool-lounge-900.webp 900w, media/pool-lounge-1600.webp 1600w" sizes="(max-width: 1000px) 390px, 645px" width="900" height="600" loading="lazy" alt="Sunken seat and benches beside the pool"><figcaption>The sunken seat</figcaption></figure>
+    <div class="stroll">
+      <p class="unseen" aria-live="polite"></p>
+      <div class="walk" tabindex="0" role="group" aria-label="Photos, room by room">
+        <article class="room on" data-room="living">
+          <div class="shots">
+            <figure><img src="media/living-800.webp" srcset="media/living-800.webp 800w, media/living-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="533" loading="lazy" alt="Living room with two sofas, a TV and folding glass doors open to the hills"><figcaption>Sofas and TV, doors open to the hills</figcaption></figure>
+            <div class="pair">
+              <figure><img src="media/long-room-640.webp" srcset="media/long-room-640.webp 640w, media/long-room-960.webp 960w" sizes="(max-width: 1000px) min(80vw, 420px), 21vw" width="640" height="853" loading="lazy" alt="Sofas in front, with the dining table at the far end of the same room"><figcaption>One long room</figcaption></figure>
+              <figure><img src="media/sofa-tv-640.webp" srcset="media/sofa-tv-640.webp 640w, media/sofa-tv-960.webp 960w" sizes="(max-width: 1000px) min(80vw, 420px), 21vw" width="640" height="853" loading="lazy" alt="Sofa by the folding glass doors and a TV on the panelled wall"><figcaption>Looking out to the balcony</figcaption></figure>
+            </div>
+            <figure><img src="media/dining-800.webp" srcset="media/dining-800.webp 800w, media/dining-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="533" loading="lazy" alt="Wooden dining table with chairs and a bench beside a glass wall"><figcaption>Dining space</figcaption></figure>
+          </div>
+          <div class="about"><h3>Living and dining</h3><p class="where">First floor, in the middle</p><p>Sofas and a TV by folding glass doors that open to the hills, with the dining table at the other end and a full kitchen on the same floor.</p></div>
+        </article>
+        <article class="room" data-room="bed1">
+          <div class="shots">
+            <div class="pair">
+              <figure><img src="media/corner-room-640.webp" srcset="media/corner-room-640.webp 640w, media/corner-room-960.webp 960w" sizes="(max-width: 1000px) min(80vw, 420px), 21vw" width="640" height="853" loading="lazy" alt="King bed facing tall windows on two sides"><figcaption>King bed, glass on two sides</figcaption></figure>
+              <figure><img src="media/king-room-640.webp" srcset="media/king-room-640.webp 640w, media/king-room-960.webp 960w" sizes="(max-width: 1000px) min(80vw, 420px), 21vw" width="640" height="853" loading="lazy" alt="Two brown chairs and a low table by the window, a green hill outside"><figcaption>Chairs by the window</figcaption></figure>
+            </div>
+            <figure><img src="media/balcony-room-800.webp" srcset="media/balcony-room-800.webp 800w, media/balcony-room-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="533" loading="lazy" alt="Sliding glass doors from the bedroom to the balcony, hills beyond"><figcaption>Doors to the balcony</figcaption></figure>
+            <figure><img src="media/balcony-800.webp" srcset="media/balcony-800.webp 800w, media/balcony-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="533" loading="lazy" alt="Timber balcony with a chair facing a grassy hill" style="object-position: 8% 50%"><figcaption>Its balcony</figcaption></figure>
+            <div class="pair">
+              <figure><img src="media/bathroom-640.webp" srcset="media/bathroom-640.webp 640w, media/bathroom-960.webp 960w" sizes="(max-width: 1000px) min(80vw, 420px), 21vw" width="640" height="853" loading="lazy" alt="Bathroom with stone walls, a glass screen and a black basin"><figcaption>One of the five bathrooms</figcaption></figure>
+              <figure><img src="media/shower-640.webp" srcset="media/shower-640.webp 640w, media/shower-960.webp 960w" sizes="(max-width: 1000px) min(80vw, 420px), 21vw" width="640" height="853" loading="lazy" alt="Steel shower panel beside a patterned glass window"><figcaption>Shower with a window</figcaption></figure>
+            </div>
+          </div>
+          <div class="about"><h3>Bedroom one</h3><p class="where">First floor, hill side</p><p>Glass on two sides, so the hills are the first thing you see in the morning. Step out to chairs on the balcony.</p><p class="has">King bed and a floor mattress, attached bathroom</p></div>
+        </article>
+        <article class="room" data-room="bed2">
+          <div class="shots">
+            <div class="pair">
+              <figure><img src="media/blue-room-640.webp" srcset="media/blue-room-640.webp 640w, media/blue-room-960.webp 960w" sizes="(max-width: 1000px) min(80vw, 420px), 21vw" width="640" height="853" loading="lazy" alt="King bed with the balcony on one side and trees on the other"><figcaption>King bed, doors to the balcony</figcaption></figure>
+              <figure><img src="media/blue-corner-640.webp" srcset="media/blue-corner-640.webp 640w, media/blue-corner-960.webp 960w" sizes="(max-width: 1000px) min(80vw, 420px), 21vw" width="640" height="853" loading="lazy" alt="Two blue chairs and a low table in a corner of glass"><figcaption>Sitting corner</figcaption></figure>
+            </div>
+            <figure><img src="media/blue-chairs-800.webp" srcset="media/blue-chairs-800.webp 800w, media/blue-chairs-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="533" loading="lazy" alt="Two patterned blue chairs and footstools by the window, garden and stairs outside" style="object-position: 14% 50%"><figcaption>Blue chairs, loft stairs outside</figcaption></figure>
+          </div>
+          <div class="about"><h3>Bedroom two</h3><p class="where">First floor, pool side</p><p>Tall windows on two sides, a sitting corner with patterned blue chairs, and doors onto the balcony.</p><p class="has">King bed and a floor mattress, attached bathroom</p></div>
+        </article>
+        <article class="room" data-room="bunk">
+          <div class="shots">
+            <figure><img src="media/bunks-800.webp" srcset="media/bunks-800.webp 800w, media/bunks-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="533" loading="lazy" alt="Bunk bed with a side table, and the dining table seen through the open door" style="object-position: 0 50%"><figcaption>The dining table is just outside</figcaption></figure>
+            <figure><img src="media/entry-800.webp" srcset="media/entry-800.webp 800w, media/entry-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="533" loading="lazy" alt="Dining space with the bunk room door on the left and the main door beside it" style="object-position: 0 50%"><figcaption>Its door is on the left here</figcaption></figure>
+          </div>
+          <div class="about"><h3>Bunk room</h3><p class="where">First floor, at the back</p><p>Just off the dining space. Perfect for the kids, or for whoever loses the coin toss.</p><p class="has">One bunk bed, attached bathroom. This is bedroom five</p></div>
+        </article>
+        <article class="room" data-room="sunken">
+          <div class="shots">
+            <figure><img src="media/sunken-800.webp" srcset="media/sunken-800.webp 800w, media/sunken-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="600" loading="lazy" alt="Leather sofas in a sunken floor beside a backlit timber wall, glass doors on the right"><figcaption>Step down to the sofas</figcaption></figure>
+            <figure><img src="media/doors-900.webp" srcset="media/doors-900.webp 900w, media/doors-1600.webp 1600w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="900" height="600" loading="lazy" alt="Folding doors opened onto a timber deck in the trees"><figcaption>Doors onto the deck</figcaption></figure>
+            <figure><img src="media/deck-800.webp" srcset="media/deck-800.webp 800w, media/deck-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="533" loading="lazy" alt="Deck under a glass canopy beside the stone-clad house, hills beyond" style="object-position: 10% 50%"><figcaption>The deck outside</figcaption></figure>
+            <figure><img src="media/sunken-night-800.webp" srcset="media/sunken-night-800.webp 800w, media/sunken-night-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="533" loading="lazy" alt="The sunken living room lit up at night, with bedroom four’s windows beside it" style="object-position: 0 50%"><figcaption>At night, with bedroom four next door</figcaption></figure>
+          </div>
+          <div class="about"><h3>Sunken living room</h3><p class="where">Ground floor, in the middle</p><p>Step down into leather sofas beside a glowing wall, then fold the doors right back and walk out onto the deck.</p></div>
+        </article>
+        <article class="room" data-room="bed3">
+          <div class="shots">
+            <div class="pair">
+              <figure><img src="media/queen-room-640.webp" srcset="media/queen-room-640.webp 640w, media/queen-room-960.webp 960w" sizes="(max-width: 1000px) min(80vw, 420px), 21vw" width="640" height="853" loading="lazy" alt="Queen bed with a slatted timber wall behind it and a blue rug"><figcaption>Queen bed under the slats</figcaption></figure>
+              <figure><img src="media/queen-view-640.webp" srcset="media/queen-view-640.webp 640w, media/queen-view-960.webp 960w" sizes="(max-width: 1000px) min(80vw, 420px), 21vw" width="640" height="853" loading="lazy" alt="The bed beside tall windows looking onto the garden"><figcaption>Garden on two sides</figcaption></figure>
+            </div>
+            <figure><img src="media/desk-800.webp" srcset="media/desk-800.webp 800w, media/desk-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="600" loading="lazy" alt="Writing desk with a kettle, and the sunken living room through the door" style="object-position: 20% 50%"><figcaption>Desk, sunken living room next door</figcaption></figure>
+            <div class="pair">
+              <figure><img src="media/queen-table-640.webp" srcset="media/queen-table-640.webp 640w, media/queen-table-960.webp 960w" sizes="(max-width: 1000px) min(80vw, 420px), 21vw" width="640" height="853" loading="lazy" alt="Two wooden chairs and a glass table by the window"><figcaption>Table by the window</figcaption></figure>
+              <figure><img src="media/queen-garden-640.webp" srcset="media/queen-garden-640.webp 640w, media/queen-garden-960.webp 960w" sizes="(max-width: 1000px) min(80vw, 420px), 21vw" width="640" height="853" loading="lazy" alt="Garden, trees and green hills through the bedroom windows"><figcaption>The view from bed</figcaption></figure>
+            </div>
+          </div>
+          <div class="about"><h3>Bedroom three</h3><p class="where">Ground floor, pool side</p><p>Garden on two sides, timber slats that climb the wall and cross the ceiling, and a desk by the door.</p><p class="has">Queen bed and a floor mattress, attached bathroom</p></div>
+        </article>
+        <article class="room" data-room="bed4">
+          <div class="shots">
+            <figure><img src="media/glass-room-800.webp" srcset="media/glass-room-800.webp 800w, media/glass-room-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="600" loading="lazy" alt="Queen bed facing corner windows that look onto the hills" style="object-position: 30% 50%"><figcaption>Queen bed in a corner of glass</figcaption></figure>
+            <figure><img src="media/glass-bed-800.webp" srcset="media/glass-bed-800.webp 800w, media/glass-bed-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="533" loading="lazy" alt="Queen bed with a grey headboard and a blue rug, hills through the window" style="object-position: 20% 50%"><figcaption>Blue rug, table by the window</figcaption></figure>
+          </div>
+          <div class="about"><h3>Bedroom four</h3><p class="where">Ground floor, hill side</p><p>Wake up facing a wall of glass, with hills around both sides of the corner.</p><p class="has">Queen bed and a floor mattress, attached bathroom</p></div>
+        </article>
+        <article class="room" data-room="loft">
+          <div class="shots">
+            <figure><img src="media/loft-night-800.webp" srcset="media/loft-night-800.webp 800w, media/loft-night-1080.webp 1080w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="533" loading="lazy" alt="The loft’s glass gable glowing above the pool at night"><figcaption>Glowing above the pool at night</figcaption></figure>
+            <figure><img src="media/gable-800.webp" srcset="media/gable-800.webp 800w, media/gable-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="533" loading="lazy" alt="Glazed gable of the loft with an outside staircase" style="object-position: 5% 50%"><figcaption>Its own stairs, from the garden</figcaption></figure>
+            <figure><img src="media/loft-800.webp" srcset="media/loft-800.webp 800w, media/loft-1400.webp 1400w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="800" height="600" loading="lazy" alt="The house from the yard at sunrise, loft windows above" style="object-position: 80% 50%"><figcaption>Sunrise behind the loft</figcaption></figure>
+          </div>
+          <div class="about"><h3>The loft</h3><p class="where">Under the roof</p><p>A glass-walled lounge with three balconies and its own washroom, for card games, karaoke or doing nothing at all.</p></div>
+        </article>
+        <article class="room" data-room="pool">
+          <div class="shots">
+            <figure><img src="media/pool-edge-900.webp" srcset="media/pool-edge-900.webp 900w, media/pool-edge-1600.webp 1600w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="900" height="600" loading="lazy" alt="The infinity edge at night with trees beyond"><figcaption>The infinity edge</figcaption></figure>
+            <figure><img src="media/pool-lounge-900.webp" srcset="media/pool-lounge-900.webp 900w, media/pool-lounge-1600.webp 1600w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="900" height="600" loading="lazy" alt="Sunken seat and benches beside the pool"><figcaption>Sunken seat and benches</figcaption></figure>
+            <figure><img src="media/pool-deck-900.webp" srcset="media/pool-deck-900.webp 900w, media/pool-deck-1600.webp 1600w" sizes="(max-width: 1000px) min(100vw, 600px), 43vw" width="900" height="600" loading="lazy" alt="The deck and pool lit at night, house behind"><figcaption>Deck, pool and house</figcaption></figure>
+          </div>
+          <div class="about"><h3>The pool</h3><p class="where">Beside the house</p><p>An infinity pool on the edge of the slope, with a timber deck, a sunken seat beside the water and benches for the whole group. There is an outdoor shower too.</p></div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -371,15 +466,17 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top
     <source media="(max-aspect-ratio: 4/5)" srcset="media/pool-tall-789.webp" width="789" height="1707">
     <img src="media/pool-1920.webp" srcset="media/pool-1000.webp 1000w, media/pool-1920.webp 1920w" sizes="100vw" width="1920" height="1280" loading="lazy" alt="The pool glowing turquoise at night below the lit glass gable">
   </picture>
-  <div><h2>Swim until ten at night</h2><p>The pool opens at seven in the morning and stays lit after dark.</p></div>
+  <div><h2>The pool is all yours</h2><p>Float at the edge of the valley with the house glowing behind you. No other guests, just your own people.</p></div>
 </section>
 
 <section class="table" id="food">
   <div class="wrap">
     <div>
-      <h2>Kerala food, cooked in the house</h2>
-      <p class="lead">Breakfast comes with your stay. For everything else, order from our in-house chef before 9 pm, cook in the full kitchen yourself, or bring food with you. Our staff can’t prepare food brought from outside.</p>
-      <ul class="fun" aria-label="Things to do at the villa"><li>Plantation walks</li><li>Trekking</li><li>Birdwatching</li><li>Stargazing</li><li>Karaoke</li><li>Carrom, chess and ludo</li><li>Campfire, extra charge</li><li>Barbecue, extra charge</li></ul>
+      <h2>Come hungry</h2>
+      <p class="lead">Breakfast is included every morning. For the rest of the day our in-house chef cooks to order: Kerala dishes, barbecue and plenty more. If someone in your group loves to cook, the full kitchen is yours.</p>
+      <p class="ask"><a href="https://wa.me/919353310139?text=Hi%20Sierra%20Trails%2C%20could%20you%20send%20me%20the%20current%20food%20menu%3F" target="_blank" rel="noopener">Get the current menu on WhatsApp</a></p>
+      <ul class="fun" aria-label="Things to do at the villa"><li>Plantation walks</li><li>Trekking</li><li>Birdwatching</li><li>Stargazing</li><li>Karaoke</li><li>Carrom, chess and ludo</li><li>Campfires</li><li>Barbecue nights</li></ul>
+      <p class="small">Campfires and barbecues are set up on request, for an extra charge.</p>
       <blockquote><p>“We were served an unbelievable sadya in the open, surrounded by nature – this meal will remain in my mind for years to come.”</p><cite>Aman, stayed April 2025</cite></blockquote>
     </div>
     <figure>
@@ -404,7 +501,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top
 
 <section class="guests" id="guests">
   <div class="wrap">
-    <div class="score"><h2>4.78 out of 5, from 37 reviews</h2><p>Aravind has been an Airbnb Superhost for two years. Guests score cleanliness, check-in, communication and location 4.8.</p></div>
+    <div class="score"><h2>4.78 out of 5, from 37 reviews</h2><p>Airbnb Superhost for two years. Guests score cleanliness, check-in, communication and location 4.8.</p></div>
     <div class="quotes">
       <blockquote><p>“We arrived from the US as guests and left three days later, almost in tears, feeling like family.”</p><cite>Devanjan, December 2026</cite></blockquote>
       <blockquote><p>“Breathtaking location with 360-degree views of the mountains.”</p><cite>Shiv Sagar, a family of 16, June 2025</cite></blockquote>
@@ -417,13 +514,14 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top
   <div class="wrap">
     <h2>Good to know before you come</h2>
     <dl>
-      <div><dt>Arriving and leaving</dt><dd>Check in between 2 pm and 8 pm. Check out by 11 am. Aim to reach the parking spot in daylight.</dd></div>
-      <div><dt>Group size</dt><dd>The price covers up to 12 guests. Four more can join for a nightly charge, with extra beds set up for them.</dd></div>
-      <div><dt>Hill weather, no air conditioning</dt><dd>Every bedroom has a ceiling fan and hot water. There is no air conditioning or heating, so pack something warm.</dd></div>
+      <div><dt>Arriving and leaving</dt><dd>Check in between 2 pm and 8 pm, check out by 11 am. Leave your car at the supervised parking spot and we drive you the last stretch.</dd></div>
+      <div><dt>Group size</dt><dd>Room for up to 16, in beds and on mattresses we set up before you arrive. The whole villa is yours, whatever your number.</dd></div>
+      <div><dt>Cool hill air</dt><dd>Evenings are cool up here, so bring something warm. There is hot water in every bathroom.</dd></div>
       <div><dt>Steps between floors</dt><dd>The two ground-floor bedrooms are reached by outside steps. Tell us if stairs are hard for anyone and we will plan the rooms.</dd></div>
-      <div><dt>Pets and smoking</dt><dd>Up to two pets are welcome. Smoking is fine outdoors only.</dd></div>
-      <div><dt>Offsites and shoots</dt><dd>Company offsites, celebrations and commercial shoots are all possible. Ask us before you book.</dd></div>
+      <div><dt>Pets are welcome</dt><dd>Bring up to two. They will have five acres to explore.</dd></div>
+      <div><dt>Offsites and shoots</dt><dd>Company offsites, celebrations and commercial shoots are all possible. Tell us what you have in mind.</dd></div>
     </dl>
+    <details class="rules"><summary>House rules</summary><p>The pool is open from 7 am to 10 pm and the kitchen takes orders until 9 pm. You are welcome to bring your own food, though our staff can’t prepare it for you. Smoking is fine outdoors.</p></details>
   </div>
 </section>
 
@@ -433,7 +531,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top
     <div>
       <h2>A family project that grew</h2>
       <p class="lead" style="margin-top: 22px">Sierra Trails began as our family’s passion project: a home on a five-acre plantation with streams running past it, built for unhurried mornings and long evenings together.</p>
-      <p class="lead">Aravind and Ananthu host every stay and usually reply within the hour. We are affiliated to Kerala Tourism.</p>
+      <p class="lead">We look after every stay and usually reply within the hour. Sierra Trails is affiliated to Kerala Tourism.</p>
     </div>
   </div>
 </section>
@@ -444,7 +542,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top
       <h2><span data-weekends-left>See which dates are free</span></h2>
       <blockquote><p>“If we could change one thing, it would be to have booked one more night!”</p><cite>Mathen, ten adults and five children, May 2025</cite></blockquote>
     </header>
-    <div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://www.airbnb.com/rooms/1313214434808703005">open the calendar on Airbnb</a>.</p></div>
+    <div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://wa.me/919353310139">ask us on WhatsApp</a>.</p></div>
   </div>
 </section>
 </main>
@@ -452,10 +550,10 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9db3a2; padding-top
 <footer id="contact">
   <div class="wrap">
     <img src="media/logo.webp" width="360" height="339" loading="lazy" alt="Sierra Trails logo: a peak and two firs">
-    <div><h3>Talk to us</h3><ul><li><a href="tel:+917025357700">+91 70253 57700</a></li><li><a href="tel:+918590931445">+91 85909 31445</a></li><li><a href="tel:+16172568515">+1 617 256 8515</a></li><li><a href="mailto:sierratrailsindia@gmail.com">sierratrailsindia@gmail.com</a></li></ul></div>
+    <div><h3>Talk to us</h3><ul><li><a href="#book" data-book>WhatsApp</a></li><li><a href="tel:+917025357700">+91 70253 57700</a></li><li><a href="tel:+918590931445">+91 85909 31445</a></li><li><a href="tel:+16172568515">+1 617 256 8515</a></li><li><a href="mailto:sierratrailsindia@gmail.com">sierratrailsindia@gmail.com</a></li></ul></div>
     <div><h3>Find us</h3><ul><li>Parunthumpara, Idukki<br>Kerala 685 533, India</li><li>We send the exact pickup point once you book.</li></ul></div>
-    <div><h3>Follow and read</h3><ul><li><a href="https://www.instagram.com/sierratrailsindia">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it">Facebook</a></li><li><a href="https://www.airbnb.com/h/sierratrails">Airbnb listing</a></li><li><a href="https://sierratrails.in/privacy-policy/">Privacy policy</a></li></ul></div>
-    <small>Prototype for review. Photos are from the current website and Airbnb listing.</small>
+    <div><h3>Follow and read</h3><ul><li><a href="https://www.instagram.com/sierratrailsindia">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it">Facebook</a></li><li><a href="https://sierratrails.in/privacy-policy/">Privacy policy</a></li></ul></div>
+    <small>We are also on <a href="https://www.airbnb.com/h/sierratrails">Airbnb</a>, where service charges make the total higher. Prototype for review. Photos are from the current website and listing.</small>
   </div>
 </footer>
 
@@ -520,17 +618,18 @@ async function loadFilm() {
   const file = mp4 ? (tall ? 'film-tall.mp4' : 'film-wide.mp4') : 'film-wide.webm';
   const response = await fetch(`media/${file}`).catch(() => null);
   if (!response?.ok) return;
+  video.addEventListener('loadedmetadata', wake);
   video.addEventListener('seeked', () => {
     video.classList.add('ready');
     wake();
   });
   // Whole file first: seeking inside a half-downloaded video stutters.
+  video.preload = 'auto';
   video.src = URL.createObjectURL(await response.blob());
-  video.addEventListener('loadeddata', async () => {
-    await video.play().catch(() => {}); // iPhones only draw frames once a video has played.
-    video.pause();
-    wake();
-  }, { once: true });
+  // Safari neither loads nor draws a video until it is asked to play.
+  await video.play().catch(() => {});
+  video.pause();
+  wake();
 }
 
 if (!still) {
@@ -548,44 +647,95 @@ document.querySelector('#menu').addEventListener('click', (event) => {
   if (event.target.closest('a')) event.currentTarget.hidePopover();
 });
 
-// ---- the house: pick a floor, its lights come on ----
+// ---- the house: choose a room, or walk through the photos, and its lights come on ----
 
 const OUTLINES = {
   loft: '806,145 1285,160 1306,193 1507,182 1539,333 1607,460 1080,535 1023,467 740,447 720,353',
-  first: '740,460 1023,468 1080,535 1527,477 1570,520 1570,573 1040,685 1000,663 853,621 747,580',
-  ground: '887,683 1000,663 1040,685 1540,587 1647,647 1647,710 1600,807 1307,847 1040,858 987,827 893,700',
+  bed2: '866,486 982,507 1014,497 1045,486 1082,533 1257,512 1257,634 1036,684 992,662 980,655 868,618',
+  living: '1257,512 1424,490 1424,602 1257,634',
+  bed1: '1424,490 1527,476 1532,520 1574,516 1574,574 1424,603',
+  bed3: '900,690 925,697 983,663 1000,690 1036,685 1228,655 1228,805 1045,860 985,812 960,770 905,712',
+  sunken: '1228,655 1262,650 1400,625 1466,643 1392,668 1388,752 1505,742 1520,790 1300,850 1228,806',
+  bed4: '1395,672 1466,645 1432,632 1512,612 1520,612 1520,712 1395,757',
   pool: '0,500 70,495 318,490 455,530 455,610 195,665 190,572 0,578',
 };
 const tour = document.querySelector('.tour');
-const tabs = [...tour.querySelectorAll('[role=tab]')];
+const walk = tour.querySelector('.walk');
+const rooms = [...walk.querySelectorAll('.room')];
+const lamps = [...tour.querySelectorAll('.lit, .plan button')];
+const spoken = tour.querySelector('[aria-live]');
+let inside = rooms[0];
+let greeting = false;
 tour.querySelector('svg').innerHTML = Object.entries(OUTLINES)
-  .map(([floor, points]) => `<polygon class="hit" data-show="${floor}" points="${points}"/>`)
+  .map(([room, points]) => `<polygon class="hit" data-room="${room}" points="${points}"/>`)
   .join('');
 
-function show(floor) {
-  tour.dataset.floor = floor;
-  for (const light of tour.querySelectorAll('.lit')) light.classList.toggle('on', light.dataset.lit === floor);
-  for (const tab of tabs) {
-    const on = tab.dataset.show === floor;
-    tab.setAttribute('aria-selected', on);
-    tab.tabIndex = on ? 0 : -1;
-    for (const id of tab.getAttribute('aria-controls').split(' ')) document.getElementById(id).hidden = !on;
+const light = (lit) => lamps.forEach((lamp) => lamp.classList.toggle('on', lit.includes(lamp.dataset.room)));
+// Photos further along the row load only when someone is about to reach them.
+const ready = (room) => room?.querySelectorAll('img').forEach((photo) => (photo.loading = 'eager'));
+
+function enter(room) {
+  inside = room;
+  greeting = false;
+  tour.dataset.at = room.dataset.room;
+  light([room.dataset.room]);
+  for (const other of rooms) other.classList.toggle('on', other === room);
+  for (const button of tour.querySelectorAll('.plan button')) {
+    if (button.dataset.room === room.dataset.room) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
   }
+  for (const near of [room, room.nextElementSibling, room.previousElementSibling]) ready(near);
 }
+const pointedAt = (event) => {
+  const name = event.target.closest?.('.plan button, .hit')?.dataset.room;
+  return rooms.find((room) => room.dataset.room === name);
+};
+
 tour.addEventListener('click', (event) => {
-  const pick = event.target.closest('[data-show]');
-  if (pick) show(pick.dataset.show);
+  const room = pointedAt(event);
+  if (!room) return;
+  walk.scrollTo({ left: room.offsetLeft - rooms[0].offsetLeft, behavior: 'instant' });
+  if (room !== inside && !still) walk.animate({ opacity: [0.2, 1] }, 350);
+  enter(room);
+  spoken.textContent = [...room.querySelectorAll('h3, .where')].map((line) => line.textContent).join(', ');
 });
-tour.querySelector('.floors').addEventListener('keydown', (event) => {
-  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
-  if (!step) return;
-  event.preventDefault();
-  const next = tabs[(tabs.indexOf(event.target) + step + tabs.length) % tabs.length];
-  next.focus();
-  show(next.dataset.show);
+tour.addEventListener('pointerover', (event) => {
+  const room = event.pointerType === 'mouse' ? pointedAt(event) : undefined;
+  for (const lamp of lamps) lamp.classList.toggle('hint', lamp.dataset.room === room?.dataset.room);
+  ready(room);
 });
-show('first');
-document.querySelectorAll('.rail, .near ul').forEach(addArrows);
+tour.addEventListener('pointerleave', () => lamps.forEach((lamp) => lamp.classList.remove('hint')));
+walk.addEventListener(
+  'scroll',
+  () => {
+    const middle = walk.scrollLeft + walk.clientWidth / 2;
+    const room = rooms.findLast((candidate) => candidate.offsetLeft <= middle) ?? rooms[0];
+    if (room !== inside) enter(room);
+  },
+  { passive: true },
+);
+
+// The first time the house comes into view, its lights go on one after another.
+new IntersectionObserver(
+  async ([entry], watch) => {
+    if (!entry.isIntersecting) return;
+    watch.disconnect();
+    enter(inside);
+    if (still) return;
+    greeting = true;
+    const lit = [inside.dataset.room];
+    for (const room of ['bed1', 'bed2', 'loft', 'sunken', 'bed3', 'bed4', 'pool']) {
+      await new Promise((resume) => setTimeout(resume, 170));
+      if (!greeting) return;
+      light([...lit, room]);
+      lit.push(room);
+    }
+    await new Promise((resume) => setTimeout(resume, 900));
+    if (greeting) light([inside.dataset.room]);
+  },
+  { threshold: 0.6 },
+).observe(tour.querySelector('.estate'));
+document.querySelectorAll('.walk, .near ul').forEach(addArrows);
 </script>
 </body>
 </html>

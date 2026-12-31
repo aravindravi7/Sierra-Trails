@@ -155,6 +155,9 @@ cite { display: block; margin-top: 12px; font-style: normal; font-size: 17px; op
 .know dl div { break-inside: avoid; padding-bottom: 26px }
 .know dt { font-size: 25px; font-weight: 580; line-height: 1.2 }
 .know dd { margin-top: 5px; line-height: 1.44 }
+.rules { margin-top: 20px; padding-top: 12px; border-top: 1px solid #cddad5; color: #40594f; font-size: 16px }
+.rules summary { width: fit-content; line-height: 44px; cursor: pointer }
+.rules p { max-width: 64ch }
 
 footer { background: #0f2a26; color: #d5e4de; padding: clamp(56px, 7vw, 120px) var(--edge) 40px }
 footer > div { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 36px clamp(28px, 4vw, 72px) }
@@ -256,7 +259,7 @@ footer small { display: block; margin-top: 48px; font-size: 16px; color: #a3bbb2
   <div class="hello">
     <h1>Wake up above the clouds.</h1>
     <p>A private five-bedroom villa with an infinity pool, in the hills of Parunthumpara, Kerala.</p>
-    <div class="go"><a class="btn" href="#book" data-book>Check dates</a><span>Next free weekend: <span data-next-weekend>see the calendar</span></span><span>Rated 4.78 by 37 Airbnb guests</span></div>
+    <div class="go"><a class="btn" href="#book" data-book>Check dates</a><span>Next free weekend: <span data-next-weekend>see the calendar</span></span><span>Rated 4.78 by 37 guests</span></div>
   </div>
 </section>
 
@@ -278,7 +281,7 @@ footer small { display: block; margin-top: 48px; font-size: 16px; color: #a3bbb2
   <div>
     <span class="time">8<small>am</small></span>
     <h2>Breakfast is included</h2>
-    <p class="lead">Eat at the long table or carry it out to the balcony. The pool has been open since seven.</p>
+    <p class="lead">Eat at the long table or carry it out to the balcony, then take your coffee down to the pool.</p>
   </div>
 </section>
 
@@ -299,7 +302,7 @@ footer small { display: block; margin-top: 48px; font-size: 16px; color: #a3bbb2
   <img src="media/doors-1600.webp" srcset="media/doors-900.webp 900w, media/doors-1600.webp 1600w" sizes="100vw" width="1600" height="1067" loading="lazy" alt="Folding doors open from the sunken living room onto the deck and trees">
   <div>
     <div><span class="time">1<small>pm</small></span><h2>Lunch with the doors folded back</h2>
-    <p class="lead">Our in-house chef cooks Kerala dishes to order until 9 pm. You can also use the full kitchen yourself or bring food with you, though our staff can’t prepare food from outside.</p></div>
+    <p class="lead">Our in-house chef cooks to order: Kerala dishes, barbecue and plenty more. If someone in your group loves to cook, the full kitchen is yours. <a href="https://wa.me/919353310139?text=Hi%20Sierra%20Trails%2C%20could%20you%20send%20me%20the%20current%20food%20menu%3F" target="_blank" rel="noopener">Get the current menu on WhatsApp</a>.</p></div>
     <blockquote><p>“We were served an unbelievable sadya in the open, surrounded by nature – this meal will remain in my mind for years to come.”</p><cite>Aman, April 2025</cite></blockquote>
   </div>
 </section>
@@ -327,7 +330,7 @@ footer small { display: block; margin-top: 48px; font-size: 16px; color: #a3bbb2
 <section class="hour eightpm" data-hour="20">
   <img src="media/pool-edge-1600.webp" srcset="media/pool-edge-900.webp 900w, media/pool-edge-1600.webp 1600w" sizes="100vw" width="1600" height="1067" loading="lazy" alt="Infinity pool glowing turquoise at night with trees beyond its edge">
   <div>
-    <div><span class="time">8<small>pm</small></span><h2>Swim, then light the fire</h2><p class="lead">The pool stays open until ten. We can set up a campfire or barbecue for an extra charge, and there is karaoke, carrom, chess and ludo indoors.</p></div>
+    <div><span class="time">8<small>pm</small></span><h2>Swim, then light the fire</h2><p class="lead">Float under the stars with the whole pool to yourselves. Then it’s karaoke, carrom, chess or ludo indoors, or a campfire and barbecue outside, set up on request for an extra charge.</p></div>
     <figure><img src="media/fire-1000.webp" srcset="media/fire-640.webp 640w, media/fire-1000.webp 1000w" sizes="(max-width: 860px) 45vw, 28vw" width="1000" height="1333" loading="lazy" alt="Barbecue in the stone courtyard in the evening"><figcaption>Barbecue in the stone courtyard</figcaption></figure>
     <figure><img src="media/night-hill-900.webp" width="900" height="675" loading="lazy" alt="The villa as a small string of lights on a black hillside"><figcaption>The house from across the valley</figcaption></figure>
   </div>
@@ -354,14 +357,14 @@ footer small { display: block; margin-top: 48px; font-size: 16px; color: #a3bbb2
   <blockquote><p>“If we could change one thing, it would be to have booked one more night!”</p><cite>Mathen, ten adults and five children, May 2025</cite></blockquote>
   <div class="plan">
     <h2><span data-weekends-left>See which dates are free</span></h2>
-    <div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://www.airbnb.com/rooms/1313214434808703005">open the calendar on Airbnb</a>.</p></div>
+    <div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://wa.me/919353310139">ask us on WhatsApp</a>.</p></div>
   </div>
 </section>
 
 <section class="way" id="way" data-hour="14">
   <div>
     <h2>Getting here: we drive the last kilometre</h2>
-    <p class="lead">The final stretch is unpaved and rough, so please don’t take your own car down it. Leave it at our supervised parking spot, which has room for cars, vans and a bus. We pick you up in our Pajero and drop you back when you leave.</p>
+    <p class="lead">Leave your car at our supervised parking spot, which has room for cars, vans and a bus. The final stretch is a proper off-road track, so we pick you up in our Pajero and drop you back when you leave.</p>
     <p class="lead">Check in between 2 pm and 8 pm, and check out by 11 am.</p>
   </div>
   <img src="media/film-poster-1280.webp" width="1280" height="720" loading="lazy" alt="Aerial view of the track crossing a green hillside to the villa">
@@ -370,26 +373,26 @@ footer small { display: block; margin-top: 48px; font-size: 16px; color: #a3bbb2
 <section class="know" id="know" data-hour="14">
   <h2>Good to know</h2>
   <dl>
-    <div><dt>Group size</dt><dd>The price covers up to 12 guests. Four more can join for a nightly charge, with extra beds set up for them.</dd></div>
-    <div><dt>Hill weather</dt><dd>Every bedroom has a ceiling fan and hot water. There is no air conditioning or heating.</dd></div>
+    <div><dt>Group size</dt><dd>Room for up to 16, in beds and on mattresses we set up before you arrive.</dd></div>
+    <div><dt>Cool hill air</dt><dd>Evenings are cool, so bring something warm. There is hot water in every bathroom.</dd></div>
     <div><dt>Steps</dt><dd>The ground-floor bedrooms are reached from outside. If stairs are hard for anyone, tell us and we will plan the rooms.</dd></div>
-    <div><dt>Pets</dt><dd>Up to two are welcome.</dd></div>
-    <div><dt>Smoking</dt><dd>Outdoors only.</dd></div>
-    <div><dt>Offsites, celebrations and shoots</dt><dd>All possible. Ask us before you book.</dd></div>
-    <div><dt>Your hosts</dt><dd>Aravind, a Superhost for two years, and Ananthu. They usually reply within the hour.</dd></div>
+    <div><dt>Pets</dt><dd>Bring up to two. They will have five acres to explore.</dd></div>
+    <div><dt>Offsites, celebrations and shoots</dt><dd>All possible. Tell us what you have in mind.</dd></div>
+    <div><dt>Your hosts</dt><dd>Airbnb Superhost for two years. We usually reply within the hour.</dd></div>
     <div><dt>Our story</dt><dd>Sierra Trails began as a family passion project and is affiliated to Kerala Tourism.</dd></div>
   </dl>
+  <details class="rules"><summary>House rules</summary><p>The pool is open from 7 am to 10 pm and the kitchen takes orders until 9 pm. You are welcome to bring your own food, though our staff can’t prepare it for you. Smoking is fine outdoors.</p></details>
 </section>
 </main>
 
 <footer id="contact">
   <div>
     <div><p>Turn after turn, the hills lead you home.</p></div>
-    <div><h3>Talk to us</h3><ul><li><a href="tel:+917025357700">+91 70253 57700</a></li><li><a href="tel:+918590931445">+91 85909 31445</a></li><li><a href="tel:+16172568515">+1 617 256 8515</a></li><li><a href="mailto:sierratrailsindia@gmail.com">sierratrailsindia@gmail.com</a></li></ul></div>
+    <div><h3>Talk to us</h3><ul><li><a href="#book" data-book>WhatsApp</a></li><li><a href="tel:+917025357700">+91 70253 57700</a></li><li><a href="tel:+918590931445">+91 85909 31445</a></li><li><a href="tel:+16172568515">+1 617 256 8515</a></li><li><a href="mailto:sierratrailsindia@gmail.com">sierratrailsindia@gmail.com</a></li></ul></div>
     <div><h3>Find us</h3><ul><li>Parunthumpara, Idukki<br>Kerala 685 533, India</li></ul></div>
-    <div><h3>Follow and read</h3><ul><li><a href="https://www.instagram.com/sierratrailsindia">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it">Facebook</a></li><li><a href="https://www.airbnb.com/h/sierratrails">Airbnb listing</a></li><li><a href="https://sierratrails.in/privacy-policy/">Privacy policy</a></li></ul></div>
+    <div><h3>Follow and read</h3><ul><li><a href="https://www.instagram.com/sierratrailsindia">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it">Facebook</a></li><li><a href="https://sierratrails.in/privacy-policy/">Privacy policy</a></li></ul></div>
   </div>
-  <small>Prototype for review. Photos are from the current website and Airbnb listing.</small>
+  <small>We are also on <a href="https://www.airbnb.com/h/sierratrails">Airbnb</a>, where service charges make the total higher. Prototype for review. Photos are from the current website and listing.</small>
 </footer>
 
 <script type="module">
@@ -454,7 +457,7 @@ const STOPS = [
   { at: 0.56, time: 570, says: 'The cloud lifts', colour: [255, 244, 206] },
   { at: 0.78, time: sun.set, says: 'Sunset', colour: [255, 138, 74] },
   { at: 0.9, time: 1170, says: 'The pool lights come on', colour: [214, 228, 255] },
-  { at: 1, time: 1320, says: 'Last swim', colour: [232, 240, 255] },
+  { at: 1, time: 1290, says: 'A swim under the stars', colour: [232, 240, 255] },
 ];
 const VIEWS = { low: [0.17, 0.3], cloud: [0.25, 0.39], clear: [0.45, 0.58], dusk: [0.66, 0.77], pool: [0.83, 0.92] };
 

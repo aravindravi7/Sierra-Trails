@@ -108,6 +108,10 @@
   font-size: 0.82rem;
   color: var(--soft);
 }
+.bk-week b {
+  font-weight: 700;
+  color: var(--bk-ink);
+}
 .bk-days {
   row-gap: 4px;
 }
@@ -149,6 +153,9 @@
     border-radius: var(--bk-round);
   }
 }
+.bk .bk-days .bk-weekend[data-state='open'] {
+  font-weight: 720;
+}
 .bk .bk-days [data-range='mid'] {
   background: var(--range);
 }
@@ -168,9 +175,12 @@
 .bk .bk-days [data-range='only'] {
   border-radius: var(--bk-round);
 }
+.bk .bk-rates {
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
 .bk-say {
   min-height: 1.5em;
-  margin-top: 12px !important;
   font-size: 0.95rem;
 }
 
@@ -217,7 +227,7 @@
   border-left: 1.5px solid var(--line);
 }
 .bk-dates dt,
-.bk-guests span {
+.bk-party p span {
   font-size: 0.88rem;
   color: var(--soft);
 }
@@ -225,50 +235,71 @@
   font-size: 1.16rem;
   font-weight: 650;
 }
-.bk-guests {
+.bk-party {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.bk-party > div > div {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-}
-.bk-guests span {
-  display: block;
-}
-.bk-guests div {
-  display: flex;
-  align-items: center;
-  flex: none;
-}
-.bk-guests button {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
+  margin-top: 6px;
+  border-radius: var(--bk-round);
   box-shadow: inset 0 0 0 1.5px var(--line);
 }
-.bk .bk-guests button {
-  border-radius: 50%;
+.bk-party button {
+  width: 46px;
+  height: 48px;
+  display: grid;
+  place-items: center;
 }
-.bk-guests button:disabled {
-  opacity: 0.35;
+.bk .bk-party button:hover {
+  background: var(--range);
+}
+.bk .bk-party button:disabled {
+  opacity: 0.3;
+  background: none;
   cursor: default;
 }
-.bk-guests output {
-  min-width: 48px;
-  text-align: center;
+.bk-party output {
   font-size: 1.2rem;
   font-weight: 650;
   font-variant-numeric: lining-nums tabular-nums;
 }
-.bk-each b {
-  font-size: 2.1rem;
+.bk-name {
+  display: grid;
+  gap: 6px;
+}
+.bk-name input {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 1.05rem;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--bk-round);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.bk .bk-name input:focus-visible {
+  outline-offset: 0;
+}
+.bk-name span {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.bk-name span:empty {
+  display: none;
+}
+.bk-total b {
+  font-size: 2rem;
   line-height: 1.05;
   font-weight: 700;
   font-variant-numeric: lining-nums tabular-nums;
 }
 .bk .bk-more {
-  margin-top: 10px;
   min-height: 44px;
   text-align: left;
   font-weight: 650;
@@ -298,13 +329,22 @@
 .bk-bar a:hover {
   background: color-mix(in oklab, var(--bk-accent) 86%, var(--bk-ink));
 }
-.bk-go.bk-alt {
-  background: none;
-  color: inherit;
-  box-shadow: inset 0 0 0 1.5px var(--bk-ink);
+.bk-note {
+  margin: 0;
 }
-.bk-go.bk-alt:hover {
-  background: var(--range);
+.bk-note figcaption {
+  font-size: 0.88rem;
+  color: var(--soft);
+}
+.bk-note p {
+  margin-top: 6px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  line-height: 1.42;
+  white-space: pre-line;
+  color: #10261b;
+  background: #d8f5cf;
+  border-radius: 12px 2px 12px 12px;
 }
 .bk-share {
   justify-self: center;
@@ -320,6 +360,12 @@
   font-size: 0.85rem;
   line-height: 1.45;
   color: var(--soft);
+}
+.bk-fine mark {
+  padding: 1px 5px;
+  color: #2b2000;
+  background: #ffe08a;
+  border-radius: 3px;
 }
 
 @container (min-width: 600px) {
@@ -393,7 +439,21 @@ html:has(.bk-dialog[open]) {
     padding-inline: 20px 8px;
   }
   .bk-dialog > div {
-    padding: 10px 20px max(24px, env(safe-area-inset-bottom));
+    padding: 10px 20px 0;
+  }
+  /* Keep the send button on screen while people choose. */
+  .bk-dialog .bk-side {
+    display: contents;
+  }
+  .bk-dialog .bk-act {
+    position: sticky;
+    bottom: 0;
+    order: 1;
+    z-index: 2;
+    margin-inline: -20px;
+    padding: 10px 20px max(12px, env(safe-area-inset-bottom));
+    background: var(--bk-paper);
+    border-top: 1px solid var(--line);
   }
   .bk-bar {
     position: fixed;

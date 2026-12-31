@@ -1,6 +1,7 @@
 import { createAvailability } from '../../src/lib/calendar/availability.js';
-import { addDays, dateIn, nightsBetween, weekday } from '../../src/lib/calendar/dates.js';
-import { quote, rupees, villa } from './villa.js';
+import { addDays, dateIn, weekday } from '../../src/lib/calendar/dates.js';
+import { enquiry, invitation, plural, whatsAppLink } from './enquiry.js';
+import { isWeekendNight, quote, rates, rupees, villa } from './villa.js';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -11,7 +12,6 @@ const dayOf = (iso) => Number(iso.slice(8));
 const monthOf = (iso) => MONTHS[Number(iso.slice(5, 7)) - 1];
 const long = (iso) => `${DAYS[weekday(iso)]} ${dayOf(iso)} ${monthOf(iso)}`;
 const short = (iso) => `${DAYS[weekday(iso)].slice(0, 3)} ${dayOf(iso)} ${monthOf(iso).slice(0, 3)}`;
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const span = (from, to) =>
   from.slice(0, 7) === to.slice(0, 7)
     ? `${dayOf(from)}–${dayOf(to)} ${monthOf(to).slice(0, 3)}`
@@ -21,6 +21,16 @@ const nextMonth = (first) => `${addDays(first, 31).slice(0, 7)}-01`;
 const arrow = (d) =>
   `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 
+const stepper = (who, label, note) => `
+  <div>
+    <p><b id="bk-${who}-label">${label}</b> <span>${note}</span></p>
+    <div role="group" aria-labelledby="bk-${who}-label">
+      <button type="button" data-who="${who}" data-by="-1" aria-label="Fewer ${label.toLowerCase()}">${arrow('M5 12h14')}</button>
+      <output data-bk="${who}"></output>
+      <button type="button" data-who="${who}" data-by="1" aria-label="More ${label.toLowerCase()}">${arrow('M5 12h14M12 5v14')}</button>
+    </div>
+  </div>`;
+
 const COMPONENT = `
 <div class="bk-grid">
   <div class="bk-cal">
@@ -29,6 +39,7 @@ const COMPONENT = `
       <button type="button" data-turn="1" aria-label="Later months">${arrow('M9.5 5.5 16 12l-6.5 6.5')}</button>
     </div>
     <div class="bk-months" data-bk="months"></div>
+    <p class="bk-rates">Fri, Sat and Sun nights ${rupees(rates.weekend)}. Other nights ${rupees(rates.weekday)}.</p>
     <p class="bk-say" role="status" data-bk="say"></p>
     <div class="bk-quick">
       <p id="bk-quick-label">Free weekends</p>
@@ -40,25 +51,24 @@ const COMPONENT = `
       <div><dt>Check in, from 2 pm</dt><dd data-bk="in"></dd></div>
       <div><dt>Check out, by 11 am</dt><dd data-bk="out"></dd></div>
     </dl>
-    <div class="bk-guests">
-      <p><b id="bk-guests-label">Guests</b><span data-bk="guest-note"></span></p>
-      <div role="group" aria-labelledby="bk-guests-label">
-        <button type="button" data-guests="-1" aria-label="One guest fewer">${arrow('M5 12h14')}</button>
-        <output data-bk="guests"></output>
-        <button type="button" data-guests="1" aria-label="One guest more">${arrow('M5 12h14M12 5v14')}</button>
-      </div>
-    </div>
+    <div class="bk-party">${stepper('adults', 'Adults', '10 and older')}${stepper('kids', 'Kids', 'Under 10')}</div>
+    <label class="bk-name"><b>Your name</b>
+      <input type="text" name="name" autocomplete="name" maxlength="60" enterkeyhint="send" data-bk="name">
+      <span role="alert" data-bk="name-note"></span>
+    </label>
     <div class="bk-price" data-bk="price">
-      <p class="bk-each"><b data-bk="each"></b> <span>each, per night</span></p>
-      <p class="bk-total" data-bk="total"></p>
+      <p class="bk-total"><b data-bk="total"></b> <span data-bk="nights"></span></p>
+      <p data-bk="each"></p>
       <button type="button" class="bk-more" data-bk="more"></button>
     </div>
     <div class="bk-act">
-      <a class="bk-go" data-bk="whatsapp" target="_blank" rel="noopener">Ask for these dates on WhatsApp</a>
-      <a class="bk-go bk-alt" data-bk="airbnb" target="_blank" rel="noopener">Book on Airbnb</a>
-      <a class="bk-share" data-bk="share" target="_blank" rel="noopener">Send this plan to your group</a>
+      <a class="bk-go" data-bk="whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a>
     </div>
-    <p class="bk-fine">Prices are Airbnb’s totals with every fee in, read on 31 December 2026. Airbnb shows the final figure before you pay. Calendar as of <span data-bk="read"></span>.</p>
+    <figure class="bk-note"><figcaption>The message we’ll get</figcaption><p data-bk="message"></p></figure>
+    <p class="bk-fine">Nothing to pay now. We usually reply within the hour, and booking with us adds no service fees.${
+      rates.sample ? ' <mark>Sample prices for this prototype.</mark>' : ''
+    } Free dates as of <span data-bk="read"></span>.</p>
+    <a class="bk-share" data-bk="share" target="_blank" rel="noopener">Send this plan to your group</a>
   </div>
 </div>`;
 
@@ -78,13 +88,11 @@ const remember = (stay) => {
   }
 };
 
-const whatsAppLink = (text, number = '') => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
-
 /**
  * Draws the calendar in `slot` and wires every [data-book] link to open the same
  * calendar in a dialog. There is only one calendar: it moves between the two places.
  * Returns the few controls a page may need for its own shortcuts, and tells `slot`
- * with a "stay" event whenever the dates or guests change.
+ * with a "stay" event whenever the dates or the group change.
  */
 export function mountBooking(slot, { busy, readOn }) {
   const calendar = createAvailability({ busy, today: dateIn(villa.timeZone) });
@@ -97,15 +105,15 @@ export function mountBooking(slot, { busy, readOn }) {
   const part = Object.fromEntries([...root.querySelectorAll('[data-bk]')].map((n) => [n.dataset.bk, n]));
   const cells = new Map();
 
-  const stay = { checkIn: null, checkOut: null, guests: villa.guests.included };
+  const stay = { checkIn: null, checkOut: null, adults: 12, kids: 0, name: '' };
   let preview = null;
 
   const choosingEnd = () => Boolean(stay.checkIn && !stay.checkOut);
-  const nights = () => (stay.checkOut ? nightsBetween(stay.checkIn, stay.checkOut) : 0);
+  const guests = () => stay.adults + stay.kids;
   const say = (text) => (part.say.textContent = text);
   const keep = () => {
     remember(stay);
-    slot.dispatchEvent(new CustomEvent('stay', { detail: { ...stay } }));
+    slot.dispatchEvent(new CustomEvent('stay', { detail: { ...stay, guests: guests() } }));
   };
 
   function drawMonths() {
@@ -115,7 +123,7 @@ export function mountBooking(slot, { busy, readOn }) {
       month.className = 'bk-month';
       month.dataset.month = first.slice(0, 7);
       month.innerHTML = `<h3>${monthOf(first)} ${first.slice(0, 4)}</h3>
-        <div class="bk-week" aria-hidden="true">${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => `<span>${d}</span>`).join('')}</div>`;
+        <div class="bk-week" aria-hidden="true">${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d, i) => (i > 3 ? `<b>${d}</b>` : `<span>${d}</span>`)).join('')}</div>`;
       const grid = document.createElement('div');
       grid.className = 'bk-days';
       grid.style.setProperty('--first', ((weekday(first) + 6) % 7) + 1);
@@ -123,6 +131,7 @@ export function mountBooking(slot, { busy, readOn }) {
         const cell = document.createElement('button');
         cell.type = 'button';
         cell.dataset.day = day;
+        cell.classList.toggle('bk-weekend', isWeekendNight(day));
         cell.tabIndex = -1;
         cell.append(dayOf(day));
         cells.set(day, cell);
@@ -170,57 +179,40 @@ export function mountBooking(slot, { busy, readOn }) {
   }
 
   function drawPlan() {
-    const n = nights();
-    const { guests } = stay;
-    const over = guests - villa.guests.included;
-    part.in.textContent = stay.checkIn ? short(stay.checkIn) : 'Pick a day';
-    part.out.textContent = stay.checkOut ? short(stay.checkOut) : 'Pick a day';
-    part.guests.textContent = guests;
-    part['guest-note'].textContent =
-      over > 0
-        ? `${plural(over, 'guest')} over 12 adds ${rupees(quote(1, guests).total - quote(1, villa.guests.included).total)} a night`
-        : 'Same price for any group up to 12';
-    root.querySelector('[data-guests="-1"]').disabled = guests <= 1;
-    root.querySelector('[data-guests="1"]').disabled = guests >= villa.guests.max;
-
-    part.price.hidden = !n;
-    if (n) {
-      const price = quote(n, guests);
-      const longer = addDays(stay.checkOut, 1);
-      part.each.textContent = rupees(price.perPersonNight);
-      part.total.textContent = `${rupees(price.total)} in total for ${plural(n, 'night')} and ${plural(guests, 'guest')}`;
-      part.more.hidden = !calendar.canStay(stay.checkIn, longer);
-      part.more.textContent = `Stay one more night for ${rupees(quote(n + 1, guests).total - price.total)}`;
+    const { checkIn, checkOut, adults, kids } = stay;
+    part.in.textContent = checkIn ? short(checkIn) : 'Pick a day';
+    part.out.textContent = checkOut ? short(checkOut) : 'Pick a day';
+    part.adults.textContent = adults;
+    part.kids.textContent = kids;
+    const full = guests() >= villa.maxGuests;
+    for (const button of root.querySelectorAll('[data-who]')) {
+      const least = button.dataset.who === 'adults' ? 1 : 0;
+      button.disabled = button.dataset.by === '1' ? full : stay[button.dataset.who] <= least;
     }
 
-    const when = n ? `${short(stay.checkIn)} to ${short(stay.checkOut)} ${stay.checkOut.slice(0, 4)}, ${plural(n, 'night')}` : '';
-    const booking = n
-      ? `${villa.airbnb}?${new URLSearchParams({ check_in: stay.checkIn, check_out: stay.checkOut, adults: guests })}`
-      : villa.airbnb;
-    part.airbnb.href = booking;
-    part.whatsapp.textContent = n ? 'Ask for these dates on WhatsApp' : 'Ask about dates on WhatsApp';
-    part.whatsapp.href = whatsAppLink(
-      n
-        ? `Hi Sierra Trails! Is the villa free from ${when}? We are ${plural(guests, 'guest')}.`
-        : `Hi Sierra Trails! Which dates are free for ${plural(guests, 'guest')}?`,
-      villa.whatsapp,
-    );
-    part.share.hidden = !n;
-    part.share.href = whatsAppLink(
-      [
-        'Sierra Trails, Parunthumpara: a private villa with an infinity pool, all ours.',
-        when,
-        n && `${rupees(quote(n, guests).total)} in total on Airbnb, ${rupees(quote(n, guests).perPerson)} each for ${guests} of us.`,
-        booking,
-      ].join('\n'),
-    );
+    const price = checkOut && quote(checkIn, checkOut);
+    const each = price && `${rupees(price.total / price.nights / guests())} each a night for ${guests()}`;
+    part.price.hidden = !price;
+    if (price) {
+      const longer = addDays(checkOut, 1);
+      part.total.textContent = rupees(price.total);
+      part.nights.textContent = `for ${plural(price.nights, 'night')}, the whole villa`;
+      part.each.textContent = each;
+      part.more.hidden = !calendar.canStay(checkIn, longer);
+      part.more.textContent = `Stay one more night for ${rupees(quote(checkOut, longer).total)}`;
+    }
+
+    part.message.textContent = enquiry(stay);
+    part.whatsapp.href = whatsAppLink(enquiry(stay), villa.whatsapp);
+    part.share.hidden = !price;
+    if (price) part.share.href = whatsAppLink(invitation(stay));
 
     for (const chip of part.weekends.children) {
-      chip.setAttribute('aria-pressed', String(chip.dataset.from === stay.checkIn && chip.dataset.to === stay.checkOut));
+      chip.setAttribute('aria-pressed', String(chip.dataset.from === checkIn && chip.dataset.to === checkOut));
     }
-    bar.querySelector('p').innerHTML = n
-      ? `<b>${span(stay.checkIn, stay.checkOut)}</b><span>${rupees(quote(n, guests).perPersonNight)} each a night for ${guests}</span>`
-      : `<b>${stay.checkIn ? `From ${short(stay.checkIn)}` : 'Pick your dates'}</b><span>The whole villa, up to ${villa.guests.max} guests</span>`;
+    bar.querySelector('p').innerHTML = price
+      ? `<b>${span(checkIn, checkOut)}</b><span>${each}</span>`
+      : `<b>${checkIn ? `From ${short(checkIn)}` : 'Pick your dates'}</b><span>The whole villa, up to ${villa.maxGuests} guests</span>`;
   }
 
   function update() {
@@ -259,18 +251,21 @@ export function mountBooking(slot, { busy, readOn }) {
     showMonth(checkIn, true);
   }
 
-  function setGuests(guests) {
-    stay.guests = Math.min(villa.guests.max, Math.max(1, guests));
+  function setParty(adults, kids) {
+    stay.kids = Math.min(villa.maxGuests - 1, Math.max(0, kids));
+    stay.adults = Math.min(villa.maxGuests - stay.kids, Math.max(1, adults));
     drawPlan();
     keep();
   }
+  /** For pages that only ask how many people are coming. */
+  const setGuests = (total) => setParty(total - Math.min(stay.kids, total - 1), Math.min(stay.kids, total - 1));
 
   // ---- the dialog and the phone bar ----
 
   const dialog = document.createElement('dialog');
   dialog.className = 'bk-dialog';
   dialog.setAttribute('aria-labelledby', 'bk-title');
-  dialog.innerHTML = `<header><h2 id="bk-title">Choose your dates</h2>
+  dialog.innerHTML = `<header><h2 id="bk-title">Plan your stay</h2>
     <button type="button" aria-label="Close">${arrow('M6 6l12 12M18 6 6 18')}</button></header><div></div>`;
 
   const bar = document.createElement('aside');
@@ -307,12 +302,31 @@ export function mountBooking(slot, { busy, readOn }) {
     if (!button) return;
     if (button.dataset.day) pick(button.dataset.day);
     if (button.dataset.from) setStay(button.dataset.from, button.dataset.to);
-    if (button.dataset.guests) setGuests(stay.guests + Number(button.dataset.guests));
+    if (button.dataset.who) {
+      const change = { adults: 0, kids: 0, [button.dataset.who]: Number(button.dataset.by) };
+      setParty(stay.adults + change.adults, stay.kids + change.kids);
+    }
     if (button === part.more) setStay(stay.checkIn, addDays(stay.checkOut, 1));
     if (button.dataset.turn) {
       const step = part.months.children[1].offsetLeft - part.months.children[0].offsetLeft;
       part.months.scrollBy({ left: step * Number(button.dataset.turn), behavior: calm.matches ? 'instant' : 'smooth' });
     }
+  });
+
+  part.name.addEventListener('input', () => {
+    stay.name = part.name.value.trim();
+    part['name-note'].textContent = '';
+    drawPlan();
+    keep();
+  });
+  part.name.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') part.whatsapp.click();
+  });
+  part.whatsapp.addEventListener('click', (event) => {
+    if (stay.name) return;
+    event.preventDefault();
+    part['name-note'].textContent = 'Add your name, so we know who to reply to.';
+    part.name.focus();
   });
 
   root.addEventListener('pointerover', (event) => {
@@ -363,7 +377,11 @@ export function mountBooking(slot, { busy, readOn }) {
   } else if (weekends[0]) {
     Object.assign(stay, weekends[0]);
   }
-  if (Number.isInteger(saved.guests)) stay.guests = Math.min(villa.guests.max, Math.max(1, saved.guests));
+  if (Number.isInteger(saved.adults) && Number.isInteger(saved.kids)) {
+    Object.assign(stay, { adults: saved.adults, kids: saved.kids });
+    if (stay.adults < 1 || stay.kids < 0 || guests() > villa.maxGuests) Object.assign(stay, { adults: 12, kids: 0 });
+  }
+  if (typeof saved.name === 'string') part.name.value = stay.name = saved.name;
 
   if (weekends[0]) {
     const { checkIn, checkOut } = weekends[0];
@@ -394,5 +412,5 @@ export function mountBooking(slot, { busy, readOn }) {
     });
   }
 
-  return { open, setGuests, setStay, weekends: weekendsAhead, guests: stay.guests };
+  return { open, setGuests, setStay, weekends: weekendsAhead, guests: guests() };
 }

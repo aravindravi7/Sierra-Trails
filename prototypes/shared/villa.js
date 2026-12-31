@@ -1,25 +1,30 @@
 // The facts and prices every prototype shows, so each is changed in one place.
+import { addDays, weekday } from '../../src/lib/calendar/dates.js';
 
 export const villa = {
   timeZone: 'Asia/Kolkata',
-  guests: { included: 12, max: 16 },
+  maxGuests: 16,
   whatsapp: '919353310139',
-  airbnb: 'https://www.airbnb.com/rooms/1313214434808703005',
+  site: 'https://sierratrails.in',
 };
 
-// Airbnb's own totals for this listing with every fee in, read on 31 December 2026.
-// The owner's direct rate replaces these before anything goes live.
-const RATE = { night: 35110, extraGuest: 2440, perStay: 1500, weekly: 0.89 };
+// What the whole villa costs per night when booked with us. Friday, Saturday and Sunday
+// nights are weekend nights. SAMPLE FIGURES: replace both numbers with the real rates,
+// then set `sample` to false to take the "sample prices" note off the pages.
+export const rates = { weekday: 24000, weekend: 28000, sample: true };
 
-export function quote(nights, guests) {
-  const extraGuests = Math.max(0, guests - villa.guests.included);
-  const nightly = RATE.night + extraGuests * RATE.extraGuest;
-  const total = Math.ceil(nights * nightly * (nights >= 7 ? RATE.weekly : 1)) + RATE.perStay;
-  return {
-    total,
-    perPerson: Math.round(total / guests),
-    perPersonNight: Math.round(total / guests / nights),
-  };
+export const isWeekendNight = (night) => [5, 6, 0].includes(weekday(night));
+
+/** Adds up a stay night by night. */
+export function quote(checkIn, checkOut) {
+  let nights = 0;
+  let weekendNights = 0;
+  for (let night = checkIn; night < checkOut; night = addDays(night, 1)) {
+    nights += 1;
+    if (isWeekendNight(night)) weekendNights += 1;
+  }
+  const weekdayNights = nights - weekendNights;
+  return { nights, weekendNights, weekdayNights, total: weekendNights * rates.weekend + weekdayNights * rates.weekday };
 }
 
-export const rupees = (amount) => `₹${amount.toLocaleString('en-IN')}`;
+export const rupees = (amount) => `₹${Math.round(amount).toLocaleString('en-IN')}`;

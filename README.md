@@ -24,7 +24,8 @@ Then open <http://localhost:8000/prototypes/film.html>.
 
 ## Change facts and prices
 
-- `prototypes/shared/villa.js` holds the group size, WhatsApp number, Airbnb link and prices. The prices are Airbnb's totals from 31 December 2026, until there is a direct rate.
+- `prototypes/shared/villa.js` holds the group size, WhatsApp number and the direct price per night, one figure for Friday, Saturday and Sunday nights and one for the rest. **Both figures are samples** until the real rates are set.
+- `prototypes/shared/enquiry.js` writes the WhatsApp message people send, from their name, dates, adults and kids.
 - `prototypes/shared/snapshot.js` holds the booked dates the prototypes show. They are a copy of the Airbnb calendar on 1 January 2027 and don't update.
 
 ## Live availability

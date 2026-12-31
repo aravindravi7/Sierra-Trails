@@ -149,8 +149,7 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 
 .said { background: var(--flag) }
 .said .pad { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(28px, 4.4vw, 80px); align-items: end; padding-top: clamp(24px, 3vw, 48px) }
 .said > div > div:first-child b { display: block; font-size: clamp(120px, 21vw, 340px); font-weight: 830; font-stretch: 100%; line-height: .8; letter-spacing: -.075em; margin: 12px 0 22px -.04em }
-.bars li { display: grid; grid-template-columns: 74px 1fr 44px; gap: 12px; align-items: center; font-weight: 600; padding: 3px 0 }
-.bars i { height: 14px; width: var(--w); background: var(--ink) }
+.said > div > div:first-child p { max-width: 30ch; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; font-weight: 560 }
 .said blockquote { padding: 18px 0 20px; border-top: 3px solid var(--ink) }
 .said blockquote p { font-size: clamp(21px, 1.9vw, 29px); font-weight: 640; line-height: 1.22; letter-spacing: -.018em; text-wrap: pretty }
 .said cite { display: block; margin-top: 8px; font-style: normal; font-size: 16px }
@@ -159,6 +158,9 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 
 .spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 72px) }
 .spec div { display: grid; grid-template-columns: 9.4em 1fr; gap: 16px; padding: 13px 0; border-top: 1px solid #c4d0ca }
 .spec dt { font-weight: 700 }
+.rules { margin-top: 14px; color: #41504a; font-size: 16px }
+.rules summary { width: fit-content; line-height: 44px; cursor: pointer }
+.rules p { max-width: 64ch }
 
 /* weekends */
 .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: clamp(36px, 4.6vw, 72px) }
@@ -257,7 +259,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
   <div class="intro">
     <h1>A whole hillside, for up to sixteen of you.</h1>
     <p>Sierra Trails is a private five-bedroom villa with an infinity pool, on the edge of the Western Ghats at Parunthumpara, Kerala.</p>
-    <div><a class="btn" href="#book" data-book>Check dates</a><span>Next free weekend: <span data-next-weekend>see the calendar</span><br>Rated 4.78 by 37 Airbnb guests</span></div>
+    <div><a class="btn" href="#book" data-book>Check dates</a><span>Next free weekend: <span data-next-weekend>see the calendar</span><br>Rated 4.78 by 37 guests</span></div>
   </div>
   <div class="level">
     <label for="cloud">Raise the morning cloud <output for="cloud" id="cloud-at">980 m</output></label>
@@ -273,7 +275,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
 <section class="villa-photo" id="villa">
   <div class="band"><h2>This is the villa on the pin</h2></div>
   <picture><source media="(max-width: 700px)" srcset="media/dusk-tall-788.webp" width="788" height="1704"><img src="media/dusk-1920.webp" srcset="media/dusk-1000.webp 1000w, media/dusk-1920.webp 1920w" sizes="100vw" width="1920" height="1278" loading="lazy" alt="The villa at dusk, three glass gables lit up on a wooded slope with green hills behind"></picture>
-  <ul class="quick"><li>The whole house is yours, with no other guests</li><li>Five bedrooms, each with its own bathroom</li><li>Infinity pool, open until 10 pm</li><li>Breakfast included, and a chef for the rest</li></ul>
+  <ul class="quick"><li>The whole house is yours, with no other guests</li><li>Five bedrooms, each with its own bathroom</li><li>A private infinity pool</li><li>Breakfast included, and a chef for the rest</li></ul>
 </section>
 
 <section class="sleep" id="house">
@@ -283,22 +285,22 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
       <label for="party">How many of you are coming?</label>
       <output for="party">12</output>
       <input type="range" id="party" min="1" max="16" value="12">
-      <p class="each"><b></b> each per night, over a two-night stay</p>
+      <p class="each"><b></b> each for a whole weekend, Friday to Sunday</p>
       <a class="btn" href="#book" data-book>Check dates for 12</a>
       <p>This is one way to fit your group. You decide who goes where. Round marks are places in beds, square ones are floor mattresses. Every bedroom has its own bathroom.</p>
     </div>
     <div class="doll">
       <div class="roof"><img src="media/gable-1400.webp" srcset="media/gable-800.webp 800w, media/gable-1400.webp 1400w" sizes="(max-width: 860px) 92vw, 62vw" width="1400" height="934" loading="lazy" alt="Glass gable of the loft"><p><b>The loft</b><br>Glazed lounge, washroom, three balconies</p></div>
       <div class="storey">
-        <div class="room"><img src="media/corner-room-640.webp" srcset="media/corner-room-400.webp 400w, media/corner-room-640.webp 640w" sizes="(max-width: 860px) 31vw, 20vw" width="640" height="853" loading="lazy" alt="King bed facing two walls of glass"><h3>Bedroom one</h3><p>King, balcony</p><div class="beds" data-beds="2 1" aria-hidden="true"></div></div>
         <div class="room"><img src="media/blue-room-640.webp" srcset="media/blue-room-400.webp 400w, media/blue-room-640.webp 640w" sizes="(max-width: 860px) 31vw, 20vw" width="640" height="853" loading="lazy" alt="King bed beside tall windows"><h3>Bedroom two</h3><p>King, sitting corner</p><div class="beds" data-beds="2 1" aria-hidden="true"></div></div>
-        <div class="room"><img src="media/bunk-room-800.webp" srcset="media/bunk-room-400.webp 400w, media/bunk-room-800.webp 800w" sizes="(max-width: 860px) 31vw, 20vw" width="800" height="1200" loading="lazy" alt="Bunk bed beside a mirrored wardrobe, with the dining table through the door" style="object-position: 50% 62%"><h3>Bedroom five</h3><p>Bunk bed</p><div class="beds" data-beds="2 0" aria-hidden="true"></div></div>
-        <div class="room half"><img src="media/living-800.webp" srcset="media/living-400.webp 400w, media/living-800.webp 800w" sizes="(max-width: 860px) 47vw, 30vw" width="800" height="534" loading="lazy" alt="Living room with folding glass doors"><h3>Living room</h3><p>Sofas, TV, sound system</p></div>
-        <div class="room half"><img src="media/dining-800.webp" srcset="media/dining-400.webp 400w, media/dining-800.webp 800w" sizes="(max-width: 860px) 47vw, 30vw" width="800" height="534" loading="lazy" alt="Long wooden dining table"><h3>Dining and kitchen</h3><p>Long table, full kitchen</p></div>
+        <div class="room"><img src="media/living-800.webp" srcset="media/living-400.webp 400w, media/living-800.webp 800w" sizes="(max-width: 860px) 31vw, 20vw" width="800" height="534" loading="lazy" alt="Living room with folding glass doors"><h3>Living room</h3><p>Sofas and TV</p></div>
+        <div class="room"><img src="media/corner-room-640.webp" srcset="media/corner-room-400.webp 400w, media/corner-room-640.webp 640w" sizes="(max-width: 860px) 31vw, 20vw" width="640" height="853" loading="lazy" alt="King bed facing two walls of glass"><h3>Bedroom one</h3><p>King, balcony</p><div class="beds" data-beds="2 1" aria-hidden="true"></div></div>
+        <div class="room half"><img src="media/dining-800.webp" srcset="media/dining-400.webp 400w, media/dining-800.webp 800w" sizes="(max-width: 860px) 47vw, 30vw" width="800" height="534" loading="lazy" alt="Long wooden dining table"><h3>Dining and kitchen</h3><p>At the back, full kitchen</p></div>
+        <div class="room half"><img src="media/bunks-800.webp" width="800" height="533" loading="lazy" alt="Bunk bed beside a mirrored wardrobe, with the dining table through the door" style="object-position: 0 60%"><h3>Bunk room</h3><p>At the back, bunk bed</p><div class="beds" data-beds="2 0" aria-hidden="true"></div></div>
       </div>
       <div class="storey low">
         <div class="room"><img src="media/queen-room-640.webp" srcset="media/queen-room-400.webp 400w, media/queen-room-640.webp 640w" sizes="(max-width: 860px) 31vw, 20vw" width="640" height="853" loading="lazy" alt="Queen bed under a slatted timber ceiling"><h3>Bedroom three</h3><p>Queen, writing desk</p><div class="beds" data-beds="2 2" aria-hidden="true"></div></div>
-        <div class="room"><img src="media/sunken-800.webp" srcset="media/sunken-400.webp 400w, media/sunken-800.webp 800w" sizes="(max-width: 860px) 31vw, 20vw" width="800" height="600" loading="lazy" alt="Sunken living room with leather sofas"><h3>Sunken lounge</h3><p>Opens to the deck</p></div>
+        <div class="room"><img src="media/sunken-800.webp" srcset="media/sunken-400.webp 400w, media/sunken-800.webp 800w" sizes="(max-width: 860px) 31vw, 20vw" width="800" height="600" loading="lazy" alt="Sunken living room with leather sofas"><h3>Sunken living</h3><p>Opens to the deck</p></div>
         <div class="room"><img src="media/glass-room-800.webp" srcset="media/glass-room-400.webp 400w, media/glass-room-800.webp 800w" sizes="(max-width: 860px) 31vw, 20vw" width="800" height="600" loading="lazy" alt="Bed beside corner windows looking at the hills"><h3>Bedroom four</h3><p>Queen, corner glass</p><div class="beds" data-beds="2 2" aria-hidden="true"></div></div>
       </div>
     </div>
@@ -309,7 +311,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
   <div class="band"><h2>Pool, balconies and five acres of plantation</h2></div>
   <div class="pad">
     <div class="mosaic">
-      <figure><img src="media/pool-1920.webp" srcset="media/pool-1000.webp 1000w, media/pool-1920.webp 1920w" sizes="(max-width: 860px) 100vw, 64vw" width="1920" height="1280" loading="lazy" alt="Pool glowing turquoise at night with the lit glass gable of the villa behind it" style="object-position: 78% 50%"><figcaption>The pool, from 7 am to 10 pm</figcaption></figure>
+      <figure><img src="media/pool-1920.webp" srcset="media/pool-1000.webp 1000w, media/pool-1920.webp 1920w" sizes="(max-width: 860px) 100vw, 64vw" width="1920" height="1280" loading="lazy" alt="Pool glowing turquoise at night with the lit glass gable of the villa behind it" style="object-position: 78% 50%"><figcaption>Your own pool, lit after dark</figcaption></figure>
       <figure><img src="media/balcony-800.webp" srcset="media/balcony-400.webp 400w, media/balcony-800.webp 800w" sizes="(max-width: 860px) 47vw, 31vw" width="800" height="534" loading="lazy" alt="Timber balcony facing a grassy hill"><figcaption>Bedroom one’s balcony</figcaption></figure>
       <figure><img src="media/doors-900.webp" srcset="media/doors-400.webp 400w, media/doors-900.webp 900w" sizes="(max-width: 860px) 47vw, 31vw" width="900" height="600" loading="lazy" alt="Folding doors opened onto a timber deck in the trees"><figcaption>Lower deck</figcaption></figure>
       <figure><img src="media/cardamom-560.webp" srcset="media/cardamom-400.webp 400w, media/cardamom-560.webp 560w" sizes="(max-width: 860px) 47vw, 23vw" width="560" height="996" loading="lazy" alt="Cardamom plants along a forest path"><figcaption>Cardamom</figcaption></figure>
@@ -317,7 +319,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
       <figure><img src="media/clear-1600.webp" srcset="media/clear-900.webp 900w, media/clear-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 48vw" width="1600" height="1067" loading="lazy" alt="Cloud filling the valley below the villa in the morning"><figcaption>The valley in the morning</figcaption></figure>
     </div>
     <div class="facts">
-      <p><b>Food.</b> Breakfast is included. Our in-house chef cooks Kerala dishes to order until 9 pm. Bring your own food if you like, though our staff can’t prepare it.</p>
+      <p><b>Food.</b> Breakfast is included. Our in-house chef cooks to order, from Kerala dishes to barbecue and plenty more, and the full kitchen is yours to use. <a href="https://wa.me/919353310139?text=Hi%20Sierra%20Trails%2C%20could%20you%20send%20me%20the%20current%20food%20menu%3F" target="_blank" rel="noopener">Get the current menu on WhatsApp</a>.</p>
       <p><b>On foot.</b> Plantation walks, trekking into the grassland, birdwatching, and stargazing on clear nights.</p>
       <p><b>Evenings.</b> Karaoke, carrom, chess and ludo. We can set up a campfire or barbecue for an extra charge.</p>
     </div>
@@ -336,27 +338,23 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
 </section>
 
 <section class="arrive" id="arrive">
-  <div class="band"><h2>Don’t drive the last kilometre</h2></div>
+  <div class="band"><h2>We drive you the last kilometre</h2></div>
   <div class="pad">
     <img src="media/track-1400.webp" srcset="media/track-800.webp 800w, media/track-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 50vw" width="1400" height="934" loading="lazy" alt="Unpaved track winding between steep grassy hills">
     <ol>
       <li><h3>Park where the road ends</h3><p>There is a supervised parking spot with room for cars, vans and a bus.</p></li>
-      <li><h3>We collect you in our Pajero</h3><p>The track to the villa is unpaved and rough, so please don’t take your own car down it. We drop you back when you leave.</p></li>
+      <li><h3>We collect you in our Pajero</h3><p>The track to the villa is a proper off-road ride, and half the fun of arriving. We drop you back when you leave.</p></li>
       <li><h3>Check in from 2 pm to 8 pm</h3><p>Check-out is by 11 am.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="said" id="said">
-  <div class="band"><h2>What 37 groups said on Airbnb</h2></div>
+  <div class="band"><h2>What 37 groups said</h2></div>
   <div class="pad">
     <div>
       <b>4.78</b>
-      <ul class="bars" aria-label="Share of reviews by stars">
-        <li><span>5 stars</span><i style="--w: 86%"></i><span>86%</span></li>
-        <li><span>4 stars</span><i style="--w: 11%"></i><span>11%</span></li>
-        <li><span>1 star</span><i style="--w: 3%"></i><span>3%</span></li>
-      </ul>
+      <p>out of 5. Airbnb Superhost for two years, with 4.8 for cleanliness, check-in, communication and location.</p>
     </div>
     <div>
       <blockquote><p>“We arrived from the US as guests and left three days later, almost in tears, feeling like family.”</p><cite>Devanjan, December 2026</cite></blockquote>
@@ -371,16 +369,16 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
   <div class="pad">
     <dl class="spec">
       <div><dt>Space</dt><dd>Entire villa on three levels, five bedrooms, two living rooms, loft</dd></div>
-      <div><dt>Group size</dt><dd>Up to 12 at one price. Four more for a nightly charge, extra beds set up</dd></div>
-      <div><dt>Climate</dt><dd>Ceiling fans and hot water. No air conditioning or heating</dd></div>
+      <div><dt>Group size</dt><dd>Up to 16, in beds and on mattresses we set up before you arrive</dd></div>
+      <div><dt>Weather</dt><dd>Cool evenings, so bring something warm. Hot water in every bathroom</dd></div>
       <div><dt>Steps</dt><dd>Ground-floor bedrooms are reached from outside. Tell us if stairs are hard for anyone</dd></div>
-      <div><dt>Work</dt><dd>Wi-Fi and a desk. Hill internet can be slow, so tell us if you need it for calls</dd></div>
-      <div><dt>Pets</dt><dd>Up to two</dd></div>
-      <div><dt>Smoking</dt><dd>Outdoors only</dd></div>
+      <div><dt>Work</dt><dd>Wi-Fi, and a writing desk in bedroom three</dd></div>
+      <div><dt>Pets</dt><dd>Bring up to two. They will have five acres to explore</dd></div>
       <div><dt>Events</dt><dd>Offsites, celebrations and commercial shoots by arrangement</dd></div>
-      <div><dt>Hosts</dt><dd>Aravind, Superhost for two years, and Ananthu. They usually reply within the hour</dd></div>
+      <div><dt>Hosts</dt><dd>Airbnb Superhost for two years. We usually reply within the hour</dd></div>
       <div><dt>Story</dt><dd>Began as a family passion project. Affiliated to Kerala Tourism</dd></div>
     </dl>
+    <details class="rules"><summary>House rules</summary><p>The pool is open from 7 am to 10 pm and the kitchen takes orders until 9 pm. You are welcome to bring your own food, though our staff can’t prepare it for you. Smoking is fine outdoors.</p></details>
   </div>
 </section>
 
@@ -388,7 +386,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
   <div class="band"><h2>The next eight weekends</h2></div>
   <div class="pad">
     <div class="board"></div>
-    <div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://www.airbnb.com/rooms/1313214434808703005">open the calendar on Airbnb</a>.</p></div>
+    <div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://wa.me/919353310139">ask us on WhatsApp</a>.</p></div>
   </div>
 </section>
 </main>
@@ -396,9 +394,9 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
 <footer id="contact">
   <div class="pad">
     <img src="media/logo.webp" width="360" height="339" loading="lazy" alt="Sierra Trails logo: a peak and two firs">
-    <div><h3>Talk to us</h3><ul><li><a href="tel:+917025357700">+91 70253 57700</a></li><li><a href="tel:+918590931445">+91 85909 31445</a></li><li><a href="tel:+16172568515">+1 617 256 8515</a></li><li><a href="mailto:sierratrailsindia@gmail.com">sierratrailsindia@gmail.com</a></li></ul></div>
+    <div><h3>Talk to us</h3><ul><li><a href="#book" data-book>WhatsApp</a></li><li><a href="tel:+917025357700">+91 70253 57700</a></li><li><a href="tel:+918590931445">+91 85909 31445</a></li><li><a href="tel:+16172568515">+1 617 256 8515</a></li><li><a href="mailto:sierratrailsindia@gmail.com">sierratrailsindia@gmail.com</a></li></ul></div>
     <div><h3>Find us</h3><ul><li>Parunthumpara, Idukki<br>Kerala 685 533, India</li></ul></div>
-    <div><h3>Follow and read</h3><ul><li><a href="https://www.instagram.com/sierratrailsindia">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it">Facebook</a></li><li><a href="https://www.airbnb.com/h/sierratrails">Airbnb listing</a></li><li><a href="https://sierratrails.in/privacy-policy/">Privacy policy</a></li></ul></div>
+    <div><h3>Follow and read</h3><ul><li><a href="https://www.instagram.com/sierratrailsindia">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it">Facebook</a></li><li><a href="https://sierratrails.in/privacy-policy/">Privacy policy</a></li></ul></div>
     <small>Prototype for review. Photos are from the current website and Airbnb listing. Relief from Mapzen terrain tiles with SRTM data courtesy of the U.S. Geological Survey, heights exaggerated.</small>
   </div>
 </footer>
@@ -424,7 +422,7 @@ board.append(
     const title = document.createElement('b');
     title.textContent = label;
     const note = document.createElement('span');
-    note.textContent = free ? `Free, ${rupees(quote(2, 12).perPersonNight)} each a night for 12` : 'Booked';
+    note.textContent = free ? `Free, ${rupees(quote(checkIn, checkOut).total)} for the villa` : 'Booked';
     card.append(title, note);
     if (free) {
       card.type = 'button';
@@ -440,6 +438,7 @@ board.append(
 // ---- the dollhouse fills up: beds first, then a mattress in each room, then the rest ----
 
 const party = document.querySelector('#party');
+const weekend = quote('2027-01-22', '2027-01-24').total; // any Friday to Sunday costs the same
 const ask = document.querySelector('.ask');
 const beds = [...document.querySelectorAll('.beds')].map((row) => {
   const [inBeds, onMattresses] = row.dataset.beds.split(' ').map(Number);
@@ -453,7 +452,7 @@ function seat(guests) {
   fill(party);
   places.forEach((spot, i) => spot.classList.toggle('in', i < guests));
   ask.querySelector('output').textContent = guests;
-  ask.querySelector('.each b').textContent = rupees(quote(2, guests).perPersonNight);
+  ask.querySelector('.each b').textContent = rupees(weekend / guests);
   ask.querySelector('.btn').textContent = `Check dates for ${guests}`;
 }
 party.addEventListener('input', () => booking.setGuests(Number(party.value)));
