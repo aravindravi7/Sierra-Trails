@@ -28,6 +28,12 @@ test('the message still makes sense with parts missing', () => {
   assert.match(enquiry({ name: 'Priya', checkIn: '2027-01-25', checkOut: '2027-01-26', adults: 2, kids: 1 }), /\(1 night\)\nGuests: 2 adults, 1 kid under 10/);
 });
 
+test('the message can say what kind of trip it is', () => {
+  const stay = { name: 'Priya', checkIn: '2027-01-22', checkOut: '2027-01-24', adults: 8, kids: 0 };
+  assert.match(enquiry({ ...stay, trip: 'with friends' }), /We’d like to stay at the villa with friends\.\n/);
+  assert.match(enquiry(stay), /We’d like to stay at the villa\.\n/);
+});
+
 test('messages survive the trip into a link, and never point people to Airbnb', () => {
   const stay = { name: 'Zoë & José + 2', checkIn: '2027-01-22', checkOut: '2027-01-24', adults: 11, kids: 1 };
   const link = new URL(whatsAppLink(enquiry(stay), '919353310139'));

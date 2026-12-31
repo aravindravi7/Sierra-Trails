@@ -34,13 +34,13 @@ float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
 /* evening: the light goes blue, the house and its yard glow */
 vec3 evening(vec3 c, vec3 p) {
   float grey = dot(c, vec3(0.3, 0.59, 0.11));
-  vec3 night = mix(vec3(grey), c, 0.75) * vec3(0.20, 0.29, 0.40) + vec3(0.004, 0.010, 0.020);
-  vec2 d = p.xz; night += c * vec3(1.0, 0.62, 0.26) * exp(-dot(d, d) / 1500.0) * 1.1;
+  vec3 night = mix(vec3(grey), c, 0.8) * vec3(0.31, 0.37, 0.37) + vec3(0.004, 0.010, 0.016);
+  vec2 d = p.xz - vec2(6.0, 8.0); night += c * vec3(1.0, 0.60, 0.26) * exp(-dot(d, d) / 420.0) * 0.55;
   return mix(c, night, dusk);
 }
 /* air between the eye and the hills: only wanted when the camera is down among them */
 vec3 airy(vec3 c, vec4 seen) {
-  vec3 air = mix(vec3(0.80, 0.87, 0.90), vec3(0.20, 0.25, 0.36), dusk);
+  vec3 air = mix(vec3(0.80, 0.87, 0.90), vec3(0.29, 0.34, 0.41), dusk);
   return mix(c, air, 1.0 - exp(-seen.w * haze / 3600.0));
 }
 /* whatever lies under the cloud fades into it */
@@ -117,7 +117,7 @@ uniform float haze, dusk, horizon, wide; uniform vec3 sun;
 in vec2 at; out vec4 colour;
 void main() {
   float up = max(at.y - horizon, 0.0);
-  vec3 low = mix(vec3(0.80, 0.87, 0.90), vec3(0.62, 0.45, 0.42), dusk), high = mix(vec3(0.42, 0.63, 0.80), vec3(0.09, 0.13, 0.25), dusk);
+  vec3 low = mix(vec3(0.80, 0.87, 0.90), vec3(0.92, 0.66, 0.51), dusk), high = mix(vec3(0.42, 0.63, 0.80), vec3(0.36, 0.48, 0.66), dusk);
   vec3 c = mix(low, high, 1.0 - exp(-up * 1.35));
   float d = length((at - sun.xy) * vec2(wide, 1.0));
   c += vec3(1.0, 0.78, 0.48) * (exp(-d * 2.6) * 0.5 + exp(-d * 0.9) * 0.18) * step(0.0, sun.z) * (1.0 - dusk);
@@ -176,7 +176,7 @@ void main() {
   float kind = hash(place.zx + 3.0);
   vec3 roof = kind < 0.34 ? vec3(0.66, 0.36, 0.25) : kind < 0.6 ? vec3(0.86, 0.86, 0.82) : kind < 0.78 ? vec3(0.45, 0.58, 0.68) : vec3(0.74, 0.70, 0.62);
   vec3 paint = (face.y > 0.1 ? roof : vec3(0.92, 0.88, 0.80)) * (0.52 + 0.62 * max(dot(normal, SUN), 0.0));
-  vec3 night = paint * vec3(0.20, 0.27, 0.38) + (face.y > 0.1 ? 0.0 : step(0.45, hash(place.xz + 9.0))) * vec3(0.95, 0.62, 0.28);
+  vec3 night = paint * vec3(0.36, 0.42, 0.50) + (face.y > 0.1 ? 0.0 : step(0.45, hash(place.xz + 9.0))) * vec3(0.95, 0.62, 0.28);
   gl_Position = project(p);
   tint = airy(misty(mix(paint, night, dusk), p.y), gl_Position);
 }`,
@@ -192,7 +192,7 @@ void main() {
   vec3 p = vec3(0, ${HOME}.0, 0) + corner * scale;
   float glass = max(glow, 0.0), lit = abs(glow);
   vec3 day = mix(paint, vec3(0.24, 0.29, 0.31), glass) * (0.56 + 0.64 * max(dot(face, SUN), 0.0));
-  vec3 night = paint * (vec3(0.20, 0.27, 0.38) * (1.0 - lit) + lit * 1.25);
+  vec3 night = paint * (vec3(0.44, 0.50, 0.60) * (1.0 - lit) + lit * vec3(0.95, 0.88, 0.80));
   gl_Position = project(p);
   tint = airy(misty(mix(day, night, dusk), p.y), gl_Position);
 }`,
@@ -242,7 +242,7 @@ void main() {
   float a = body * smoothstep(0.0, soft, gap) * rim * mix(0.92, 0.42, layer);
   vec3 day = mix(vec3(0.72, 0.81, 0.90), vec3(1.0, 0.99, 0.96), clamp(layer * 0.75 + puff * 0.55 - 0.05, 0.0, 1.0));
   vec3 c = mix(day, day * vec3(0.26, 0.32, 0.45), dusk);
-  vec3 air = mix(vec3(0.80, 0.87, 0.90), vec3(0.20, 0.25, 0.36), dusk);
+  vec3 air = mix(vec3(0.80, 0.87, 0.90), vec3(0.29, 0.34, 0.41), dusk);
   colour = vec4(mix(c, air, (1.0 - exp(-seen.w * haze / 5200.0)) * 0.85) * a, a);
 }`,
 ];
@@ -294,7 +294,7 @@ function villaShape() {
   s.flat([[-8.7, 3, back + 1.2], [-8.7, 3, front - 1.3], [-8.7, top - 1, ridge]], lamp, 0.9);
   s.flat([[9.8, 3, front - 1.3], [9.8, 3, back + 1.2], [9.8, top - 1, ridge]], lamp, 0.6);
   // the two big gables towards the valley, each with a balcony
-  for (const x of [0.6, 7.3]) {
+  for (const x of [-2.4, 4.7]) {
     const [wide, peak, foot, face] = [3.3, 9.7, 4.5, 4];
     s.flat([[x - 2.4, 3.9, face], [x + 2.4, 3.9, face], [x + 2.4, 5.4, face], [x, peak - 0.9, face], [x - 2.4, 5.4, face]], lamp, 1);
     for (const side of [-1, 1]) {
@@ -305,9 +305,10 @@ function villaShape() {
     block(s, [x - 2.4, 3.6, face], [x + 2.4, 4.6, face + 0.8], wood);
   }
   // the pool on its dark wall, the deck and the benches
-  block(s, [-30, -14, -7.5], [-10.6, -0.2, 3], wood);
-  block(s, [-29, -14, -1.4], [-14.2, 0, 4.6], [0.1, 0.11, 0.12]);
-  s.flat([[-28.8, 0.06, -1.2], [-28.8, 0.06, 4.5], [-14.4, 0.06, 4.5], [-14.4, 0.06, -1.2]], water, -0.85);
+  block(s, [-33, -14, -31], [-11, -0.2, -20.4], wood);
+  block(s, [-31.4, -14, -26.6], [-16.4, 0, -19.6], [0.1, 0.11, 0.12]);
+  s.flat([[-31.2, 0.06, -26.4], [-31.2, 0.06, -19.7], [-16.6, 0.06, -19.7], [-16.6, 0.06, -26.4]], water, -0.85);
+  block(s, [-34, 0, -31.6], [-9, 1.3, -31.3], white);
   // turned to face the valley: the long side runs to bearing 118 degrees
   const [e, n] = [Math.sin(118 * RAD), -Math.cos(118 * RAD)];
   const out = new Float32Array(s.data);
@@ -409,6 +410,9 @@ async function link(gl, [vertex, fragment]) {
   return id;
 }
 
+/** Lets the browser answer a tap or a scroll between two pieces of work. */
+const breathe = () => new Promise((go) => setTimeout(go));
+
 async function pixels(url) {
   // Heights are packed into colours, so the browser must not adjust them.
   const image = await createImageBitmap(await (await fetch(url)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
@@ -434,7 +438,7 @@ export async function openLand(canvas, { picture, heights, farPicture, farHeight
     const soft = h * 0.5 + (raw[i - 1] + raw[i + 1] + raw[i - SIDE] + raw[i + SIDE]) * 0.125; // whole metres, smoothed
     const [east, south] = [x * step - HALF, y * step - HALF];
     // The yard is cut into the slope, so the ground eases down to it.
-    const ease = Math.min(1, Math.max(0, (Math.hypot(east + 10, south + 6) - 26) / 46));
+    const ease = Math.min(1, Math.max(0, (Math.hypot(east + 8, south + 12) - 32) / 44));
     return soft + (Math.min(soft, HOME - 1.6) - soft) * (1 - ease * ease * (3 - 2 * ease));
   });
   const heightAt = (east, north) => {
@@ -500,6 +504,7 @@ export async function openLand(canvas, { picture, heights, farPicture, farHeight
     return index.length;
   };
 
+  await breathe();
   const surface = new Float32Array(SIDE * SIDE * 4);
   for (let i = 0; i < SIDE * SIDE; i++) surface.set([(i % SIDE) * step - HALF, height[i], Math.floor(i / SIDE) * step - HALF, 0], i * 4);
   const land = vessel(() => (attach(programs.land, surface, [['spot', 3], ['below', 1]]), { count: triangles(SIDE, lite ? 2 : 1) }));
@@ -530,6 +535,7 @@ export async function openLand(canvas, { picture, heights, farPicture, farHeight
   }
   const walls = vessel(() => ({ count: attach(programs.land, new Float32Array(rim), [['spot', 3], ['below', 1]]) }));
 
+  await breathe();
   // Trees stand where the satellite sees forest, nearest first so a phone can stop early.
   const spacing = lite ? 24 : 17;
   const wood = [];
@@ -538,8 +544,14 @@ export async function openLand(canvas, { picture, heights, farPicture, farHeight
     const [east, south] = [x + (chance(1) - 0.5) * spacing, z + (chance(2) - 0.5) * spacing];
     const cell = Math.round((south + HALF) / step) * SIDE + Math.round((east + HALF) / step);
     const far = Math.hypot(east, south);
-    if (packed[cell * 4 + 2] / 255 < 0.22 + chance(3) * 0.5 || far < 21 || (lite && far > 1500)) continue;
+    if (packed[cell * 4 + 2] / 255 < 0.22 + chance(3) * 0.5 || far < 34 || (lite && far > 1500)) continue;
     wood.push([east, heightAt(east, -south), south, (lite ? 15 : 11) + chance(4) * 8, far]);
+  }
+  // The big trees below the balconies and beside the hill-side bedrooms, seen in the photos of the house.
+  for (const [x, z, size] of [[-22, 6, 8], [-17, 9, 9], [-12, 8, 8], [-14, 13, 9], [-9, 12, 8], [-20, 14, 9], [-5, 10, 6], [-3, 14, 7], [3, 12, 5], [8, 11, 5], [13, 9, 7], [17, 5, 10], [16, 12, 7], [21, 10, 9], [23, 1, 11], [27, 7, 11], [22, 17, 9], [-26, 11, 9], [9, 17, 6]]) {
+    const [a, b] = [Math.sin(118 * RAD), -Math.cos(118 * RAD)];
+    const [east, south] = [x * a - z * b, x * b + z * a];
+    wood.push([east, heightAt(east, -south) - 1.5, south, size, 0]);
   }
   wood.sort((a, b) => a[4] - b[4]);
   const near = wood.findIndex((t) => t[4] > 520);
@@ -550,6 +562,7 @@ export async function openLand(canvas, { picture, heights, farPicture, farHeight
     })),
   );
 
+  await breathe();
   const homes = [];
   for (let i = 0; i < houses.length; i += 5) {
     const [east, north, long, wide, angle] = houses.slice(i, i + 5);
@@ -581,6 +594,7 @@ export async function openLand(canvas, { picture, heights, farPicture, farHeight
   const trail = vessel(() => ({ count: attach(programs.track, new Float32Array(ribbon), [['spot', 3], ['side', 3]]) }));
   const air = vessel(() => ({}));
   gl.bindVertexArray(null);
+  await breathe();
 
   const skin = (unit, upload, wrap) => {
     gl.activeTexture(gl.TEXTURE0 + unit);
@@ -598,19 +612,22 @@ export async function openLand(canvas, { picture, heights, farPicture, farHeight
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   skin(1, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 256, 256, 0, gl.RED, gl.UNSIGNED_BYTE, fluffPixels(256)), gl.REPEAT);
 
+  await breathe();
   gl.enable(gl.DEPTH_TEST);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   let seen = null;
   let ratio = Math.min(devicePixelRatio, lite ? 2 : 1.75);
   let strain = 0;
   let tired = false;
+  let settling = 2; // the first pictures are always slow, while everything reaches the graphics chip
 
   // How long until the browser is ready for another frame tells how hard this one was.
   // A struggling device first gets fewer pixels, then is asked to stop moving.
   function weigh(start) {
     requestAnimationFrame(() => {
+      if (settling-- > 0) return;
       const cost = performance.now() - start;
-      strain = Math.max(0, strain + (cost > 110 ? 4 : cost > 36 ? 1 : -2));
+      strain = Math.max(0, strain + (cost > 220 ? 12 : cost > 110 ? 4 : cost > 36 ? 1 : -2));
       if (strain < 12) return;
       strain = 0;
       if (ratio > 0.75) ratio = Math.max(0.75, ratio * 0.65);
@@ -736,6 +753,7 @@ export function between(a, b, k) {
     bearing: a.bearing + turn * k,
     tilt: mix(a.tilt, b.tilt),
     distance: a.distance * (b.distance / a.distance) ** k,
+    lens: mix(a.lens ?? 2.7, b.lens ?? 2.7),
     shift: a.shift.map((v, i) => mix(v, b.shift[i])),
     haze: mix(a.haze, b.haze),
     cloud: mix(a.cloud, b.cloud),

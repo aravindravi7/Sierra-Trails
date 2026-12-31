@@ -9,13 +9,13 @@ export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 export const fullDate = (iso) => `${DAYS[weekday(iso)]} ${Number(iso.slice(8))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 export const party = ({ adults, kids }) => (kids ? `${plural(adults, 'adult')}, ${plural(kids, 'kid')} under 10` : plural(adults, 'adult'));
 
-/** What we receive when someone presses "Send on WhatsApp". */
-export function enquiry({ name, checkIn, checkOut, adults, kids }) {
+/** What we receive when someone presses "Send on WhatsApp". `trip` is optional, such as "with friends". */
+export function enquiry({ name, checkIn, checkOut, adults, kids, trip = '' }) {
   const hello = name ? `Hi Sierra Trails, I’m ${name}.` : 'Hi Sierra Trails.';
   const group = `Guests: ${party({ adults, kids })}`;
   if (!checkOut) return [`${hello} Which dates are free for us?`, '', group].join('\n');
   return [
-    `${hello} We’d like to stay at the villa.`,
+    `${hello} We’d like to stay at the villa${trip && ` ${trip}`}.`,
     '',
     `Check in: ${fullDate(checkIn)}`,
     `Check out: ${fullDate(checkOut)} (${plural(nightsBetween(checkIn, checkOut), 'night')})`,

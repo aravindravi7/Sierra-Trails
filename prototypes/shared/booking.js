@@ -105,7 +105,7 @@ export function mountBooking(slot, { busy, readOn }) {
   const part = Object.fromEntries([...root.querySelectorAll('[data-bk]')].map((n) => [n.dataset.bk, n]));
   const cells = new Map();
 
-  const stay = { checkIn: null, checkOut: null, adults: 12, kids: 0, name: '' };
+  const stay = { checkIn: null, checkOut: null, adults: 12, kids: 0, name: '', trip: '' };
   let preview = null;
 
   const choosingEnd = () => Boolean(stay.checkIn && !stay.checkOut);
@@ -260,6 +260,12 @@ export function mountBooking(slot, { busy, readOn }) {
   /** For pages that only ask how many people are coming. */
   const setGuests = (total) => setParty(total - Math.min(stay.kids, total - 1), Math.min(stay.kids, total - 1));
 
+  /** For pages that ask what kind of trip it is. The words join the WhatsApp message. */
+  function setTrip(trip) {
+    stay.trip = trip;
+    drawPlan();
+  }
+
   // ---- the dialog and the phone bar ----
 
   const dialog = document.createElement('dialog');
@@ -412,5 +418,5 @@ export function mountBooking(slot, { busy, readOn }) {
     });
   }
 
-  return { open, setGuests, setStay, weekends: weekendsAhead, guests: guests() };
+  return { open, setGuests, setStay, setTrip, weekends: weekendsAhead, guests: guests() };
 }

@@ -36,4 +36,4 @@ async function stage(name) {
   console.log(`dist/prototypes/${name}: ${done.size} files`);
 }
 
-for (const name of ['film', 'day', 'map']) await stage(name);
+for (const name of ['fly', 'film', 'day', 'map']) await stage(name);

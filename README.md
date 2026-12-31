@@ -2,10 +2,11 @@
 
 The new website for Sierra Trails, a private pool villa at Parunthumpara, Kerala.
 
-The project is at the prototype stage. There are three different home pages to choose from. All three use the same calendar, prices and facts.
+The project is at the prototype stage. There are four different home pages to choose from. All four use the same calendar, prices and facts.
 
 | Page | Idea |
 | --- | --- |
+| `prototypes/fly.html` | Scrolling flies down through the cloud over the real hills to the house, where the 3D model turns into the photograph. |
 | `prototypes/film.html` | Scrolling plays the drone film of the last kilometre while a milestone counts down to zero. |
 | `prototypes/day.html` | One day at the villa. Drag the sun to change the time in the valley. |
 | `prototypes/map.html` | Fly around the real hills in 3D, a bed planner for groups and a board of coming weekends. |
@@ -18,13 +19,14 @@ They are plain HTML, CSS and JavaScript, with nothing to install. From this fold
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000/prototypes/film.html>.
+Then open <http://localhost:8000/prototypes/fly.html>.
 
 `npm run stage` copies each prototype to `dist/prototypes/`, with only the files it needs, ready to upload.
 
 ## Change facts and prices
 
 - `prototypes/shared/villa.js` holds the group size, WhatsApp number and the direct price per night, one figure for Friday, Saturday and Sunday nights and one for the rest. **Both figures are samples** until the real rates are set.
+- `prototypes/shared/rooms.js` holds the rooms, their photos and descriptions for the house tour.
 - `prototypes/shared/enquiry.js` writes the WhatsApp message people send, from their name, dates, adults and kids.
 - `prototypes/shared/snapshot.js` holds the booked dates the prototypes show. They are a copy of the Airbnb calendar on 1 January 2027 and don't update.
 
