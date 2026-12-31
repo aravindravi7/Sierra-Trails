@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sierra Trails ticket</title>
+<meta name="claude:search" content="Home page prototype for Sierra Trails, a private pool villa in the hills of Kerala. The first screen is one giant sentence printed across strips of coloured bus-ticket paper, and visitors finish it: who is coming, which free weekend, what for and what to cook. The letters stretch to fill the screen as the words change. The finished sentence prints as a ticket and goes to the villa as a WhatsApp enquiry. Also called the fill-in-the-blanks or type-led version.">
+<meta name="description" content="A private five-bedroom villa with an infinity pool on five acres at Parunthumpara, Idukki, Kerala. For groups of up to 16. See free dates and prices.">
+<link rel="icon" href="media/icon.png">
+<meta name="theme-color" content="#fffdf4">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/booking.css">
+<link rel="stylesheet" href="shared/tour.css">
+<style>
+@font-face { font-family: Anybody; src: url(fonts/anybody.woff2) format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap }
+@font-face { font-family: Anybody; src: url(fonts/anybody-rupee.woff2) format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; unicode-range: U+20B9; font-display: swap }
+@font-face { font-family: 'Manjari Ml'; src: url(fonts/manjari-ml.woff2) format('woff2'); font-weight: 700; font-display: swap }
+@font-face { font-family: 'Anybody stand-in'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); size-adjust: 104% }
+
+:root {
+  color-scheme: only light;
+  --ink: #16120e; --pink: #ff93bb; --yellow: #ffdd33; --green: #7fdb9c; --blue: #83ccff; --orange: #ffa552; --white: #fffdf4; --stamp: #c3122f;
+  --edge: clamp(14px, 3.2vw, 48px);
+  --bk-paper: #fffdf4; --bk-ink: #16120e; --bk-accent: #c3122f; --bk-on: #fff; --bk-round: 4px;
+}
+*, ::before, ::after { box-sizing: border-box; min-width: 0 }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--ink); color: var(--ink); font: 460 17px/1.5 Anybody, 'Anybody stand-in', system-ui, sans-serif; font-stretch: 88%; overflow-x: clip }
+img { display: block; max-width: 100%; height: auto }
+h1, h2, h3, p, figure, blockquote, ul, dl, dd { margin: 0 }
+ul { padding: 0; list-style: none }
+button, input { font: inherit; font-stretch: inherit; color: inherit }
+button { cursor: pointer; touch-action: manipulation }
+a { color: inherit; text-underline-offset: 4px }
+b, strong { font-weight: 800 }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
+[hidden] { display: none !important }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+/* the row of pin-holes where one paper strip tears from the next */
+.torn { position: relative }
+.torn::before { content: ''; position: absolute; z-index: 3; inset: -3px 0 auto; height: 6px; background: radial-gradient(circle, var(--ink) 1.7px, transparent 2.2px) 0 0 / 11px 6px; pointer-events: none }
+
+/* ---- the name of the place ---- */
+.top { display: flex; align-items: center; gap: 8px 22px; min-height: 72px; padding: 9px var(--edge) 8px; background: var(--white) }
+.brand { display: flex; align-items: center; gap: 10px; flex: none; min-height: 48px; font-size: 23px; line-height: 1; font-weight: 850; font-stretch: 92%; text-decoration: none }
+.brand img { width: 48px; filter: brightness(0) }
+.first { display: grid; grid-template-rows: auto minmax(430px, 1fr); height: 100svh }
+.top p { flex: 1; max-width: 76ch; font-size: 16px; line-height: 1.32 }
+.top .go { margin-left: auto }
+.go { display: inline-grid; place-items: center; min-height: 48px; padding: 4px 20px; border: 0; border-radius: 4px; background: var(--ink); color: #fff; font-weight: 760; text-decoration: none; text-align: center }
+.go:hover { background: #453a30 }
+
+/* ---- the sentence ---- */
+.pad { position: relative; overflow: hidden; background: var(--ink) }
+.band { position: absolute; inset: 0 0 auto; overflow: hidden; background: var(--paper); will-change: transform }
+.band > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--at, 50% 50%) }
+.band.photo { color: #fff; background: #0d1512 }
+.band.photo::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / .2); pointer-events: none }
+.say { position: absolute; z-index: 1; inset: 0 0 auto; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; overflow: hidden }
+.say:focus-visible { outline: 4px solid currentColor; outline-offset: -7px }
+.w, .ruler { position: absolute; left: 0; top: 0; font-weight: 900; font-size: 60px; line-height: 1; white-space: pre; transform-origin: 0 0 }
+.ruler { font-size: 100px; font-synthesis: none }
+.bench { position: fixed; left: 0; top: 0; width: 0; height: 0; overflow: hidden; visibility: hidden }
+.say .punch { position: absolute; right: var(--edge); top: 50%; width: 34px; height: 34px; margin-top: -17px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; transition: rotate .35s cubic-bezier(.3, 1.6, .5, 1) }
+.photo .punch { background: #fff; color: var(--ink) }
+.say[aria-expanded=true] .punch { rotate: 135deg }
+.pick { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 4px var(--edge) 18px; overflow: auto; overscroll-behavior: contain; opacity: 0; transition: opacity .15s; scrollbar-width: thin }
+.band.open .pick { opacity: 1; transition: opacity .3s .12s }
+.pick h3 { font-size: 17px; line-height: 1.25; font-weight: 760 }
+.chips { display: flex; flex-wrap: wrap; gap: 8px }
+.chip { min-height: 46px; padding: 5px 15px; border: 2.5px solid var(--ink); border-radius: 4px; background: none; font-weight: 680; line-height: 1.15; text-align: left }
+.chip:hover { background: rgb(255 255 255 / .5) }
+.chip[aria-pressed=true] { background: var(--ink); color: #fff }
+
+.who { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 14px clamp(24px, 5vw, 84px); align-items: start; padding-top: 6px }
+.count { display: grid; gap: 12px; grid-row: 1 / 3 }
+.count > div { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center }
+.count h3 span { display: block; font-weight: 460; font-size: 15px }
+.step { display: flex; align-items: center; gap: 4px }
+.step button { width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 2.5px solid var(--ink); border-radius: 50%; background: none }
+.step button:hover { background: rgb(255 255 255 / .5) }
+.step button:disabled { opacity: .3 }
+.step output { width: 52px; text-align: center; font-size: 34px; line-height: 1; font-weight: 850 }
+.crowd { display: flex; align-items: flex-end; gap: 0 3px; height: clamp(54px, 15svh, 150px); overflow: hidden }
+.crowd svg { width: auto; height: 100%; flex: 0 1 auto; margin-right: -3px }
+.crowd .kid { height: 62% }
+.crowd .new { animation: hop .45s cubic-bezier(.3, 1.6, .5, 1) }
+@keyframes hop { from { translate: 0 60%; opacity: 0 } }
+
+.weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
+.week { display: grid; align-content: center; min-height: 74px; padding: 6px 14px; border: 2.5px solid var(--ink); border-radius: 4px; background: none; text-align: left; line-height: 1.15; font-size: 15px }
+.week b { font-size: clamp(20px, 2.1vw, 29px); line-height: 1.05; font-weight: 850 }
+button.week:hover { background: rgb(255 255 255 / .55) }
+.week[aria-pressed=true] { background: var(--ink); color: #fff }
+p.week { border-style: dashed; border-color: rgb(22 18 14 / .45); color: rgb(22 18 14 / .72) }
+p.week b { font-weight: 600; text-decoration: line-through; text-decoration-thickness: 2px }
+.more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px }
+
+.cards { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(136px, 15vw, 230px); gap: 10px; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
+.cards::-webkit-scrollbar { display: none }
+.look { position: relative; height: 100%; min-height: 150px; padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: #1c2a25; color: #fff }
+.look img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .5s }
+.look:hover img { scale: 1.05 }
+.look span { position: absolute; inset: auto 0 0; padding: 44px 12px 9px; text-align: left; font-weight: 760; font-size: 18px; line-height: 1.12; background: linear-gradient(transparent, rgb(0 0 0 / .82)) }
+.look[aria-pressed=true] { box-shadow: inset 0 0 0 5px var(--yellow) }
+.look[aria-pressed=true]::after { content: ''; position: absolute; inset: 0; border-radius: 4px; box-shadow: inset 0 0 0 5px var(--yellow) }
+.look:focus-visible { outline: 4px solid #fff; outline-offset: -4px }
+
+.dishes { columns: 5 200px; column-gap: 26px }
+.dishes section { break-inside: avoid; margin-bottom: 16px }
+.dishes h3 { padding-bottom: 5px; border-bottom: 2.5px solid var(--ink) }
+.dish { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 34px; padding: 3px 6px; border: 0; border-radius: 3px; background: none; text-align: left; line-height: 1.15; font-size: 16px; font-weight: 540 }
+.dish:hover { background: rgb(255 255 255 / .5) }
+.dish[aria-pressed=true] { background: var(--ink); color: #fff; font-weight: 760 }
+.mark { flex: none; width: 15px; height: 15px; display: grid; place-items: center; border-radius: 2px; background: #fff; border: 2px solid var(--of); color: var(--of) }
+.mark::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor }
+.mark.meat::before { width: 0; height: 0; border-radius: 0; background: none; border: 4px solid transparent; border-top: 0; border-bottom: 7px solid currentColor }
+.veg { --of: #127a2c } .egg { --of: #a87400 } .meat { --of: #8d3413 }
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 10px; font-size: 15px; line-height: 1.3 }
+.key span { display: inline-flex; gap: 7px; align-items: center }
+
+.price { background: var(--ink); color: #fff }
+.price .say { cursor: default }
+.price .go { position: absolute; z-index: 2; right: var(--edge); top: 50%; translate: 0 -50%; min-height: 56px; padding-inline: clamp(14px, 2.4vw, 34px); background: var(--yellow); color: var(--ink); font-size: clamp(17px, 1.6vw, 22px) }
+.price .go:hover { background: #fff }
+
+/* ---- the ticket comes out of the machine ---- */
+.printer { position: relative; padding: clamp(30px, 5vw, 70px) var(--edge) clamp(56px, 8vw, 120px); background: var(--ink); color: #fff; overflow: clip; scroll-margin-top: 0 }
+.slot { position: relative; z-index: 2; height: 22px; max-width: 1300px; margin-inline: auto; border-radius: 11px; background: #2c2620; box-shadow: inset 0 4px 5px #000, 0 1px 0 #54493e }
+.out { max-width: 1240px; margin: -11px auto 0; clip-path: inset(0 -60px -200px); perspective: 1600px }
+.ticket { display: grid; grid-template-columns: minmax(0, 1fr) clamp(190px, 23vw, 310px); color: var(--ink); filter: drop-shadow(0 26px 30px rgb(0 0 0 / .5)); transition: rotate .2s; will-change: transform }
+.main { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); overflow: hidden; border-radius: 0 0 0 8px }
+.main > * { position: relative; padding: clamp(12px, 1.5vw, 22px) clamp(16px, 1.7vw, 26px) clamp(11px, 1.4vw, 20px) }
+.main dt, .stub dt { font-size: 14px; line-height: 1.2 }
+.main dd { font-weight: 850; font-size: clamp(20px, 2.7vw, 38px); line-height: 1.04; letter-spacing: -.01em; overflow-wrap: anywhere }
+.main dd small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.25; font-weight: 500; letter-spacing: 0 }
+.main > .t-head { padding-top: 26px }
+.t-head { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--white) }
+.t-head b { font-size: clamp(24px, 3.2vw, 42px); font-weight: 900; line-height: 1; font-stretch: 100% }
+.t-head span { font: 700 clamp(18px, 2.2vw, 28px)/1.2 'Manjari Ml', sans-serif }
+.t-who { grid-column: span 4; background: var(--pink) }
+.t-in, .t-out { grid-column: span 4; background: var(--yellow) }
+.t-for { grid-column: span 6; background: var(--blue) }
+.main > .t-eat { grid-column: span 6; padding-right: 150px; background: var(--orange) }
+.t-name { grid-column: 1 / -1; background: var(--white); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: center }
+.t-name input { width: 100%; height: 50px; padding: 0 12px; border: 0; border-bottom: 3px dotted var(--ink); border-radius: 0; background: none; font-size: 24px; font-weight: 800 }
+.t-name input:focus-visible { outline-offset: -2px }
+.t-name p { grid-column: 1 / -1; font-weight: 700; color: var(--stamp) }
+.t-name p:empty { display: none }
+.main > * + *:not(.t-in, .t-out, .t-eat)::before, .t-in::before, .t-out::before, .t-eat::before { content: ''; position: absolute; inset: -3px 0 auto; height: 6px; background: radial-gradient(circle, var(--ink) 1.3px, transparent 1.8px) 0 0 / 9px 6px }
+.rosette { position: absolute; right: -40px; top: -60px; width: 330px; height: 330px; padding: 0; opacity: .32; pointer-events: none }
+.stamp { position: absolute !important; right: 12px; bottom: 14px; z-index: 2; width: clamp(96px, 10.5vw, 132px); height: auto; padding: 0 !important; rotate: -14deg; mix-blend-mode: multiply; pointer-events: none }
+.stub { position: relative; display: grid; align-content: space-between; gap: 14px; padding: 28px 18px 18px; background: var(--green); border-radius: 0 0 8px 0; text-decoration: none; transform-origin: 0 100%; transition: rotate .3s cubic-bezier(.3, 1.4, .5, 1), translate .3s cubic-bezier(.3, 1.4, .5, 1) }
+.stub::before { content: ''; position: absolute; inset: 0 auto 0 -3px; width: 6px; background: radial-gradient(circle, var(--ink) 1.7px, transparent 2.2px) 0 0 / 6px 11px }
+.stub:hover, .stub:focus-visible { rotate: 2.5deg; translate: 10px 0 }
+.stub.gone { rotate: 13deg; translate: 46px 26px }
+.stub dd { font-weight: 900; font-size: clamp(30px, 3.9vw, 54px); line-height: 1; letter-spacing: -.02em }
+.stub dd small { display: block; margin-top: 6px; font-size: 16px; line-height: 1.25; font-weight: 560; letter-spacing: 0 }
+.stub strong { display: grid; place-items: center; min-height: 60px; padding: 6px 12px; border-radius: 4px; background: var(--ink); color: #fff; font-size: 19px; line-height: 1.12; text-align: center }
+.fine { max-width: 1240px; margin: 22px auto 0; font-size: 16px; color: #e7dfd4 }
+.fine a, .fine button { padding: 8px 0; border: 0; background: none; color: inherit; font-weight: 760; text-decoration: underline; text-underline-offset: 4px }
+.fine p + p { margin-top: 4px }
+
+/* ---- the rest of the roll ---- */
+.roll { padding: clamp(34px, 5vw, 76px) 0 clamp(44px, 6vw, 90px); background: var(--paper); overflow: hidden }
+.roll > .in, .roll > h2 { margin-inline: var(--edge) }
+.fit { position: relative; font-weight: 900; font-size: clamp(38px, 8vw, 110px); line-height: .92; letter-spacing: -.01em; white-space: nowrap }
+.fit span { display: block; width: max-content; transform-origin: 0 50% }
+.lead { max-width: 60ch; margin-top: 18px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45 }
+#house { color: #fff }
+#house .tour { --edge: clamp(14px, 3.2vw, 48px); --tour-empty: #0b0906; --tour-wall: #3a322a; --tour-wall-near: #57493c; --tour-line: #8b7a68; --tour-soft: #d5c9ba; --tour-text: #f6efe5; --tour-lamp: #ffdd33 }
+#house .arrows { display: flex; gap: 8px }
+#house .arrows button { width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--yellow); color: var(--ink) }
+#house .arrows button:disabled { opacity: .35 }
+#house .about h3 { font-stretch: 90%; font-weight: 850 }
+
+.said { columns: 3 300px; column-gap: 14px; margin-top: clamp(24px, 3vw, 44px) }
+.said blockquote { position: relative; break-inside: avoid; margin-bottom: 14px; padding: 18px 20px 14px; background: var(--c); border-radius: 3px }
+.said blockquote p { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.24; font-weight: 720; text-wrap: pretty }
+.said cite { display: block; margin-top: 12px; padding-top: 10px; border-top: 2.5px dotted var(--ink); font-style: normal; font-size: 15px; line-height: 1.35 }
+
+/* the route, like the stage chart in a bus */
+.route { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: clamp(26px, 3vw, 46px) }
+.route li { position: relative; padding: 42px 18px 0 0 }
+.route li::before { content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 6px; background: var(--ink) }
+.route li:last-child::before { right: 40% }
+.route li::after { content: ''; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); border: 6px solid var(--ink) }
+.route b { display: block; font-size: clamp(38px, 4.6vw, 68px); line-height: .95; font-weight: 900; letter-spacing: -.02em }
+.route b small { font-size: .42em; font-weight: 700; letter-spacing: 0 }
+.route h3 { margin-top: 8px; font-size: 20px; line-height: 1.15; font-weight: 800 }
+.route p { margin-top: 4px; font-size: 16px; line-height: 1.35 }
+/* a photo strip with a few words across it */
+.view { position: relative; display: grid; align-items: end; height: clamp(230px, 34vw, 520px); padding: 0 var(--edge) clamp(14px, 2.2vw, 34px); overflow: hidden; background: #10201c; color: #fff }
+.view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%) }
+.view .fit { position: relative }
+.arrive { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px clamp(20px, 3vw, 48px); margin-top: clamp(30px, 4vw, 60px); padding-top: 22px; border-top: 3px dotted var(--ink) }
+.arrive h3, .small h3 { font-size: 21px; line-height: 1.16; font-weight: 800 }
+.arrive p, .small p { margin-top: 6px }
+
+.small { columns: 3 280px; column-gap: clamp(20px, 3vw, 48px); margin-top: clamp(22px, 3vw, 40px) }
+.small > div, .small details { break-inside: avoid; margin-bottom: 22px }
+.small summary { padding: 8px 0; font-size: 21px; font-weight: 800; cursor: pointer }
+#calendar { max-width: 1160px; margin-top: clamp(24px, 3vw, 40px) }
+
+footer { padding: clamp(34px, 5vw, 64px) var(--edge) 40px; background: var(--ink); color: #fff; font-size: 16px }
+footer .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px }
+footer h2 { font-size: 21px; font-weight: 800; line-height: 1.2; margin-bottom: 6px }
+footer li a { display: inline-block; padding: 7px 0 }
+footer .end { margin-top: 30px; padding-top: 16px; border-top: 3px dotted #6d6054; color: #d5c9ba; font-size: 15px }
+footer :focus-visible, .printer :focus-visible, #house :focus-visible { outline-color: var(--yellow) }
+.t-name input:focus-visible { outline-color: var(--ink) }
+
+@media (max-width: 860px) {
+  .top { flex-wrap: wrap; align-content: center; gap: 0 8px; padding-bottom: 10px }
+  .top p { order: 3; flex: 1 0 100%; font-size: 15px }
+  .brand { min-height: 44px; gap: 8px; font-size: clamp(18px, 5.4vw, 21px) }
+  .brand img { width: 40px }
+  .top .go { min-height: 44px; padding-inline: 12px; font-size: 16px }
+  .say .punch { width: 28px; height: 28px; margin-top: -14px }
+  .who { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 0 }
+  .count { gap: 4px; grid-row: auto }
+  .crowd { height: 62px }
+  .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .week { min-height: 58px; padding: 4px 11px }
+  .cards { grid-auto-columns: 44vw }
+  .dish { min-height: 42px }
+  .price .go { min-height: 50px; padding-inline: 14px; font-size: 17px }
+  .ticket { grid-template-columns: minmax(0, 1fr) }
+  .main { border-radius: 0 }
+  .main > * { padding: 11px 14px 10px }
+  .t-who, .t-for, .main > .t-eat { grid-column: 1 / -1 }
+  .t-in, .t-out { grid-column: span 6 }
+  .t-name { grid-template-columns: minmax(0, 1fr) }
+  .main > .t-eat { padding-right: 14px }
+  .stamp { top: 92px; bottom: auto; width: 92px; right: 10px }
+  .stub { border-radius: 0 0 8px 8px; transform-origin: 0 0 }
+  .stub::before { inset: -3px 0 auto; width: auto; height: 6px; background: radial-gradient(circle, var(--ink) 1.7px, transparent 2.2px) 0 0 / 11px 6px }
+  .stub:hover, .stub:focus-visible { rotate: 1.2deg; translate: 0 8px }
+  .stub.gone { rotate: 5deg; translate: 8px 34px }
+  .route { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .route li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 12px; padding: 0 0 22px 40px }
+  .route li::before, .route li:last-child::before { left: 9px; right: auto; top: 0; bottom: 0; width: 6px; height: auto }
+  .route li:last-child::before { bottom: 60% }
+  .route b { grid-row: 1 / 3; font-size: 38px }
+  .route h3 { margin: 0 }
+  .arrive { grid-template-columns: minmax(0, 1fr) }
+  footer .cols { grid-template-columns: minmax(0, 1fr) }
+  .at-pad .bk-bar { translate: 0 101% }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
+</style>
+</head>
+<body class="at-pad">
+<main>
+<div class="first">
+<header class="top">
+  <a class="brand" href="#trip"><img src="media/emblem.webp" width="96" height="96" alt="">Sierra Trails</a>
+  <p>A private pool villa for up to 16 above Parunthumpara, Kerala. Finish the sentence, it’s your weekend.</p>
+  <a class="go" href="#book" data-book>Check dates</a>
+</header>
+
+<h1 class="unseen">Sierra Trails, a private pool villa for up to 16 in the hills of Kerala. Finish the sentence to plan your weekend.</h1>
+<div class="pad" id="trip">
+  <section class="band torn" data-band="who" style="--paper: var(--pink)">
+    <button type="button" class="say" aria-expanded="false" aria-controls="p-who"></button>
+    <div class="pick" id="p-who"><div class="who">
+      <div class="count">
+        <div><h3 id="l-adults">Adults <span>10 and older</span></h3><div class="step" role="group" aria-labelledby="l-adults"><button type="button" data-of="adults" data-add="-1" aria-label="Fewer adults"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output data-count="adults">12</output><button type="button" data-of="adults" data-add="1" aria-label="More adults"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+        <div><h3 id="l-kids">Kids <span>Under 10</span></h3><div class="step" role="group" aria-labelledby="l-kids"><button type="button" data-of="kids" data-add="-1" aria-label="Fewer kids"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output data-count="kids">0</output><button type="button" data-of="kids" data-add="1" aria-label="More kids"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+      </div>
+      <div class="chips" role="group" aria-label="What kind of group" data-list="party"></div>
+      <div class="crowd" aria-hidden="true"></div>
+    </div></div>
+  </section>
+  <section class="band photo torn" data-band="villa" style="--at: 62% 57%">
+    <img src="media/dusk-1000.webp" srcset="media/dusk-1000.webp 1000w, media/dusk-1920.webp 1920w" sizes="100vw" width="1000" height="666" alt="">
+    <button type="button" class="say" aria-expanded="false" aria-controls="p-villa"></button>
+    <div class="pick" id="p-villa"><div class="cards" data-list="rooms"></div></div>
+  </section>
+  <section class="band torn" data-band="when" style="--paper: var(--yellow)">
+    <button type="button" class="say" aria-expanded="false" aria-controls="p-when"></button>
+    <div class="pick" id="p-when"><div class="weeks" data-list="weeks"></div>
+      <div class="more"><button type="button" class="chip" data-longer>Stay one more night</button><a class="chip" href="#book" data-book style="display: inline-grid; align-items: center; text-decoration: none">Choose other dates</a></div></div>
+  </section>
+  <section class="band photo torn" data-band="what">
+    <img src="media/pool-lounge-1600.webp" width="1600" height="1067" alt="" data-scene>
+    <button type="button" class="say" aria-expanded="false" aria-controls="p-what"></button>
+    <div class="pick" id="p-what"><div class="cards" data-list="plans"></div></div>
+  </section>
+  <section class="band torn" data-band="food" style="--paper: var(--orange)">
+    <button type="button" class="say" aria-expanded="false" aria-controls="p-food"></button>
+    <div class="pick" id="p-food">
+      <p class="key"><b>Pick your first dinner. Our chef cooks to order, all day.</b><span><i class="mark veg"></i>Vegetarian</span><span><i class="mark egg"></i>With egg</span><span><i class="mark meat"></i>With meat</span></p>
+      <div class="dishes" data-list="menu"></div>
+    </div>
+  </section>
+  <section class="band price torn" data-band="price">
+    <p class="say"></p>
+    <a class="go" href="#ticket" data-print>Print our ticket</a>
+  </section>
+</div>
+</div>
+
+<section class="printer" id="ticket" aria-labelledby="t-ticket">
+  <h2 class="unseen" id="t-ticket">Your ticket</h2>
+  <div class="slot"></div>
+  <div class="out">
+    <div class="ticket">
+      <div class="main">
+        <div class="t-head"><b>Sierra Trails</b><span lang="ml">സിയറ ട്രെയിൽസ്</span><svg class="rosette" viewBox="-100 -100 200 200" fill="none" stroke="#c3122f" stroke-width=".5" aria-hidden="true"><path/></svg></div>
+        <dl class="t-who"><dt>Travelling</dt><dd data-t="who"></dd></dl>
+        <dl class="t-in"><dt>Check in, from 2 pm</dt><dd data-t="in"></dd></dl>
+        <dl class="t-out"><dt>Check out, by 11 am</dt><dd data-t="out"></dd></dl>
+        <dl class="t-for"><dt>Here for</dt><dd data-t="for"></dd></dl>
+        <dl class="t-eat"><dt>First dinner</dt><dd data-t="eat"></dd></dl>
+        <div class="t-name"><label for="name"><b>Your name</b></label><input id="name" type="text" name="name" autocomplete="name" maxlength="60" enterkeyhint="send"><p role="alert"></p></div>
+        <svg class="stamp" viewBox="0 0 160 160" role="img" aria-label="Rated 4.78 out of 5 by 37 groups"><g fill="none" stroke="#c3122f"><circle cx="80" cy="80" r="74" stroke-width="5"/><circle cx="80" cy="80" r="52" stroke-width="2.5"/></g><path id="ring" d="M80 80m-60 0a60 60 0 1 1 120 0a60 60 0 1 1 -120 0" fill="none"/><text fill="#c3122f" font-size="15.5" font-weight="800" letter-spacing="1.2"><textPath href="#ring" startOffset="1%">Rated by 37 groups · Airbnb Superhost ·</textPath></text><text x="80" y="94" text-anchor="middle" fill="#c3122f" font-size="42" font-weight="900">4.78</text></svg>
+      </div>
+      <a class="stub" target="_blank" rel="noopener" href="https://wa.me/919353310139">
+        <dl><dt>The whole villa</dt><dd data-t="fare"></dd></dl>
+        <strong>Send it on WhatsApp</strong>
+      </a>
+    </div>
+  </div>
+  <div class="fine"><p>Nothing to pay now. The ticket is a request, and we usually reply within the hour.</p><p><button type="button" data-peek aria-expanded="false" aria-controls="message">Read the message we’ll get</button></p><p id="message" hidden style="white-space: pre-line; max-width: 60ch; padding: 14px 16px; color: #10261b; background: #d8f5cf; border-radius: 12px 2px 12px 12px"></p></div>
+</section>
+
+<section class="roll" id="house" style="--paper: #211b15" aria-labelledby="t-house">
+  <h2 class="fit" id="t-house"><span>Look around the house</span></h2>
+  <p class="lead in">Five bedrooms, two living rooms, a glass loft and a pool, all for your group alone. Pick a room and its lights come on.</p>
+  <div class="tour"></div>
+</section>
+
+<section class="roll torn" style="--paper: var(--white)" aria-labelledby="t-said">
+  <h2 class="fit" id="t-said"><span>4.78 from 37 groups</span></h2>
+  <div class="said in">
+    <blockquote style="--c: var(--pink)"><p>“We arrived from the US as guests and left three days later, almost in tears, feeling like family.”</p><cite>Devanjan, December 2026</cite></blockquote>
+    <blockquote style="--c: var(--yellow)"><p>“If we could change one thing, it would be to have booked one more night!”</p><cite>Mathen, ten adults and five children, May 2025</cite></blockquote>
+    <blockquote style="--c: var(--green)"><p>“We were served an unbelievable sadya in the open, surrounded by nature – this meal will remain in my mind for years to come.”</p><cite>Aman, eight friends, April 2025</cite></blockquote>
+    <blockquote style="--c: var(--blue)"><p>“Breathtaking location with 360-degree views of the mountains.”</p><cite>Shiv Sagar, a family of 16, June 2025</cite></blockquote>
+    <blockquote style="--c: var(--orange)"><p>“Went for a team outing and had an amazing time! Check-in was super smooth, they made great food and the hospitality was good.”</p><cite>Saven Jude, July 2025</cite></blockquote>
+    <blockquote style="--c: var(--pink)"><p>“Everybody in the family from the youngest to the eldest loved the property and its calmness.”</p><cite>Emanuel, a family of ten, September 2025</cite></blockquote>
+  </div>
+  <p class="lead in">Airbnb Superhost for two years, with 4.8 for cleanliness, check-in, communication and location. We are affiliated to Kerala Tourism.</p>
+</section>
+
+<div class="view torn" style="--at: 50% 30%">
+  <img src="media/clear-900.webp" srcset="media/clear-900.webp 900w, media/clear-1600.webp 1600w" sizes="100vw" width="900" height="600" loading="lazy" alt="Cloud filling the valley below the villa under a blue sky">
+  <p class="fit"><span>1,040 metres up</span></p>
+</div>
+
+<section class="roll torn" style="--paper: var(--blue)" aria-labelledby="t-route">
+  <h2 class="fit" id="t-route"><span>Get off here</span></h2>
+  <div class="in">
+    <ol class="route" style="padding: 0; list-style: none">
+      <li><b>1.3 <small>km</small></b><h3>Parunthumpara View Point</h3><p>Clifftop views over the Ghats, close enough to go twice.</p></li>
+      <li><b>10 <small>km</small></b><h3>Sathram</h3><p>Quiet trails and nature safaris.</p></li>
+      <li><b>23 <small>km</small></b><h3>Thekkady</h3><p>Wildlife sanctuary, Elephant Junction and spice gardens.</p></li>
+      <li><b>32 <small>km</small></b><h3>Gavi</h3><p>Dense forest and eco-tourism trips.</p></li>
+      <li><b>36 <small>km</small></b><h3>Vagamon</h3><p>Rolling meadows and pine forest.</p></li>
+    </ol>
+    <div class="arrive">
+      <div><h3>Park where the tar ends</h3><p>There is a supervised spot with room for cars, vans and even a bus.</p></div>
+      <div><h3>Our Pajero takes it from here</h3><p>The last kilometre is a proper off-road track, and half the fun of arriving. We drop you back when you leave.</p></div>
+      <div><h3>Five acres to wander</h3><p>Plantation walks by the streams, trekking, birdwatching, and stargazing on clear nights, about 1,040 metres up.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="roll torn" style="--paper: var(--green)" aria-labelledby="t-small">
+  <h2 class="fit" id="t-small"><span>The small print is nice</span></h2>
+  <div class="small in">
+    <div><h3>One price for everyone</h3><p>₹32,990 a night for the whole villa. Friday, Saturday and Sunday nights are ₹35,990.</p></div>
+    <div><h3>Arriving and leaving</h3><p>Check in from 2 pm to 8 pm, check out by 11 am.</p></div>
+    <div><h3>Room for 16</h3><p>In beds and on mattresses we set up before you arrive. Every bedroom has its own bathroom, with hot water.</p></div>
+    <div><h3>Your kitchen or ours</h3><p>Our chef cooks to order and you only pay for what you ask for. The full kitchen is yours too.</p></div>
+    <div><h3>Evenings in</h3><p>Karaoke, carrom, chess and ludo in the loft. Campfires and barbecues are set up on request, for an extra charge.</p></div>
+    <div><h3>Cool hill air</h3><p>Evenings are cool up here, so bring something warm. There is Wi-Fi, and a desk in bedroom three.</p></div>
+    <div><h3>Steps between floors</h3><p>The two ground-floor bedrooms are reached by outside steps. Tell us if stairs are hard for anyone and we will plan the rooms.</p></div>
+    <div><h3>Pets, offsites, parties</h3><p>Bring up to two pets. Offsites, celebrations and shoots are all possible, just tell us what you have in mind.</p></div>
+    <div><h3>A family project that grew</h3><p>Sierra Trails began as our family’s passion project, and we look after every stay ourselves.</p></div>
+    <details><summary>House rules</summary><p>The pool is open from 7 am to 10 pm and the kitchen takes orders until 9 pm. You are welcome to bring your own food, though our staff can’t prepare it for you. Smoking is fine outdoors.</p></details>
+  </div>
+</section>
+
+<div class="view torn" style="--at: 50% 70%">
+  <img src="media/pool-1000.webp" srcset="media/pool-1000.webp 1000w, media/pool-1920.webp 1920w" sizes="100vw" width="1000" height="667" loading="lazy" alt="The pool at night with the lit gable of the loft behind it">
+  <p class="fit"><span>Stay one more night</span></p>
+</div>
+
+<section class="roll torn" id="book" style="--paper: var(--white)" aria-labelledby="t-book">
+  <h2 class="fit" id="t-book"><span>Every free date</span></h2>
+  <div class="in"><div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://wa.me/919353310139" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p></div></div>
+</section>
+</main>
+
+<footer>
+  <div class="cols">
+    <div><h2>Talk to us</h2><ul><li><a href="https://wa.me/919353310139" target="_blank" rel="noopener">WhatsApp +91 93533 10139</a></li><li><a href="tel:+917025357700">+91 70253 57700</a></li><li><a href="tel:+918590931445">+91 85909 31445</a></li><li><a href="tel:+16172568515">+1 617 256 8515</a></li><li><a href="mailto:sierratrailsindia@gmail.com">sierratrailsindia@gmail.com</a></li></ul></div>
+    <div><h2>Find us</h2><p>Parunthumpara, Idukki<br>Kerala 685 533, India</p><p>We send the exact pickup point once you book.</p></div>
+    <div><h2>Follow and read</h2><ul><li><a href="https://www.instagram.com/sierratrailsindia" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://sierratrails.in/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></li></ul></div>
+  </div>
+  <p class="end">You can also find us on <a href="https://www.airbnb.com/h/sierratrails" target="_blank" rel="noopener">Airbnb</a>. Prototype for review. Photos are from the current website and listing.</p>
+</footer>
+
+<script type="module">
+import { addDays, weekday } from '../src/lib/calendar/dates.js';
+import { mountBooking } from './shared/booking.js';
+import { enquiry, plural, whatsAppLink } from './shared/enquiry.js';
+import { loadMenu } from './shared/menu.js';
+import { rooms } from './shared/rooms.js';
+import { snapshot } from './shared/snapshot.js';
+import { mountTour } from './shared/tour.js';
+import { quote, rupees, villa } from './shared/villa.js';
+
+const $ = (selector, within = document) => within.querySelector(selector);
+const $$ = (selector, within = document) => [...within.querySelectorAll(selector)];
+const clamp = (low, value, high) => Math.min(high, Math.max(low, value));
+const node = (tag, className = '', text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const dayOf = (iso) => Number(iso.slice(8));
+const monthOf = (iso) => MONTHS[Number(iso.slice(5, 7)) - 1];
+const span = (from, to) => (from.slice(0, 7) === to.slice(0, 7) ? `${dayOf(from)}–${dayOf(to)} ${monthOf(to)}` : `${dayOf(from)} ${monthOf(from)} – ${dayOf(to)} ${monthOf(to)}`);
+
+// ---- what can fill the blanks ----
+
+// `trip` is how a choice reads in the WhatsApp message. `large` is the photo behind the words on the strip.
+const PARTIES = [
+  { label: 'Friends', say: (n) => `We’re ${n} friends`, trip: 'with friends' },
+  { label: 'Family', say: (n) => `We’re a family of ${n}`, trip: 'as a family' },
+  { label: 'Cousins', say: (n) => `We’re ${n} cousins`, trip: 'with our cousins' },
+  { label: 'Colleagues', say: (n) => `We’re ${n} colleagues`, trip: 'with colleagues' },
+  { label: 'Old classmates', say: (n) => `We’re ${n} old classmates`, trip: 'with old classmates' },
+  { label: 'A birthday', say: (n) => `We’re ${n} for a birthday`, trip: 'for a birthday' },
+  { label: 'A wedding', say: (n) => `We’re ${n} for a wedding`, trip: 'for a wedding' },
+];
+const PLANS = [
+  { label: 'A night swim', say: 'for a night swim', photo: 'media/pool-lounge-900.webp', large: 'media/pool-lounge-1600.webp', at: '50% 74%' },
+  { label: 'One slow sunrise', say: 'for one slow sunrise', photo: 'media/dawn-900.webp', large: 'media/dawn-1600.webp', at: '50% 40%' },
+  { label: 'Karaoke in the loft', say: 'for karaoke in the loft', photo: 'media/loft-night-800.webp', large: 'media/loft-night-1080.webp', at: '50% 45%' },
+  { label: 'A trek in the hills', say: 'for a trek in the hills', photo: 'media/viewpoint-640.webp', large: 'media/viewpoint-1000.webp', at: '50% 62%' },
+  { label: 'A campfire', say: 'for a campfire', photo: 'media/fire-640.webp', large: 'media/fire-1000.webp', at: '50% 66%' },
+  { label: 'A walk by the stream', say: 'for a walk by the stream', photo: 'media/stream-560.webp', large: 'media/stream-900.webp', at: '50% 60%' },
+  { label: 'Cards and carrom', say: 'for cards and carrom', photo: 'media/sunken-800.webp', large: 'media/sunken-1400.webp', at: '50% 60%' },
+  { label: 'Doing nothing', say: 'for doing nothing', photo: 'media/balcony-800.webp', large: 'media/balcony-1400.webp', at: '20% 60%' },
+];
+const NAMES = { veg: 'Vegetarian', egg: 'With egg', meat: 'With meat' };
+const trip = { party: PARTIES[0], plan: PLANS[0], dish: 'Chicken barbecue' };
+let stay = null;
+
+const inSentence = (dish) => (/^(American|Kerala)/.test(dish) ? dish : dish[0].toLowerCase() + dish.slice(1));
+
+function sentence() {
+  const people = stay.adults + stay.kids;
+  const total = stay.checkOut && quote(stay.checkIn, stay.checkOut).total;
+  return {
+    who: trip.party.say(people),
+    villa: 'with a villa to ourselves',
+    when: stay.checkOut ? `Save us ${span(stay.checkIn, stay.checkOut)}` : 'Save us a weekend',
+    what: trip.plan.say,
+    food: `and ${inSentence(trip.dish)}`,
+    price: total ? `${rupees(total / people)} each` : 'Pick dates',
+  };
+}
+
+// ---- letters that stretch to fill any box ----
+
+const STEPS = [50, 75, 100, 125, 150];
+const BASE = 0.7775; // from the top of the line box to the baseline, as a share of the type size
+const bench = node('div', 'bench');
+const ruler = node('span', 'ruler');
+bench.setAttribute('aria-hidden', 'true');
+bench.append(ruler);
+document.body.append(bench);
+const known = new Map();
+
+/** How wide the words are at 100px, from the narrowest letters to the widest. */
+function widths(words) {
+  if (!known.has(words)) {
+    ruler.textContent = words;
+    known.set(words, STEPS.map((step) => {
+      ruler.style.fontStretch = `${step}%`;
+      return ruler.getBoundingClientRect().width;
+    }));
+  }
+  return known.get(words);
+}
+/** How far the words reach above and below the baseline. */
+const reach = (words) => ({ up: /[bdfhklij]/.test(words) ? 0.79 : /t/.test(words) ? 0.73 : 0.68, down: /[gjpqy]/.test(words) ? 0.15 : /,/.test(words) ? 0.09 : 0.01 });
+
+/** The type size, letter width and baseline that make the words exactly fill a box. */
+function fit(words, width, height) {
+  const at = widths(words);
+  const { up, down } = reach(words);
+  let size = height / (up + down);
+  let stretch = 150;
+  let gap = 0;
+  const want = (width * 100) / size;
+  if (want <= at[0]) {
+    size = (width * 100) / at[0];
+    stretch = 50;
+  } else if (want < at[4]) {
+    const k = at.findIndex((w) => w >= want);
+    stretch = 50 + 25 * (k - 1 + (want - at[k - 1]) / (at[k] - at[k - 1]));
+  } else gap = Math.min((((want - at[4]) / Math.max(1, words.length - 1)) * size) / 100, size * 0.09);
+  return { size, stretch, gap, base: (height - (up + down) * size) / 2 + up * size };
+}
+/** Width of the words at one letter width, between the measured ones. */
+function widthAt(words, stretch) {
+  const at = widths(words);
+  const k = Math.min(3, Math.floor((stretch - 50) / 25));
+  return at[k] + (at[k + 1] - at[k]) * ((stretch - 50) / 25 - k);
+}
+const mix = (from, to, share) => Object.fromEntries(Object.keys(from).map((key) => [key, from[key] + (to[key] - from[key]) * share]));
+
+const spring = (at) => ({ at, to: at, v: 0 });
+function ease(s, dt, stiff = 190, damp = 23) {
+  s.v += (-stiff * (s.at - s.to) - damp * s.v) * dt;
+  s.at += s.v * dt;
+  const still = Math.abs(s.at - s.to) < 0.002 * Math.max(1, Math.abs(s.to)) && Math.abs(s.v) < 0.05;
+  if (still) Object.assign(s, { at: s.to, v: 0 });
+  return still;
+}
+
+const pad = $('.pad');
+const bands = $$('.band').map((element) => {
+  const say = $('.say', element);
+  const parts = [0, 1].map(() => {
+    const word = node('span', 'w');
+    word.setAttribute('aria-hidden', 'true');
+    return { word, text: '', wobble: spring(0) };
+  });
+  const spoken = node('span', 'unseen');
+  say.append(spoken, ...parts.map((p) => p.word));
+  if (say.tagName === 'BUTTON') {
+    const punch = node('span', 'punch');
+    punch.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+    say.append(punch);
+  }
+  return { id: element.dataset.band, element, say, spoken, parts, pick: $('.pick', element), y: spring(0), high: spring(0), type: spring(0), stacked: spring(0) };
+});
+const band = Object.fromEntries(bands.map((b) => [b.id, b]));
+let opened = null;
+let room = { w: 0, h: 0 };
+
+/** Decides how tall each strip should be. Everything then moves there on springs. */
+function aim(now = calm) {
+  room = { w: pad.clientWidth, h: pad.clientHeight };
+  const narrow = room.w < 760;
+  const last = clamp(66, room.h * (narrow ? 0.115 : 0.145), 128);
+  const five = bands.slice(0, 5);
+  if (!opened) {
+    const each = (room.h - last) / five.length;
+    for (const b of five) Object.assign(b, { want: each, zone: each });
+  } else {
+    const slim = narrow ? clamp(38, room.h * 0.06, 50) : clamp(44, room.h * 0.075, 66);
+    const zone = narrow ? 74 : clamp(76, room.h * 0.15, 120);
+    const most = room.h - last * (narrow ? 0.8 : 0.72) - slim * 4;
+    opened.pick.style.height = '';
+    const natural = opened.pick.scrollHeight + zone;
+    const tall = opened.pick.querySelector('.cards, .dishes') ? most : Math.min(most, natural);
+    const spare = (most - tall) / 4;
+    for (const b of five) Object.assign(b, b === opened ? { want: tall, zone } : { want: slim + spare, zone: slim + spare });
+    opened.pick.style.height = `${tall - zone}px`;
+  }
+  Object.assign(band.price, { want: opened ? last * (narrow ? 0.8 : 0.72) : last });
+  band.price.zone = band.price.want;
+  let y = 0;
+  for (const b of bands) {
+    b.y.to = y;
+    b.high.to = b.want;
+    b.type.to = b.zone;
+    b.stacked.to = narrow && !opened && b !== band.price ? 1 : 0;
+    y += b.want;
+    if (now) for (const s of [b.y, b.high, b.type, b.stacked]) Object.assign(s, { at: s.to, v: 0 });
+  }
+  wake();
+}
+
+function draw(b) {
+  const edge = clamp(14, room.w * 0.032, 48);
+  const high = b.type.at;
+  b.element.style.transform = `translate3d(0, ${b.y.at}px, 0)`;
+  b.element.style.height = `${Math.max(0, b.high.at) + 1}px`;
+  b.say.style.height = `${high}px`;
+  const button = b === band.price ? band.price.go : room.w < 760 ? 38 : 54;
+  const across = room.w - 2 * edge - button;
+  const inner = Math.max(8, high - clamp(9, high * 0.17, 26));
+  const top = (high - inner) / 2;
+  const half = (inner - clamp(4, high * 0.05, 10)) / 2;
+  const s = clamp(0, b.stacked.at, 1);
+  // Side by side the two halves are one line: same size, same letters. Stacked, each fills its own.
+  const line = fit(b.line, across, inner);
+  const lead = b.line.slice(0, b.line.length - b.parts[1].text.length);
+  const shift = ((widthAt(b.line, line.stretch) - widthAt(b.parts[1].text || ' ', line.stretch)) * line.size) / 100 + line.gap * lead.length;
+  b.parts.forEach((part, i) => {
+    if (!part.text) return;
+    const row = { ...line, x: i ? shift : 0 };
+    const own = s ? fit(part.text, across, half) : row;
+    const stack = { ...own, x: 0, base: own.base + (i ? inner - half : 0) };
+    const { size, stretch, gap, base, x } = s ? mix(row, stack, s) : row;
+    const { style } = part.word;
+    style.fontSize = `${size.toFixed(2)}px`;
+    style.fontStretch = `${clamp(50, stretch + part.wobble.at, 150).toFixed(1)}%`;
+    style.letterSpacing = `${gap.toFixed(2)}px`;
+    style.transform = `translate(${edge + x}px, ${top + base - BASE * size}px)`;
+  });
+}
+
+let awake = false;
+let last = 0;
+function wake() {
+  if (awake) return;
+  awake = true;
+  last = performance.now();
+  requestAnimationFrame(step);
+}
+function step(now) {
+  const dt = clamp(0.001, (now - last) / 1000, 0.033);
+  last = now;
+  let still = true;
+  for (const b of bands) {
+    let rest = true;
+    for (let i = 0; i < 2; i++) {
+      for (const s of [b.y, b.high, b.type, b.stacked]) rest = ease(s, dt / 2) && rest;
+      for (const { wobble } of b.parts) rest = ease(wobble, dt / 2, 260, 13) && rest;
+    }
+    if (!rest || !b.done) draw(b);
+    b.done = rest;
+    still = still && rest;
+  }
+  awake = !still;
+  if (awake) requestAnimationFrame(step);
+}
+
+/** Breaks a line in two where both halves come out about as wide. */
+function halve(line) {
+  const breaks = [...line.matchAll(/ (?!–|\d* ?[A-Z][a-z][a-z] –)/g)].map((m) => m.index);
+  const uneven = (at) => Math.abs(widths(line.slice(0, at))[2] - widths(line.slice(at + 1))[2]);
+  const at = breaks.sort((a, b) => uneven(a) - uneven(b))[0];
+  return at === undefined ? [line] : [line.slice(0, at), line.slice(at + 1)];
+}
+/** Puts new words on a strip. They land too wide or too narrow and spring to fit. */
+function set(b, line) {
+  const words = halve(line);
+  b.spoken.textContent = b.line = line;
+  b.parts.forEach((part, i) => {
+    const text = words[i] ?? '';
+    if (text === part.text) return;
+    if (part.text && !calm) part.wobble.at = text.length > part.text.length ? 34 : -34;
+    part.text = part.word.textContent = text;
+  });
+  b.done = false;
+}
+function write(lines = sentence()) {
+  band.price.go = $('.price .go').offsetWidth + 22;
+  for (const b of bands) set(b, lines[b.id]);
+  wake();
+}
+
+function open(b) {
+  if (opened) {
+    opened.element.classList.remove('open');
+    opened.say.setAttribute('aria-expanded', 'false');
+    opened.pick.inert = true;
+  }
+  opened = b === opened ? null : b;
+  if (opened) {
+    opened.element.classList.add('open');
+    opened.say.setAttribute('aria-expanded', 'true');
+    opened.pick.inert = false;
+    for (const picture of $$('img', opened.pick)) picture.loading = 'eager';
+  }
+  aim();
+}
+for (const b of bands) {
+  if (!b.pick) continue;
+  b.pick.inert = true;
+  b.say.addEventListener('click', () => {
+    stopShow();
+    open(b);
+  });
+}
+pad.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !opened) return;
+  opened.say.focus();
+  open(opened);
+});
+
+// ---- the choices ----
+
+const press = (list, chosen) => [...list.children].forEach((button) => button.hasAttribute('aria-pressed') && button.setAttribute('aria-pressed', String(button === chosen)));
+function choices(name, items, make, choose) {
+  const list = $(`[data-list=${name}]`);
+  items.forEach((item, i) => {
+    const button = make(item);
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(i === 0));
+    button.addEventListener('click', () => {
+      press(list, button);
+      choose(item);
+      write();
+      fill();
+    });
+    list.append(button);
+  });
+}
+function card({ photo, label }) {
+  const button = node('button', 'look');
+  button.append(Object.assign(new Image(), { src: photo, alt: '', loading: 'lazy' }), node('span', '', label));
+  return button;
+}
+
+choices('party', PARTIES, ({ label }) => node('button', 'chip', label), (party) => (trip.party = party));
+choices('plans', PLANS, card, (plan) => {
+  trip.plan = plan;
+  const scene = $('[data-scene]');
+  scene.src = plan.large;
+  scene.parentElement.style.setProperty('--at', plan.at);
+});
+band.what.element.style.setProperty('--at', PLANS[0].at);
+
+for (const { id, name, photos } of rooms) {
+  const button = card({ photo: photos.flat()[0].small, label: name });
+  button.type = 'button';
+  button.addEventListener('click', () => {
+    $('#house').scrollIntoView({ behavior: calm ? 'instant' : 'smooth' });
+    $(`#house .plan [data-room="${id}"]`).click();
+  });
+  $('[data-list=rooms]').append(button);
+}
+
+loadMenu().then(
+  (menu) => {
+    const list = $('[data-list=menu]');
+    // Dinner first: the barbecue and the mains, with breakfast at the end.
+    for (const { group, dishes } of [...menu.slice(2), ...menu.slice(0, 2)]) {
+      const section = node('section');
+      section.append(node('h3', '', group));
+      for (const { dish, kind } of dishes) {
+        const button = node('button', 'dish');
+        const mark = node('i', `mark ${kind}`);
+        mark.setAttribute('role', 'img');
+        mark.setAttribute('aria-label', NAMES[kind]);
+        button.append(mark, dish);
+        button.type = 'button';
+        button.setAttribute('aria-pressed', String(dish === trip.dish));
+        button.addEventListener('click', () => {
+          for (const other of $$('.dish', list)) other.setAttribute('aria-pressed', String(other === button));
+          trip.dish = dish;
+          write();
+          fill();
+        });
+        section.append(button);
+      }
+      list.append(section);
+    }
+  },
+  (error) => console.error('The menu could not be read', error),
+);
+
+// ---- dates, people and price come from the shared calendar ----
+
+const calendar = $('#calendar');
+const booking = mountBooking(calendar, snapshot);
+calendar.addEventListener('stay', ({ detail }) => {
+  stay = detail;
+  if (document.activeElement !== name) name.value = detail.name;
+  refresh();
+});
+stay = booking.stay();
+
+const people = { adults: $('[data-count=adults]'), kids: $('[data-count=kids]') };
+for (const button of $$('.step button')) {
+  button.addEventListener('click', () => {
+    const next = { adults: stay.adults, kids: stay.kids };
+    next[button.dataset.of] += Number(button.dataset.add);
+    booking.setParty(next.adults, next.kids);
+  });
+}
+const weeks = booking.weekends(8).map((weekend) => {
+  const item = node(weekend.free ? 'button' : 'p', 'week');
+  const { total } = quote(weekend.checkIn, weekend.checkOut);
+  item.append(node('b', '', weekend.label), node('span', '', weekend.free ? `Fri to Sun, ${rupees(total)}` : 'Booked'));
+  if (weekend.free) {
+    item.type = 'button';
+    item.addEventListener('click', () => booking.setStay(weekend.checkIn, weekend.checkOut));
+  }
+  $('[data-list=weeks]').append(item);
+  return { ...weekend, item };
+});
+$('[data-longer]').addEventListener('click', () => booking.setStay(stay.checkIn, addDays(stay.checkOut, 1)));
+
+// People made of cut paper: four grown-ups in turn, and kids.
+const SHAPES = [
+  '<circle cx="20" cy="13" r="8.5"/><path d="M9 25q11-5 22 0l3 28h-5l-2 47H13l-2-47H6z"/>',
+  '<circle cx="20" cy="14" r="8"/><path d="M13 7q7-8 15 1l2 14-5-6zM11 26q9-4 18 0l2 20 7 54H2l7-54z"/>',
+  '<circle cx="20" cy="13" r="8.5"/><path d="M8 25q12-5 24 0l2 26h-4l1 14H9l1-14H6zM9 63h22l3 27H6zM12 90h6v10h-6zM22 90h6v10h-6z"/>',
+  '<path d="M8 10h24v3H8zM13 2h14v9H13z"/><circle cx="20" cy="15" r="7.5"/><path d="M9 26q11-5 22 0l4 24-5 2 1 48H21l-1-34-1 34H9l1-48-5-2z"/>',
+];
+const INKS = ['#16120e', '#c3122f', '#0a6b53', '#2447c9', '#8a2f8f', '#b34a00'];
+function crowd(adults, kids) {
+  const box = $('.crowd');
+  const want = [...Array.from({ length: adults }, (_, i) => ['adult', i]), ...Array.from({ length: kids }, (_, i) => ['kid', i])];
+  const before = new Map([...box.children].map((child) => [child.dataset.key, child]));
+  box.replaceChildren(...want.map(([kind, i]) => {
+    const key = `${kind}${i}`;
+    if (before.has(key)) return before.get(key);
+    const holder = document.createElement('template');
+    holder.innerHTML = `<svg data-key="${key}" class="${kind} new" viewBox="0 0 40 100" fill="${INKS[(i * 5 + (kind === 'kid' ? 3 : 0)) % 6]}">${SHAPES[(i * 3 + (kind === 'kid' ? 1 : 0)) % 4]}</svg>`;
+    return holder.content.firstChild;
+  }));
+}
+
+function refresh() {
+  people.adults.textContent = stay.adults;
+  people.kids.textContent = stay.kids;
+  const full = stay.guests >= villa.maxGuests;
+  for (const button of $$('.step button')) {
+    const least = button.dataset.of === 'adults' ? 1 : 0;
+    button.disabled = button.dataset.add === '1' ? full : stay[button.dataset.of] <= least;
+  }
+  for (const { item, free, checkIn, checkOut } of weeks) if (free) item.setAttribute('aria-pressed', String(checkIn === stay.checkIn && checkOut === stay.checkOut));
+  $('[data-longer]').hidden = !stay.checkOut || !booking.canStay(stay.checkIn, addDays(stay.checkOut, 1));
+  crowd(stay.adults, stay.kids);
+  write();
+  fill();
+}
+
+// ---- the ticket ----
+
+const name = $('#name');
+const stub = $('.stub');
+const note = $('.t-name p');
+const day = (iso) => {
+  const parts = [node('span', '', `${dayOf(iso)} ${monthOf(iso)} ${iso.slice(0, 4)}`), node('small', '', DAYS[weekday(iso)])];
+  return parts;
+};
+function wishes() {
+  const plan = trip.plan.label;
+  const dish = inSentence(trip.dish);
+  return `${trip.party.trip}. We’d love ${plan[0].toLowerCase()}${plan.slice(1)}, and ${dish} for our first dinner`;
+}
+function fill() {
+  const at = (key) => $(`[data-t=${key}]`);
+  const who = trip.party.say(stay.guests).replace(/^We’re (a )?/, '');
+  at('who').replaceChildren(who[0].toUpperCase() + who.slice(1), node('small', '', stay.kids ? `${plural(stay.adults, 'adult')}, ${plural(stay.kids, 'kid')} under 10` : plural(stay.adults, 'adult')));
+  at('for').textContent = trip.plan.label;
+  at('eat').textContent = trip.dish;
+  if (stay.checkOut) {
+    const { total, nights } = quote(stay.checkIn, stay.checkOut);
+    at('in').replaceChildren(...day(stay.checkIn));
+    at('out').replaceChildren(...day(stay.checkOut));
+    at('fare').replaceChildren(rupees(total), node('small', '', `${plural(nights, 'night')}, ${rupees(total / stay.guests)} each`));
+  } else {
+    for (const key of ['in', 'out']) at(key).textContent = 'Pick a day';
+    at('fare').textContent = 'Pick dates';
+  }
+  booking.setTrip(wishes());
+  const text = enquiry({ ...stay, name: name.value.trim(), trip: wishes() });
+  stub.href = whatsAppLink(text, villa.whatsapp);
+  $('#message').textContent = text;
+  stub.classList.remove('gone');
+}
+name.value = stay.name;
+name.addEventListener('input', () => {
+  note.textContent = '';
+  booking.setName(name.value);
+});
+name.addEventListener('keydown', (event) => event.key === 'Enter' && stub.click());
+stub.addEventListener('click', (event) => {
+  if (!stay.checkOut) {
+    event.preventDefault();
+    booking.open();
+  } else if (!name.value.trim()) {
+    event.preventDefault();
+    note.textContent = 'Add your name, so we know who to reply to.';
+    name.focus();
+  } else stub.classList.add('gone');
+});
+$('[data-peek]').addEventListener('click', ({ currentTarget }) => {
+  const message = $('#message');
+  message.hidden = !message.hidden;
+  currentTarget.setAttribute('aria-expanded', String(!message.hidden));
+});
+
+// Fine engraved lines, like the ones that make tickets hard to copy.
+const petal = Array.from({ length: 901 }, (_, i) => {
+  const a = (i / 900) * Math.PI * 2 * 7;
+  const r = 62 + 30 * Math.cos((a * 12) / 7);
+  return `${i ? 'L' : 'M'}${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`;
+}).join('');
+$('.rosette path').setAttribute('d', petal);
+
+// It feeds out of the slot in little jerks, as fast as you scroll.
+const ticket = $('.ticket');
+if (!calm) {
+  const feed = () => {
+    const { top } = $('.out').getBoundingClientRect();
+    const shown = clamp(0, (innerHeight * 0.86 - top) / (ticket.offsetHeight * 0.9), 1);
+    ticket.style.transform = `translateY(${-100 * (1 - Math.ceil(shown * 26) / 26)}%)`;
+  };
+  addEventListener('scroll', feed, { passive: true });
+  addEventListener('resize', feed);
+  feed();
+}
+$('[data-print]').addEventListener('click', (event) => {
+  event.preventDefault();
+  if (!stay.checkOut) return open(band.when);
+  $('#ticket').scrollIntoView({ behavior: calm ? 'instant' : 'smooth' });
+});
+
+// ---- the rest of the page ----
+
+mountTour($('.tour'));
+
+function headline(title) {
+  const line = $('span', title);
+  const width = title.clientWidth;
+  const { size, stretch } = fit(line.textContent, width, clamp(40, innerWidth * 0.085, 132));
+  title.style.fontSize = `${size}px`;
+  line.style.fontStretch = `${stretch}%`;
+}
+const stretchAll = () => $$('.fit').forEach(headline);
+// The sentence and the ticket have their own buttons, so the bar on phones waits until they have passed.
+const passing = new Set();
+const watch = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) isIntersecting ? passing.add(target) : passing.delete(target);
+  document.body.classList.toggle('at-pad', passing.size > 0);
+}, { threshold: 0.3 });
+watch.observe(pad);
+watch.observe($('.out'));
+$('.brand').addEventListener('click', (event) => {
+  event.preventDefault();
+  scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
+});
+
+// ---- begin ----
+
+// A couple of other people's weekends flick past before yours, to show that every word can change.
+let show = [];
+function stopShow() {
+  show.forEach(clearTimeout);
+  if (show.length) write();
+  show = [];
+}
+await Promise.race([document.fonts.load('900 100px Anybody', 'We’re 12 ₹'), new Promise((resume) => setTimeout(resume, 1500))]);
+document.fonts.ready.then(() => {
+  known.clear();
+  stretchAll();
+  for (const b of bands) b.done = false;
+  wake();
+});
+refresh();
+aim(true);
+stretchAll();
+pad.classList.add('ready');
+new ResizeObserver(() => {
+  if (pad.clientWidth === room.w && pad.clientHeight === room.h) return;
+  for (const b of bands) b.done = false;
+  aim(true);
+  stretchAll();
+}).observe(pad);
+
+if (!calm && !booking.returning) {
+  const yours = sentence();
+  const others = [
+    { who: 'We’re 8 cousins', what: 'for karaoke in the loft', food: 'and beef coconut fry' },
+    { who: 'We’re a family of 15', what: 'for doing nothing', food: 'and appam with stew' },
+    yours,
+  ];
+  others.forEach((lines, k) => {
+    ['who', 'what', 'food'].forEach((id, i) => {
+      show.push(setTimeout(() => {
+        set(band[id], lines[id]);
+        wake();
+      }, k === 2 ? 2500 + i * 110 : k * 1150 + 350 + i * 110));
+    });
+  });
+  show.push(setTimeout(() => (show = []), 3000));
+}
+</script>
+</body>
+</html>

@@ -258,6 +258,15 @@ export function mountBooking(slot, { busy, readOn }) {
   /** For pages that only ask how many people are coming. */
   const setGuests = (total) => setParty(total - Math.min(stay.kids, total - 1), Math.min(stay.kids, total - 1));
 
+  /** For pages with their own field for the name. */
+  function setName(name) {
+    stay.name = name.trim();
+    part.name.value = name;
+    part['name-note'].textContent = '';
+    drawPlan();
+    keep();
+  }
+
   /** For pages that ask what kind of trip it is. The words join the WhatsApp message. */
   function setTrip(trip) {
     stay.trip = trip;
@@ -416,5 +425,17 @@ export function mountBooking(slot, { busy, readOn }) {
     });
   }
 
-  return { open, setGuests, setStay, setTrip, weekends: weekendsAhead, guests: guests() };
+  return {
+    open,
+    setGuests,
+    setParty,
+    setStay,
+    setTrip,
+    setName,
+    canStay: calendar.canStay,
+    weekends: weekendsAhead,
+    guests: guests(),
+    stay: () => ({ ...stay, guests: guests() }),
+    returning: Boolean(saved.checkIn),
+  };
 }
