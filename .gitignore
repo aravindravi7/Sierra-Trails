@@ -4,3 +4,7 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+model/out/
+model/work/
+model/venv/
+__pycache__/

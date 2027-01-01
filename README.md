@@ -54,7 +54,7 @@ The site picks up a change within a few minutes. If the sheet can't be read, gue
 
 ## The toy villa
 
-The pictures named `media/kit-*` are renders of a 3D model of the villa, made in Blender from the photographs and the room plan. The model is a drawing, not a survey: sizes and furniture are approximate.
+The pictures named `media/kit-*` are renders of a 3D model of the villa, built from the photographs and the room plan. Its source, how to render it again and what is guesswork are in [`model/`](model/README.md).
 
 ## The 3D hills
 

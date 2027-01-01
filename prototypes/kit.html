@@ -58,10 +58,10 @@ a { color: inherit; text-underline-offset: 4px }
 .dark .toy .day { opacity: 0; transition: opacity .7s }
 
 .box { position: absolute; z-index: 2; left: var(--edge); top: clamp(16px, 3.500svh, 34px); width: min(47vw, 720px); transition: opacity .3s, translate .5s }
-.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-bottom: clamp(8px, 4svh, 52px); font-weight: 800; font-size: 21px; text-decoration: none }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-bottom: clamp(6px, 3svh, 48px); font-weight: 800; font-size: 21px; text-decoration: none }
 .brand img { width: 50px; filter: brightness(0) }
 .dark .brand img { filter: none }
-.box h1 { font-size: clamp(40px, min(5.400vw, 10.200svh), 104px) }
+.box h1 { font-size: clamp(40px, min(5.400vw, 9.600svh), 104px) }
 .box p { max-width: 20em; margin: clamp(12px, 2.400svh, 24px) 0 clamp(14px, 2.800svh, 28px); font-size: clamp(17px, 1.45vw, 21px); line-height: 1.38 }
 
 .contains { position: absolute; z-index: 2; left: var(--edge); right: var(--edge); bottom: clamp(14px, 3svh, 30px); display: flex; border: 4px solid currentColor; border-radius: 18px; background: var(--gold); transition: opacity .3s, translate .5s, background-color .7s; overflow: hidden }
@@ -582,7 +582,7 @@ const SPOTS = {
 const lit = {};
 const wide = (file) => Number(file.match(/-(\d+)\.webp$/)[1]);
 
-// From the roof down, as the model comes apart.
+// From the roof down, as the model comes apart. Each lit room is a picture of its own: media/kit-stack-*.webp.
 for (const { id, name } of ['loft', 'living', 'bed1', 'bed2', 'bunk', 'sunken', 'bed3', 'bed4', 'pool'].map((id) => rooms.find((room) => room.id === id))) {
   lit[id] = Object.assign(new Image(), { className: 'lit', src: `media/kit-stack-${id}.webp`, alt: '', loading: 'lazy' });
   stack.append(lit[id]);
