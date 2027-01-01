@@ -127,8 +127,10 @@ a { color: inherit; text-underline-offset: 4px }
 /* ---- people ---- */
 .people { background: var(--sky); overflow: hidden }
 .people .in { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 20px clamp(16px, 3vw, 50px); align-items: center }
-.garden { margin-right: calc(var(--edge) * -.6) }
+.garden { position: relative; margin-right: calc(var(--edge) * -.6) }
 .garden img { width: 100% }
+.pop { position: absolute; width: clamp(34px, 4vw, 58px); aspect-ratio: 1; translate: -50% -50%; border: 5px solid #fff; border-radius: 50%; box-shadow: 0 0 0 3px var(--ink); pointer-events: none; animation: pop 1s var(--wait, 0s) cubic-bezier(.2, .9, .3, 1) both }
+@keyframes pop { 0% { scale: 0; opacity: 0 } 35% { scale: 1.15; opacity: 1 } 65% { scale: 1; opacity: 1 } 100% { scale: 1.5; opacity: 0 } }
 .many { display: flex; align-items: baseline; gap: 14px; margin-top: 26px }
 .many output { font: 400 clamp(76px, 10vw, 156px)/.86 Dela, sans-serif }
 .many span { font-weight: 700; font-size: 21px }
@@ -162,6 +164,7 @@ a { color: inherit; text-underline-offset: 4px }
 .how .pic b { position: absolute; z-index: 1; left: 12px; top: 12px; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: #fff; font: 400 32px/1 Dela, sans-serif }
 .how .pic img { position: absolute; max-width: none; height: auto }
 .how .pic .fill { inset: 0; width: 100%; height: 100%; object-fit: cover }
+.how .pic .whole { left: 12%; top: 4%; width: 84%; height: 94%; object-fit: contain }
 .how h3 { font: 400 23px/1.1 Dela, sans-serif }
 .how .words { padding: 16px 20px 20px }
 .how .words p { margin-top: 8px; font-size: 17px; line-height: 1.38 }
@@ -205,6 +208,7 @@ footer h2 { font-size: 22px; margin-bottom: 8px }
 footer li a { display: inline-block; padding: 6px 0 }
 footer .end { margin-top: 30px; font-size: 16px; color: #cfcbf5 }
 
+.bk-bar { background: var(--bk-paper) }
 @media (max-width: 1080px) {
   .contains ul { grid-template-columns: repeat(6, minmax(0, 1fr)) }
   .contains li { flex-direction: column; align-items: start; justify-content: center; gap: 2px; padding: 9px 12px }
@@ -337,7 +341,7 @@ footer .end { margin-top: 30px; font-size: 16px; color: #cfcbf5 }
   <h2 id="t-how">How it goes together</h2>
   <ol>
     <li><div class="pic" style="--c: #bfe9ef"><b>1</b><div class="park">P</div></div><div class="words"><h3>Park where the tar ends</h3><p>A supervised spot with room for cars, vans and even a bus. We send the exact place once you book.</p></div></li>
-    <li><div class="pic" style="--c: #ffe08a"><b>2</b><img src="media/kit-jeep.webp" width="700" height="500" loading="lazy" alt="A white toy Pajero" style="width: 88%; left: 8%; bottom: 6%"></div><div class="words"><h3>Hop in the Pajero</h3><p>The last kilometre is a proper off-road track, and half the fun of arriving. We drop you back when you leave.</p></div></li>
+    <li><div class="pic" style="--c: #ffe08a"><b>2</b><img class="whole" src="media/kit-jeep.webp" width="700" height="544" loading="lazy" alt="A white toy Pajero with luggage on the roof"></div><div class="words"><h3>Hop in the Pajero</h3><p>The last kilometre is a proper off-road track, and half the fun of arriving. We drop you back when you leave.</p></div></li>
     <li><div class="pic" style="--c: #ffc9b8"><b>3</b><img class="fill" src="media/kit-step-house.webp" width="720" height="560" loading="lazy" alt="The balconies and deck of the toy villa"></div><div class="words"><h3>Drop your bags</h3><p>Check in is from 2 pm to 8 pm. Rooms are made up for all of you, in beds and on mattresses.</p></div></li>
     <li><div class="pic" style="--c: #b8e6a0"><b>4</b><img class="fill" src="media/kit-step-pool.webp" width="720" height="560" loading="lazy" alt="The toy pool with its deck and loungers"></div><div class="words"><h3>Jump in</h3><p>That’s it. Check out is by 11 am, but nobody will mind if you talk about staying longer.</p></div></li>
   </ol>
@@ -437,22 +441,44 @@ slide.addEventListener('input', () => booking.setGuests(Number(slide.value)));
 
 // The people pictures: media/kit-people-*.webp, one for every size of group.
 const garden = $('.garden');
+// Where each person joins the picture, in order, as shares of its width and height.
+const ARRIVALS = [
+  [0.261, 0.441], [0.28, 0.43], [0.566, 0.561], [0.606, 0.409], [0.56, 0.584], [0.362, 0.469], [0.694, 0.466], [0.716, 0.446],
+  [0.612, 0.546], [0.537, 0.624], [0.304, 0.486], [0.777, 0.42], [0.601, 0.315], [0.658, 0.529], [0.676, 0.373], [0.429, 0.423],
+];
 let crowd = 12;
+/** Rings the people who have just joined, so nobody is missed among the trees. */
+function welcome(from, to) {
+  if (calm) return;
+  for (let i = from; i < to; i++) {
+    const ring = node('i', 'pop');
+    ring.style.cssText = `left: ${ARRIVALS[i][0] * 100}%; top: ${ARRIVALS[i][1] * 100}%; --wait: ${(i - from) * 0.07}s`;
+    ring.addEventListener('animationend', () => ring.remove());
+    garden.append(ring);
+  }
+}
 async function gather(people) {
   if (people === crowd) return;
+  const before = crowd;
   crowd = people;
   const next = new Image();
   next.src = `media/kit-people-${two(people)}.webp`;
   next.alt = $('img', garden).alt;
   await next.decode().catch(() => {});
   if (crowd !== people) return;
-  garden.replaceChildren(next);
+  $('img', garden).replaceWith(next);
+  welcome(before, people);
   const ready = (n) => n >= 1 && n <= 16 && (new Image().src = `media/kit-people-${two(n)}.webp`);
   ready(people - 1);
   ready(people + 1);
 }
 price(booking.guests);
 gather(booking.guests);
+new IntersectionObserver(([entry], watch) => {
+  if (!entry.isIntersecting) return;
+  watch.disconnect();
+  welcome(0, crowd);
+}, { threshold: 0.6 }).observe(garden);
 
 // ---- day and night ----
 
