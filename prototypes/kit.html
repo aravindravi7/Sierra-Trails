@@ -49,7 +49,9 @@ a { color: inherit; text-underline-offset: 4px }
 .show { position: relative; height: 520vh; background: var(--gold) }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--gold); transition: background-color .7s }
 .stage.dark { background: var(--ink); color: #fff }
-.toy { position: absolute; width: var(--size, min(76vw, 114svh)); aspect-ratio: 1; left: 66%; top: 51%; translate: -50% -50%; transition: left .8s cubic-bezier(.3, 0, .2, 1), top .8s cubic-bezier(.3, 0, .2, 1) }
+.toy { position: absolute; width: var(--size, min(76vw, 114svh)); aspect-ratio: 1; left: 67.5%; top: 51%; translate: -50% -50%; transition: top .8s cubic-bezier(.3, 0, .2, 1), scale .8s cubic-bezier(.3, 0, .2, 1) }
+/* Taken apart it is taller, so it steps back to keep the roof in view. */
+.toy.apart { scale: .87 }
 .toy > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none }
 .toy .night { opacity: 0; transition: opacity .7s }
 .dark .toy .night { opacity: 1 }
@@ -59,7 +61,7 @@ a { color: inherit; text-underline-offset: 4px }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-bottom: clamp(8px, 4svh, 52px); font-weight: 800; font-size: 21px; text-decoration: none }
 .brand img { width: 50px; filter: brightness(0) }
 .dark .brand img { filter: none }
-.box h1 { font-size: clamp(40px, min(5.700vw, 10.500svh), 108px) }
+.box h1 { font-size: clamp(40px, min(5.400vw, 10.200svh), 104px) }
 .box p { max-width: 20em; margin: clamp(12px, 2.400svh, 24px) 0 clamp(14px, 2.800svh, 28px); font-size: clamp(17px, 1.45vw, 21px); line-height: 1.38 }
 
 .contains { position: absolute; z-index: 2; left: var(--edge); right: var(--edge); bottom: clamp(14px, 3svh, 30px); display: flex; border: 4px solid currentColor; border-radius: 18px; background: var(--gold); transition: opacity .3s, translate .5s, background-color .7s; overflow: hidden }
@@ -91,16 +93,17 @@ a { color: inherit; text-underline-offset: 4px }
 .steps p + p { margin-top: 10px; font-weight: 700 }
 
 /* ---- light a room, see the real one ---- */
-.rooms { background: var(--ink); color: #fff }
-.pair { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 3.500vw, 60px); margin-top: clamp(22px, 3vw, 44px); align-items: start }
-.stack { position: relative; aspect-ratio: 1; max-width: 660px; margin-inline: auto }
+.rooms { padding-block: clamp(44px, 5vw, 72px); background: var(--ink); color: #fff }
+.rooms h2 { font-size: clamp(32px, 3.900vw, 60px) }
+.pair { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 3.500vw, 60px); margin-top: clamp(18px, 2.200vw, 34px); align-items: start }
+.stack { position: relative; aspect-ratio: 900 / 1113; max-width: min(600px, 66vh); margin-inline: auto; cursor: pointer }
 .stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
 .stack .lit { opacity: 0; transition: opacity .3s }
 .stack .lit.on { opacity: 1 }
 .stack .lit.hint { opacity: .45 }
-.spot { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; padding: 0; border: 0; border-radius: 50%; background: none }
-.spot::before { content: ''; position: absolute; inset: 13px; border-radius: 50%; background: #fff; border: 4px solid var(--ink); box-shadow: 0 0 0 2px #fff }
-.spot:hover::before, .spot.on::before { inset: 9px; background: var(--gold) }
+.spot { position: absolute; width: 20px; height: 20px; translate: -50% -50%; border-radius: 50%; background: #fff; border: 4px solid var(--ink); box-shadow: 0 0 0 2px #fff; pointer-events: none; transition: scale .2s, background-color .2s }
+.spot.hint { scale: 1.4 }
+.spot.on { scale: 1.5; background: var(--gold) }
 .names { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px }
 .names button { min-height: 46px; padding: 6px 17px; border: 3px solid #6c65bd; border-radius: 23px; background: none; font-weight: 700; font-size: 17px }
 .names button:hover { border-color: #fff }
@@ -156,7 +159,7 @@ a { color: inherit; text-underline-offset: 4px }
 .how ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: clamp(26px, 3.500vw, 54px) }
 .how li { display: grid; grid-template-rows: auto 1fr; border: 4px solid var(--ink); border-radius: 22px; overflow: hidden; background: #fff }
 .how .pic { position: relative; height: clamp(190px, 19vw, 280px); overflow: hidden; background: var(--c) }
-.how .pic b { position: absolute; z-index: 1; left: 14px; top: 8px; font: 400 64px/1 Dela, sans-serif }
+.how .pic b { position: absolute; z-index: 1; left: 12px; top: 12px; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: #fff; font: 400 32px/1 Dela, sans-serif }
 .how .pic img { position: absolute; max-width: none; height: auto }
 .how .pic .fill { inset: 0; width: 100%; height: 100%; object-fit: cover }
 .how h3 { font: 400 23px/1.1 Dela, sans-serif }
@@ -236,7 +239,7 @@ footer .end { margin-top: 30px; font-size: 16px; color: #cfcbf5 }
   .steps h2 { font-size: 30px }
   .steps p { margin-top: 6px; font-size: 16px; line-height: 1.36 }
   .steps p + p { margin-top: 5px }
-  .show .toy.apart { top: 40% }
+  .show .toy.apart { top: 43%; scale: 1 }
   .pair { grid-template-columns: minmax(0, 1fr) }
   .stack { margin-inline: -6px }
   .people .in { grid-template-columns: minmax(0, 1fr) }
@@ -298,7 +301,7 @@ footer .end { margin-top: 30px; font-size: 16px; color: #cfcbf5 }
   <h2 id="t-rooms">Light up a room, see the real one</h2>
   <div class="pair">
     <div>
-      <div class="stack"><img src="media/kit-stack-dim.webp" width="1200" height="1200" loading="lazy" alt="The toy villa taken apart, floor above floor"></div>
+      <div class="stack"><img src="media/kit-stack-dim.webp" width="900" height="1113" loading="lazy" alt="The toy villa taken apart, floor above floor"></div>
       <div class="names" role="group" aria-label="Rooms"></div>
     </div>
     <div class="real">
@@ -319,7 +322,7 @@ footer .end { margin-top: 30px; font-size: 16px; color: #cfcbf5 }
       <p class="each"><b data-each>₹2,999</b> each a night at the weekend, <span data-week>₹2,749</span> on other nights. The villa costs the same however many you are.</p>
       <a class="btn" href="#book" data-book><span>Check dates for <span data-many>12</span></span></a>
     </div>
-    <div class="garden"><img src="media/kit-people-12.webp" width="1000" height="1000" loading="lazy" alt="Toy people around the pool, balconies and campfire of the toy villa"></div>
+    <div class="garden"><img src="media/kit-people-12.webp" width="1100" height="871" loading="lazy" alt="Toy people around the pool, balconies and campfire of the toy villa"></div>
   </div>
 </section>
 
@@ -481,11 +484,11 @@ const canvas = $('canvas', toy);
 const brush = canvas.getContext('2d');
 const frames = [];
 const steps = $$('.steps li');
-let drawn = -1;
+let drawn = -1; // the still picture shows until the first scroll, because it is sharper
 let wanted = 0;
 
 function frame(i) {
-  frames[i] ??= Object.assign(new Image(), { src: `media/${set.name}-${two(i + 1)}.webp`, onload: () => i === Math.round(wanted) && paint(), decoding: 'async' });
+  frames[i] ??= Object.assign(new Image(), { src: `media/${set.name}-${two(i + 1)}.webp`, onload: () => drawn >= 0 && i === Math.round(wanted) && paint(), decoding: 'async' });
   return frames[i];
 }
 function paint() {
@@ -546,7 +549,10 @@ const names = $('.names');
 const shots = $('.shots');
 const [back, next] = $$('.turn button');
 // Where each room sits in the picture of the open model, as shares of its width and height.
-const SPOTS = {};
+const SPOTS = {
+  loft: [0.605, 0.338], living: [0.608, 0.492], bed1: [0.711, 0.476], bed2: [0.52, 0.538], bunk: [0.482, 0.486],
+  sunken: [0.597, 0.653], bed3: [0.501, 0.675], bed4: [0.699, 0.62], pool: [0.278, 0.693],
+};
 const lit = {};
 const wide = (file) => Number(file.match(/-(\d+)\.webp$/)[1]);
 
@@ -557,13 +563,21 @@ for (const { id, name } of ['loft', 'living', 'bed1', 'bed2', 'bunk', 'sunken', 
   const button = Object.assign(node('button', '', name), { type: 'button' });
   button.dataset.room = id;
   names.append(button);
-  if (SPOTS[id]) {
-    const spot = Object.assign(node('button', 'spot'), { type: 'button', tabIndex: -1 });
-    spot.setAttribute('aria-hidden', 'true');
-    spot.dataset.room = id;
-    Object.assign(spot.style, { left: `${SPOTS[id][0] * 100}%`, top: `${SPOTS[id][1] * 100}%` });
-    stack.append(spot);
-  }
+}
+for (const [id, [x, y]] of Object.entries(SPOTS)) {
+  const spot = node('i', 'spot');
+  spot.dataset.room = id;
+  Object.assign(spot.style, { left: `${x * 100}%`, top: `${y * 100}%` });
+  stack.append(spot);
+}
+/** The room someone is pointing at: a name, or the nearest spot on the model. */
+function pointedAt(event) {
+  const named = event.target.closest('.names [data-room]');
+  if (named || !event.target.closest('.stack')) return named?.dataset.room;
+  const box = stack.getBoundingClientRect();
+  const away = ([x, y]) => Math.hypot(event.clientX - box.left - x * box.width, event.clientY - box.top - y * box.height);
+  const [id, spot] = Object.entries(SPOTS).sort((a, b) => away(a[1]) - away(b[1]))[0];
+  return away(spot) < box.width * 0.17 ? id : undefined;
 }
 function turnable() {
   const end = shots.scrollWidth - shots.clientWidth;
@@ -573,7 +587,7 @@ function turnable() {
 function enter(id) {
   const room = rooms.find((r) => r.id === id);
   for (const [other, picture] of Object.entries(lit)) picture.classList.toggle('on', other === id);
-  for (const button of $$('[data-room]', stack.parentElement)) {
+  for (const button of $$('[data-room]', chooser)) {
     if (button.matches('.spot')) button.classList.toggle('on', button.dataset.room === id);
     else button.setAttribute('aria-pressed', String(button.dataset.room === id));
   }
@@ -592,14 +606,17 @@ function enter(id) {
   $('.real .has').textContent = room.has ?? '';
   requestAnimationFrame(turnable);
 }
-stack.parentElement.addEventListener('click', (event) => {
-  const id = event.target.closest('[data-room]')?.dataset.room;
+const chooser = stack.parentElement;
+chooser.addEventListener('click', (event) => {
+  const id = pointedAt(event);
   if (id) enter(id);
 });
-stack.parentElement.addEventListener('pointerover', (event) => {
-  const id = event.pointerType === 'mouse' ? event.target.closest('[data-room]')?.dataset.room : undefined;
+const hint = (id) => {
   for (const [other, picture] of Object.entries(lit)) picture.classList.toggle('hint', other === id);
-});
+  for (const spot of $$('.spot', stack)) spot.classList.toggle('hint', spot.dataset.room === id);
+};
+chooser.addEventListener('pointermove', (event) => event.pointerType === 'mouse' && hint(pointedAt(event)));
+chooser.addEventListener('pointerleave', () => hint());
 const turn = (way) => shots.scrollBy({ left: way * shots.clientWidth, behavior: calm ? 'instant' : 'smooth' });
 back.addEventListener('click', () => turn(-1));
 next.addEventListener('click', () => turn(1));
