@@ -1,0 +1,45 @@
+// The pieces of the weekend kit, made by model/pack.py. Places and sizes are in pixels of the drone photo, 8064 × 4536.
+// Where the camera could see a piece it is cut from the photo itself. What the photo can't show comes from the 3D model,
+// which was measured from 80 drone photos.
+export const pictures = {
+  plate: { x: 4076, y: 300, w: 3136, h: 2700, small: 'media/kit-plate-s.webp', large: 'media/kit-plate-l.webp' },
+  groundOpen: { x: 4864, y: 1556, w: 2114, h: 1444, small: 'media/kit-groundOpen-s.webp', large: 'media/kit-groundOpen-l.webp' },
+  groundShut: { x: 4876, y: 1556, w: 2108, h: 1444, small: 'media/kit-groundShut-s.webp', large: 'media/kit-groundShut-l.webp' },
+  firstOpen: { x: 4416, y: 954, w: 2636, h: 1596, small: 'media/kit-firstOpen-s.webp', large: 'media/kit-firstOpen-l.webp' },
+  firstShut: { x: 4302, y: 956, w: 2754, h: 1612, small: 'media/kit-firstShut-s.webp', large: 'media/kit-firstShut-l.webp' },
+  canopy: { x: 5900, y: 2094, w: 782, h: 630, small: 'media/kit-canopy-s.webp', large: 'media/kit-canopy-l.webp' },
+  loftOpen: { x: 4094, y: 460, w: 2990, h: 2042, small: 'media/kit-loftOpen-s.webp', large: 'media/kit-loftOpen-l.webp' },
+  loftShut: { x: 4092, y: 1038, w: 2832, h: 1466, small: 'media/kit-loftShut-s.webp', large: 'media/kit-loftShut-l.webp' },
+  roof: { x: 4324, y: 318, w: 2866, h: 1984, small: 'media/kit-roof-s.webp', large: 'media/kit-roof-l.webp' },
+  trees: { x: 4214, y: 1448, w: 2998, h: 1552, small: 'media/kit-trees-s.webp', large: 'media/kit-trees-l.webp' },
+  night: { x: 0, y: 0, w: 8064, h: 4536, small: 'media/kit-night-s.webp', large: 'media/kit-night-l.webp' },
+  "lit-loft": { x: 4096, y: 450, w: 2990, h: 1974, small: 'media/kit-lit-loft-s.webp', large: 'media/kit-lit-loft-l.webp' },
+  "lit-living": { x: 4446, y: 972, w: 2600, h: 1538, small: 'media/kit-lit-living-s.webp', large: 'media/kit-lit-living-l.webp' },
+  "lit-bed1": { x: 4450, y: 972, w: 2604, h: 1280, small: 'media/kit-lit-bed1-s.webp', large: 'media/kit-lit-bed1-l.webp' },
+  "lit-bed2": { x: 4448, y: 976, w: 2586, h: 1552, small: 'media/kit-lit-bed2-s.webp', large: 'media/kit-lit-bed2-l.webp' },
+  "lit-bunk": { x: 4444, y: 978, w: 2454, h: 1126, small: 'media/kit-lit-bunk-s.webp', large: 'media/kit-lit-bunk-l.webp' },
+  "lit-court": { x: 3900, y: 780, w: 3032, h: 2126, small: 'media/kit-lit-court-s.webp', large: 'media/kit-lit-court-l.webp' },
+  "lit-bed3": { x: 4894, y: 1576, w: 2014, h: 1424, small: 'media/kit-lit-bed3-s.webp', large: 'media/kit-lit-bed3-l.webp' },
+  "lit-sunken": { x: 4896, y: 1564, w: 2082, h: 1320, small: 'media/kit-lit-sunken-s.webp', large: 'media/kit-lit-sunken-l.webp' },
+  "lit-bed4": { x: 4900, y: 1574, w: 2082, h: 1282, small: 'media/kit-lit-bed4-s.webp', large: 'media/kit-lit-bed4-l.webp' },
+};
+
+/** Scale figures, in the order they arrive. */
+export const people = [
+  { x: 3156, y: 1932, w: 518, h: 544, src: 'media/kit-person-01.webp' },
+  { x: 3264, y: 2458, w: 342, h: 266, src: 'media/kit-person-02.webp' },
+  { x: 5340, y: 2208, w: 374, h: 356, src: 'media/kit-person-03.webp' },
+  { x: 2724, y: 1964, w: 522, h: 544, src: 'media/kit-person-04.webp' },
+  { x: 2812, y: 1912, w: 518, h: 544, src: 'media/kit-person-05.webp' },
+  { x: 3746, y: 2452, w: 210, h: 108, src: 'media/kit-person-06.webp' },
+  { x: 5834, y: 1606, w: 412, h: 262, src: 'media/kit-person-07.webp' },
+  { x: 3220, y: 1844, w: 512, h: 536, src: 'media/kit-person-08.webp' },
+  { x: 3004, y: 2270, w: 394, h: 270, src: 'media/kit-person-09.webp' },
+  { x: 6286, y: 1916, w: 282, h: 182, src: 'media/kit-person-10.webp' },
+  { x: 2188, y: 2238, w: 536, h: 446, src: 'media/kit-person-11.webp' },
+  { x: 6460, y: 1216, w: 350, h: 392, src: 'media/kit-person-12.webp' },
+  { x: 3572, y: 2346, w: 100, h: 124, src: 'media/kit-person-13.webp' },
+  { x: 3692, y: 1656, w: 396, h: 364, src: 'media/kit-person-14.webp' },
+  { x: 4180, y: 1676, w: 200, h: 240, src: 'media/kit-person-15.webp' },
+  { x: 2464, y: 2222, w: 462, h: 390, src: 'media/kit-person-16.webp' },
+];

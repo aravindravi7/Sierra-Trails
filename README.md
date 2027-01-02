@@ -2,13 +2,21 @@
 
 The new website for Sierra Trails, a private pool villa at Parunthumpara, Kerala.
 
-The project is at the prototype stage. There are eight different home pages to choose from. All of them use the same calendar, prices and facts.
+The project is at the prototype stage. The website so far has three pages:
+
+| Page | What it does |
+| --- | --- |
+| `prototypes/index.html` | Home. The name stands behind the house and hills, and night falls over the pool as you scroll. Then the villa from above, a tour room by room, evenings, food, guests' words, the way there and free weekends. |
+| `prototypes/book.html` | Booking. One giant sentence to finish, which prints as a ticket and goes to WhatsApp. The full calendar is below it. |
+| `prototypes/kit.html` | The Weekend Kit. A real drone photo of the villa comes apart floor by floor, rooms light up beside their photos, and people arrive. |
+
+Links can carry a choice from one page to the next: `book.html?in=2027-01-22&out=2027-01-24&adults=14&kids=2` opens the booking page with those dates and that group. Dates that are taken are ignored.
+
+Six earlier designs are kept for reference. All pages use the same calendar, prices and facts.
 
 | Page | Idea |
 | --- | --- |
-| `prototypes/kit.html` | The villa as a boxed toy: a 3D model that turns to night, comes apart floor by floor as you scroll and fills up with your people. |
 | `prototypes/drive.html` | A playable road painted like a Kerala lorry. Hold the pedal, blow the horn at the goats and arrive at the lit villa. |
-| `prototypes/ticket.html` | One giant sentence to finish. The letters stretch to fill the screen, then your trip prints as a ticket. |
 | `prototypes/wall.html` | The whole site as one endless painted wall of photos to drag in any direction. |
 | `prototypes/fly.html` | Scrolling flies down through the cloud over the real hills to the house, where the 3D model turns into the photograph. |
 | `prototypes/film.html` | Scrolling plays the drone film of the last kilometre while a milestone counts down to zero. |
@@ -17,7 +25,7 @@ The project is at the prototype stage. There are eight different home pages to c
 
 The last four (`fly`, `film`, `day` and `map`) are frozen: they only get corrections to facts and prices.
 
-## See the prototypes
+## See the pages
 
 They are plain HTML, CSS and JavaScript, with nothing to install. From this folder, start any static file server:
 
@@ -25,14 +33,14 @@ They are plain HTML, CSS and JavaScript, with nothing to install. From this fold
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000/prototypes/kit.html>.
+Then open <http://localhost:8000/prototypes/>.
 
-`npm run stage` copies each prototype to `dist/prototypes/`, with only the files it needs, ready to upload.
+`npm run stage` copies the website to `dist/site/` and each earlier design to `dist/prototypes/`, with only the files they need, ready to upload.
 
 ## Change facts and prices
 
 - `prototypes/shared/villa.js` holds the group size, WhatsApp number and the direct price per night, one figure for Friday, Saturday and Sunday nights and one for the rest, with how many guests it covers and what each extra one adds.
-- `prototypes/shared/rooms.js` holds the rooms, their photos and descriptions for the house tour.
+- `prototypes/shared/spaces.js` holds the rooms, their photos and descriptions for the house tour and the Weekend Kit. The earlier designs use `rooms.js`.
 - `prototypes/shared/enquiry.js` writes the WhatsApp message people send, from their name, dates, adults and kids.
 - `prototypes/shared/snapshot.js` holds the booked dates the prototypes show. They are a copy of the Airbnb calendar on 1 January 2027 and don't update.
 
@@ -52,10 +60,9 @@ The site picks up a change within a few minutes. If the sheet can't be read, gue
 
 `prototypes/shared/road.js` runs the drive and `prototypes/shared/lorry.js` draws everything on it. The road rises and falls like the real track and the horizon is the real skyline, both from Copernicus DEM GLO-30. The villa is traced from the dusk photograph.
 
-## The toy villa
+## The Weekend Kit's pictures
 
-The pictures named `media/kit-*` are renders of a 3D model of the villa, built from the photographs and the room plan. Its source, how to render it again and what is guesswork are in [`model/`](model/README.md).
-
+The pictures named `media/kit-*` belong to one drone photo from December 2026. Wherever that photo shows a surface, the kit uses the photo. Everything it can't show, such as the rooms, comes from a 3D model that was measured from 80 of the drone photos. `prototypes/shared/kit.js` lists the pictures and where each one sits. The model's source, how to make the pictures again and what is guesswork are in [`model/`](model/README.md).
 ## The 3D hills
 
 `prototypes/shared/land.js` draws the land around the villa from five small files, `media/land-*.webp`, and the building list in `shared/houses.js`. They were made once from open data and only need remaking if the area should change:

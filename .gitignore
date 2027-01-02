@@ -7,4 +7,8 @@ dist/
 model/out/
 model/work/
 model/venv/
+model/photos/
+model/clean/
+model/check/
+model/*.npz
 __pycache__/

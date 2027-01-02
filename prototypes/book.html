@@ -9,6 +9,9 @@
 <link rel="icon" href="media/icon.png">
 <meta name="theme-color" content="#0c0907">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="shared/booking.js">
+<link rel="modulepreload" href="shared/fit.js">
+<link rel="modulepreload" href="shared/menu.js">
 <link rel="stylesheet" href="shared/booking.css">
 <link rel="stylesheet" href="shared/site.css">
 <style>
@@ -203,7 +206,7 @@ footer :focus-visible, .printer :focus-visible { outline-color: var(--yellow) }
     </div></div>
   </section>
   <section class="band photo torn" data-band="villa" style="--at: 30% 47%">
-    <img src="media/dusk-side-1200.webp" srcset="media/dusk-side-1200.webp 1200w, media/dusk-side-2000.webp 2000w" sizes="100vw" width="1200" height="675" alt="">
+    <img src="media/dusk-side-800.webp" srcset="media/dusk-side-800.webp 800w, media/dusk-side-1200.webp 1200w, media/dusk-side-2000.webp 2000w" sizes="100vw" width="1200" height="675" fetchpriority="high" alt="">
     <button type="button" class="say" aria-expanded="false" aria-controls="p-villa"></button>
     <div class="pick" id="p-villa"><div class="cards" data-list="rooms"></div></div>
   </section>
@@ -213,7 +216,7 @@ footer :focus-visible, .printer :focus-visible { outline-color: var(--yellow) }
       <div class="more"><button type="button" class="chip" data-longer>Stay one more night</button><a class="chip" href="#book" data-book style="display: inline-grid; align-items: center; text-decoration: none">Choose other dates</a></div></div>
   </section>
   <section class="band photo torn" data-band="what">
-    <img src="media/pool-long-1400.webp" width="1400" height="933" alt="" data-scene>
+    <img src="media/pool-long-800.webp" srcset="media/pool-long-800.webp 800w, media/pool-long-1400.webp 1400w" sizes="100vw" width="1400" height="933" alt="" data-scene>
     <button type="button" class="say" aria-expanded="false" aria-controls="p-what"></button>
     <div class="pick" id="p-what"><div class="cards" data-list="plans"></div></div>
   </section>
@@ -558,6 +561,7 @@ choices('party', PARTIES, ({ label }) => node('button', 'chip', label), (party) 
 choices('plans', PLANS, card, (plan) => {
   trip.plan = plan;
   const scene = $('[data-scene]');
+  scene.removeAttribute('srcset');
   scene.src = plan.large;
   scene.parentElement.style.setProperty('--at', plan.at);
 });

@@ -3,680 +3,515 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sierra Trails weekend kit</title>
-<meta name="claude:search" content="Home page prototype for Sierra Trails, a private pool villa in the hills of Kerala, presented like a boxed toy. A 3D model of the real villa sits on bright marigold, turns to night at the press of a switch and comes apart floor by floor as visitors scroll. They light up rooms in the model to see the real photos, add toy people to see the price each, read the parts list of dishes and send a WhatsApp enquiry for free dates. Also called the toy box, dollhouse or exploded view version.">
-<meta name="description" content="A private five-bedroom villa with an infinity pool on five acres at Parunthumpara, Idukki, Kerala. For groups of up to 16. See free dates and prices.">
+<title>The weekend kit</title>
+<meta name="claude:search" content="The Weekend Kit page of the Sierra Trails website. A real drone photo of the villa comes apart as you scroll, like a doll's house: the roof lifts off, then the glass loft, then the first floor, down to the ground floor. Press a number to switch on a room and see the real photos of it, put up to 16 people in the picture, and watch night fall.">
+<meta name="description" content="Take the villa apart floor by floor, look into every room and put your group in it. A private pool villa for up to 16 above Parunthumpara, Kerala.">
 <link rel="icon" href="media/icon.png">
-<meta name="theme-color" content="#ffc21a">
-<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="shared/booking.css">
+<meta name="theme-color" content="#0c0907">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/site.css">
 <style>
-@font-face { font-family: Dela; src: url(fonts/dela.woff2) format('woff2'); font-display: swap }
-@font-face { font-family: Rubik; src: url(fonts/rubik.woff2) format('woff2'); font-weight: 300 900; font-display: swap }
-@font-face { font-family: Rubik; src: url(fonts/rubik-rupee.woff2) format('woff2'); font-weight: 300 900; unicode-range: U+20B9; font-display: swap }
-@font-face { font-family: 'Dela stand-in'; src: local('Arial Black'), local('Arial Bold'), local('Liberation Sans Bold'), local('Roboto Black'); size-adjust: 108% }
+:root { --sky: #d5e5ec; --deep: #10222b; --dark: #0a0f1c; --sun: #ffc933 }
+body { background: var(--sky); color: var(--deep) }
 
-:root {
-  color-scheme: only light;
-  --ink: #1b1747; --gold: #ffc21a; --tomato: #d8361c; --leaf: #8bcf52; --sky: #8bdbe6; --white: #fff;
-  --edge: clamp(16px, 4.4vw, 68px);
-  --bk-paper: #fff; --bk-ink: #1b1747; --bk-accent: #c9301a; --bk-on: #fff; --bk-round: 14px;
-}
-*, ::before, ::after { box-sizing: border-box; min-width: 0 }
-html { -webkit-text-size-adjust: 100% }
-body { margin: 0; background: var(--gold); color: var(--ink); font: 450 18px/1.45 Rubik, 'Arial', system-ui, sans-serif; overflow-x: clip }
-img, canvas { display: block; max-width: 100%; height: auto }
-h1, h2, h3, p, figure, blockquote, ul, ol, dl, dd { margin: 0 }
-ul, ol { padding: 0; list-style: none }
-h1, h2, .dela { font-family: Dela, 'Dela stand-in', sans-serif; font-weight: 400; line-height: 1.02; letter-spacing: -.01em; text-wrap: balance }
-h2 { font-size: clamp(34px, 5vw, 74px) }
-b, strong { font-weight: 750 }
-button, input { font: inherit; color: inherit }
-button { cursor: pointer; touch-action: manipulation }
-a { color: inherit; text-underline-offset: 4px }
-:focus-visible { outline: 4px solid currentColor; outline-offset: 3px }
-[hidden] { display: none !important }
-.btn { display: inline-grid; place-items: center; min-height: 58px; padding: 6px 30px; border: 0; border-radius: 29px; background: var(--ink); color: #fff; font-weight: 750; font-size: 19px; text-decoration: none; text-align: center; box-shadow: 0 6px 0 rgb(0 0 0 / .28); transition: translate .1s, box-shadow .1s }
-.btn:hover { background: #342d7e }
-.btn:active { translate: 0 5px; box-shadow: 0 1px 0 rgb(0 0 0 / .28) }
-.dark .btn { background: var(--gold); color: var(--ink) }
-.dark .btn:hover { background: #ffd663 }
-.block { padding: clamp(52px, 7.500vw, 116px) var(--edge) }
-.lead { max-width: 56ch; margin-top: 18px; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.42 }
+/* ---- the photo that comes apart. Pictures in .cam are placed in the pixels of the drone photo, 8064 × 4536 ---- */
+.take { position: relative; height: 780svh }
+.stage { position: sticky; top: 0; height: 100svh; min-height: 480px; overflow: hidden; --dusk: 0; --mist: color-mix(in oklab, var(--sky), var(--dark) calc(var(--dusk) * 100%)); background: var(--mist) }
+.cam { position: absolute; left: 0; top: 0; width: 1344px; height: 756px; transform-origin: 0 0; will-change: transform }
+.cam img { position: absolute; max-width: none; left: calc(var(--x) / 8064 * 100%); top: calc(var(--y) / 4536 * 100%); width: calc(var(--w) / 8064 * 100%); height: calc(var(--h) / 4536 * 100%); pointer-events: none; user-select: none }
+.whole { --x: 0; --y: 0; --w: 8064; --h: 4536 }
+.group { position: absolute; inset: 0; will-change: transform }
+.behind { position: absolute; left: -60%; right: -60%; top: -160%; height: 174%; background: linear-gradient(var(--sky) 92%, transparent) }
+.evening { position: absolute; inset: -160%; background: var(--dark); opacity: var(--dusk) }
+.cam .night { opacity: var(--dusk); -webkit-mask: linear-gradient(transparent, #000 11%); mask: linear-gradient(transparent, #000 11%) }
+.edge { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--mist) 33%, transparent 42%) }
+.dim { position: absolute; inset: 0; background: rgb(8 12 22 / .76); opacity: 0; transition: opacity .4s; pointer-events: none }
+.inside .dim { opacity: 1 }
+.lit { opacity: 0; transition: opacity .25s }
+.lit.on { opacity: 1; animation: lamp .7s }
+@keyframes lamp { 0% { opacity: 0 } 18% { opacity: .8 } 30% { opacity: .15 } }
+.person { transform-origin: 50% 90%; animation: land .5s cubic-bezier(.3, 1.5, .5, 1); filter: brightness(calc(1 - .3 * var(--dusk))) }
+@keyframes land { from { translate: 0 -46%; opacity: 0 } }
 
-/* ---- the kit, whole and then in pieces ---- */
-.show { position: relative; height: 520vh; background: var(--gold) }
-.stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--gold); transition: background-color .7s }
-.stage.dark { background: var(--ink); color: #fff }
-.toy { position: absolute; width: var(--size, min(76vw, 114svh)); aspect-ratio: 1; left: 67.5%; top: 51%; translate: -50% -50%; transition: top .8s cubic-bezier(.3, 0, .2, 1), scale .8s cubic-bezier(.3, 0, .2, 1) }
-/* Taken apart it is taller, so it steps back to keep the roof in view. */
-.toy.apart { scale: .87 }
-.toy > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none }
-.toy .night { opacity: 0; transition: opacity .7s }
-.dark .toy .night { opacity: 1 }
-.dark .toy .day { opacity: 0; transition: opacity .7s }
+/* numbers on the rooms */
+.pins { position: absolute; inset: 0; pointer-events: none }
+.pin { position: absolute; left: 0; top: 0; display: flex; align-items: center; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; font-weight: 720; line-height: 1.15; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s }
+.pin.on { opacity: 1; visibility: visible; pointer-events: auto }
+.pin i { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 3px solid #fff; background: var(--deep); color: #fff; font-style: normal; font-size: 18px; font-weight: 850; box-shadow: 0 3px 14px rgb(5 14 20 / .5); transition: background-color .15s, color .15s }
+.pin span { margin-left: 6px; padding: 6px 11px 5px; border-radius: 3px; background: rgb(16 34 43 / .92); color: #fff; font-size: 16px; white-space: nowrap }
+.pin[aria-pressed=true] i { background: var(--lamp); color: var(--deep) }
+@media (hover: hover) { .pin:hover i { background: var(--lamp); color: var(--deep) } }
+.pin.turned { flex-direction: row-reverse; margin-left: 22px; translate: -100% 0 }
+.pin.turned span { margin: 0 6px 0 0 }
+.pin:focus-visible { outline: none }
+.pin:focus-visible i { outline: 3px solid var(--deep); outline-offset: 3px }
 
-.box { position: absolute; z-index: 2; left: var(--edge); top: clamp(16px, 3.500svh, 34px); width: min(47vw, 720px); transition: opacity .3s, translate .5s }
-.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-bottom: clamp(6px, 3svh, 48px); font-weight: 800; font-size: 21px; text-decoration: none }
-.brand img { width: 50px; filter: brightness(0) }
-.dark .brand img { filter: none }
-.box h1 { font-size: clamp(40px, min(5.400vw, 9.600svh), 104px) }
-.box p { max-width: 20em; margin: clamp(12px, 2.400svh, 24px) 0 clamp(14px, 2.800svh, 28px); font-size: clamp(17px, 1.45vw, 21px); line-height: 1.38 }
+/* the words beside it */
+.say { position: absolute; z-index: 2; left: var(--edge); top: 50%; width: min(30vw, 500px); translate: 0 -46% }
+.step { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s, color .3s }
+.step.on { opacity: 1; visibility: visible; transition-delay: .12s }
+.step h1, .step h2 { font-size: clamp(34px, 4.3vw, 84px); line-height: .95; font-weight: 890; letter-spacing: -.02em; text-wrap: balance }
+.step p { margin-top: 16px; font-size: clamp(17px, 1.4vw, 22px); line-height: 1.42; text-wrap: pretty }
+.step .go { margin-top: 24px; background: var(--deep); color: #fff }
+.step .go:hover { background: #2a4654 }
+.dark .step { color: #fff }
+.dark .step .go { background: var(--lamp); color: var(--ink) }
+.inside .step { opacity: 0; visibility: hidden; transition-delay: 0s }
 
-.contains { position: absolute; z-index: 2; left: var(--edge); right: var(--edge); bottom: clamp(14px, 3svh, 30px); display: flex; border: 4px solid currentColor; border-radius: 18px; background: var(--gold); transition: opacity .3s, translate .5s, background-color .7s; overflow: hidden }
-.dark .contains { background: var(--ink) }
-.contains h2 { display: grid; place-items: center; padding: 4px 20px; background: currentColor; font-size: 19px }
-.contains h2 span { color: var(--gold) }
-.dark .contains h2 span { color: var(--ink) }
-.contains ul { flex: 1; display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between }
-.contains li { display: flex; align-items: center; gap: 10px; padding: 10px clamp(8px, 1.300vw, 22px); font-weight: 650; font-size: clamp(15px, 1.200vw, 18px); line-height: 1.1 }
-.contains li + li { border-left: 3px solid currentColor }
-.contains b { flex: none; font: 400 clamp(26px, 2.700vw, 42px)/1 Dela, sans-serif }
+/* who is coming */
+.many { display: flex; align-items: center; gap: 12px; margin-top: 20px }
+.many button { width: 56px; height: 56px; flex: none; display: grid; place-items: center; padding: 0; border: 3px solid currentColor; border-radius: 50%; background: none }
+.many button:hover { background: rgb(255 255 255 / .5) }
+.many button:disabled { opacity: .3 }
+.many output { min-width: 1.4em; font-size: clamp(54px, 5.4vw, 96px); line-height: .9; font-weight: 900; text-align: center }
 
-.sticker { position: absolute; z-index: 2; right: calc(var(--edge) + .5vw); top: 4.500%; width: clamp(128px, 14vw, 206px); aspect-ratio: 1; display: grid; place-content: center; text-align: center; rotate: 11deg; color: #fff; font-weight: 700; line-height: 1.12; font-size: clamp(14px, 1.200vw, 18px); transition: opacity .3s, scale .5s; background: var(--tomato); clip-path: polygon(50% 0, 59.500% 11.700%, 71.700% 5%, 76.500% 18.500%, 90% 15.500%, 89% 29.700%, 100% 38%, 92% 50%, 100% 62%, 89% 70.300%, 90% 84.500%, 76.500% 81.500%, 71.700% 95%, 59.500% 88.300%, 50% 100%, 40.500% 88.300%, 28.300% 95%, 23.500% 81.500%, 10% 84.500%, 11% 70.300%, 0 62%, 8% 50%, 0 38%, 11% 29.700%, 10% 15.500%, 23.500% 18.500%, 28.300% 5%, 40.500% 11.700%) }
-.sticker b { font: 400 clamp(25px, 2.900vw, 43px)/1 Dela, sans-serif }
+/* a room with its lights on, and the real photos of it */
+.room { position: absolute; z-index: 3; left: var(--edge); top: 50%; width: min(36vw, 600px); translate: 0 -46%; color: #fff; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s }
+.inside .room { opacity: 1; visibility: visible }
+.room .shot { aspect-ratio: 3 / 2; border-radius: 4px; overflow: hidden; background: #0b1420 }
+.room .shot img { width: 100%; height: 100%; object-fit: cover }
+.room .row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15px; line-height: 1.3; color: #cfdde4 }
+.room .row p { margin-right: auto }
+.room button { flex: none; width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--lamp); color: var(--ink) }
+.room h3 { margin-top: 12px; font-size: clamp(25px, 2.5vw, 42px); line-height: 1; font-weight: 870; letter-spacing: -.01em }
+.room > p { margin-top: 10px; line-height: 1.42 }
+.room .has { font-weight: 720; color: var(--lamp) }
+.room .shut { position: absolute; z-index: 1; right: 10px; top: 10px }
 
-.lights { position: absolute; z-index: 3; right: var(--edge); bottom: calc(clamp(14px, 3svh, 30px) + 96px); display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0; border: 0; background: none; font-weight: 750; font-size: 18px; transition: opacity .3s }
-.lights i { position: relative; width: 104px; height: 58px; border: 4px solid currentColor; border-radius: 29px; background: #fff3c4; transition: background-color .4s }
-.lights i::before { content: ''; position: absolute; left: 4px; top: 4px; width: 42px; height: 42px; border-radius: 50%; background: var(--tomato); transition: translate .4s cubic-bezier(.3, 1.500, .5, 1), background-color .4s }
-.dark .lights i { background: #0e0b2b }
-.dark .lights i::before { translate: 46px 0; background: #fff3c4; box-shadow: inset -9px -5px 0 #e2cf8b }
-.away .box, .away .contains, .away .sticker, .away .lights { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .3s, translate .5s, visibility 0s .3s }
-.away .box { translate: -60px 0 }
-.away .contains { translate: 0 60px }
+/* straight to a floor */
+.floors { position: absolute; z-index: 2; right: var(--edge); bottom: clamp(14px, 4svh, 40px); display: flex; gap: 4px; padding: 5px; border-radius: 6px; background: rgb(16 34 43 / .92) }
+.floors button { min-height: 44px; padding: 4px 14px; border: 0; border-radius: 3px; background: none; color: #fff; font-size: 16px; font-weight: 680; line-height: 1.1 }
+.floors button:hover { background: rgb(255 255 255 / .16) }
+.floors [aria-current] { background: var(--lamp) !important; color: var(--ink) }
 
-.steps li { position: absolute; z-index: 2; left: var(--edge); top: 50%; width: min(35vw, 480px); translate: 0 calc(-50% + 46px); opacity: 0; visibility: hidden; transition: opacity .35s, translate .5s, visibility 0s .35s }
-.steps li.on { opacity: 1; visibility: visible; translate: 0 -50%; transition: opacity .35s .1s, translate .5s .1s, visibility 0s }
-.steps h2 { font-size: clamp(34px, 4.700vw, 72px) }
-.steps p { margin-top: 16px; font-size: clamp(18px, 1.500vw, 22px); line-height: 1.4 }
-.steps p + p { margin-top: 10px; font-weight: 700 }
-
-/* ---- light a room, see the real one ---- */
-.rooms { padding-block: clamp(44px, 5vw, 72px); background: var(--ink); color: #fff }
-.rooms h2 { font-size: clamp(32px, 3.900vw, 60px) }
-.pair { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 3.500vw, 60px); margin-top: clamp(18px, 2.200vw, 34px); align-items: start }
-.stack { position: relative; aspect-ratio: 900 / 1113; max-width: min(600px, 66vh); margin-inline: auto; cursor: pointer }
-.stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
-.stack .lit { opacity: 0; transition: opacity .3s }
-.stack .lit.on { opacity: 1 }
-.stack .lit.hint { opacity: .45 }
-.spot { position: absolute; width: 20px; height: 20px; translate: -50% -50%; border-radius: 50%; background: #fff; border: 4px solid var(--ink); box-shadow: 0 0 0 2px #fff; pointer-events: none; transition: scale .2s, background-color .2s }
-.spot.hint { scale: 1.4 }
-.spot.on { scale: 1.5; background: var(--gold) }
-.names { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px }
-.names button { min-height: 46px; padding: 6px 17px; border: 3px solid #6c65bd; border-radius: 23px; background: none; font-weight: 700; font-size: 17px }
-.names button:hover { border-color: #fff }
-.names [aria-pressed=true] { border-color: var(--gold); background: var(--gold); color: var(--ink) }
-.real { position: relative }
-.shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none }
-.shots::-webkit-scrollbar { display: none }
-.shots figure { flex: none; width: 100%; scroll-snap-align: start }
-.shots img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; background: #2b2566 }
-.shots figcaption { margin-top: 8px; font-size: 16px; color: #cfcbf5 }
-.real h3 { padding-right: 116px; font-size: clamp(28px, 3vw, 44px) }
-.real .where { margin-top: 4px; color: var(--gold); font-weight: 650 }
-.real .what { margin-top: 10px; max-width: 52ch }
-.real .has { margin-top: 8px; font-weight: 700 }
-.about { position: relative; margin-top: 16px }
-.turn { position: absolute; right: 0; top: 0; display: flex; gap: 8px }
-.turn button { width: 50px; height: 50px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #3a3384 }
-.turn button:hover { background: #554cb4 }
-.turn button:disabled { opacity: .35 }
-
-/* ---- people ---- */
-.people { background: var(--sky); overflow: hidden }
-.people .in { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 20px clamp(16px, 3vw, 50px); align-items: center }
-.garden { position: relative; margin-right: calc(var(--edge) * -.6) }
-.garden img { width: 100% }
-.pop { position: absolute; width: clamp(34px, 4vw, 58px); aspect-ratio: 1; translate: -50% -50%; border: 5px solid #fff; border-radius: 50%; box-shadow: 0 0 0 3px var(--ink); pointer-events: none; animation: pop 1s var(--wait, 0s) cubic-bezier(.2, .9, .3, 1) both }
-@keyframes pop { 0% { scale: 0; opacity: 0 } 35% { scale: 1.15; opacity: 1 } 65% { scale: 1; opacity: 1 } 100% { scale: 1.5; opacity: 0 } }
-.many { display: flex; align-items: baseline; gap: 14px; margin-top: 26px }
-.many output { font: 400 clamp(76px, 10vw, 156px)/.86 Dela, sans-serif }
-.many span { font-weight: 700; font-size: 21px }
-.slide { width: 100%; height: 56px; margin: 18px 0 14px; background: none; appearance: none; -webkit-appearance: none; cursor: grab }
-.slide::-webkit-slider-runnable-track { height: 24px; border: 4px solid var(--ink); border-radius: 12px; background: linear-gradient(90deg, var(--tomato) var(--part, 70%), #fff var(--part, 70%)) }
-.slide::-moz-range-track { height: 16px; border: 4px solid var(--ink); border-radius: 12px; background: linear-gradient(90deg, var(--tomato) var(--part, 70%), #fff var(--part, 70%)) }
-.slide::-webkit-slider-thumb { -webkit-appearance: none; width: 54px; height: 54px; margin-top: -19px; border: 4px solid var(--ink); border-radius: 50%; background: var(--gold); box-shadow: 0 5px 0 var(--ink) }
-.slide::-moz-range-thumb { width: 46px; height: 46px; border: 4px solid var(--ink); border-radius: 50%; background: var(--gold); box-shadow: 0 5px 0 var(--ink) }
-.each { font-size: clamp(19px, 1.700vw, 24px); line-height: 1.35 }
-.each b { font: 400 clamp(26px, 2.700vw, 40px)/1.1 Dela, sans-serif }
-.people .btn { margin-top: 22px; white-space: nowrap }
-
-/* ---- the parts list ---- */
-.parts { background: #fff }
-.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 22px; font-size: 16px }
-.key span { display: inline-flex; align-items: center; gap: 8px }
-.dishes { columns: 4 230px; column-gap: 18px; margin-top: 20px }
-.dishes section { break-inside: avoid; margin-bottom: 18px; padding: 18px 20px 14px; border: 4px solid var(--ink); border-radius: 18px }
-.dishes h3 { font: 400 22px/1.1 Dela, sans-serif; margin-bottom: 8px }
-.dishes li { display: flex; gap: 10px; padding: 4px 0; line-height: 1.22; font-size: 17px }
-.mark { flex: none; width: 16px; height: 16px; margin-top: 2px; display: grid; place-items: center; border-radius: 3px; background: #fff; border: 2px solid var(--is); color: var(--is) }
-.mark::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor }
-.mark.meat::before { width: 0; height: 0; border-radius: 0; background: none; border: 4px solid transparent; border-top: 0; border-bottom: 7px solid currentColor }
-.veg { --is: #127a2c } .egg { --is: #a87400 } .meat { --is: #8d3413 }
-
-/* ---- how it goes together ---- */
-.how { background: var(--gold) }
-.how ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: clamp(26px, 3.500vw, 54px) }
-.how li { display: grid; grid-template-rows: auto 1fr; border: 4px solid var(--ink); border-radius: 22px; overflow: hidden; background: #fff }
-.how .pic { position: relative; height: clamp(190px, 19vw, 280px); overflow: hidden; background: var(--c) }
-.how .pic b { position: absolute; z-index: 1; left: 12px; top: 12px; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: #fff; font: 400 32px/1 Dela, sans-serif }
-.how .pic img { position: absolute; max-width: none; height: auto }
-.how .pic .fill { inset: 0; width: 100%; height: 100%; object-fit: cover }
-.how .pic .whole { left: 12%; top: 4%; width: 84%; height: 94%; object-fit: contain }
-.how h3 { font: 400 23px/1.1 Dela, sans-serif }
-.how .words { padding: 16px 20px 20px }
-.how .words p { margin-top: 8px; font-size: 17px; line-height: 1.38 }
-.park { position: absolute; left: 50%; top: 27%; translate: -50% 0; width: 96px; height: 96px; display: grid; place-items: center; border-radius: 20px; background: #2f5fd0; border: 6px solid #fff; color: #fff; font: 400 54px/1 Dela, sans-serif }
-.park::after { content: ''; position: absolute; top: 100%; width: 12px; height: 200px; background: var(--ink) }
-
-/* ---- what other people built ---- */
-.said { background: var(--tomato); color: #fff }
-.said .grid { columns: 3 300px; column-gap: 18px; margin-top: clamp(24px, 3vw, 46px) }
-.said blockquote { break-inside: avoid; margin-bottom: 18px; padding: 22px 24px 18px; border-radius: 22px; background: var(--c, #fff); color: var(--ink) }
-.said blockquote p { font-size: clamp(19px, 1.700vw, 24px); line-height: 1.27; font-weight: 700; text-wrap: pretty }
-.said cite { display: block; margin-top: 12px; font-style: normal; font-size: 16px }
+/* ---- in the box ---- */
+.box { padding: clamp(54px, 7vw, 120px) var(--edge); background: var(--sun); color: #20170a }
+.parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px clamp(16px, 2.4vw, 40px); align-items: end; margin-top: clamp(30px, 4vw, 70px) }
+.parts img { width: 100%; filter: drop-shadow(0 16px 12px rgb(80 50 0 / .32)) }
+.parts figcaption { margin-top: 14px; font-size: 17px; line-height: 1.3 }
+.parts b { display: block; font-size: clamp(21px, 1.9vw, 30px); line-height: 1.05; font-weight: 860 }
+.list { columns: 3 280px; column-gap: clamp(20px, 3vw, 54px); margin-top: clamp(34px, 4.6vw, 76px) }
+.list li { display: grid; grid-template-columns: 1.1em minmax(0, 1fr); gap: 0 14px; align-items: baseline; break-inside: avoid; padding: 10px 0; border-top: 2.5px solid currentColor; font-size: 18px; line-height: 1.3 }
+.list b { font-size: 34px; line-height: 1; font-weight: 900 }
 
 /* ---- read this first ---- */
-.stripes { height: 34px; background: repeating-linear-gradient(-45deg, var(--ink) 0 26px, var(--gold) 26px 52px) }
-.first { background: #fff }
-.caution { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px clamp(18px, 3vw, 44px); align-items: center; margin-top: clamp(20px, 3vw, 40px); padding: clamp(18px, 2.500vw, 34px); border-radius: 22px; background: var(--gold) }
-.caution svg { width: clamp(76px, 9vw, 132px) }
-.caution .dela { font-size: clamp(26px, 3.600vw, 54px) }
-.caution cite { display: block; margin-top: 12px; font-style: normal; font-size: 17px }
-.notes { columns: 3 280px; column-gap: clamp(20px, 3vw, 48px); margin-top: clamp(26px, 3vw, 46px) }
-.notes > * { break-inside: avoid; margin-bottom: 24px }
-.notes h3, summary { font: 400 22px/1.15 Dela, sans-serif }
-.notes p { margin-top: 6px }
-summary { padding: 6px 0; cursor: pointer }
+.notes { padding: clamp(54px, 7vw, 120px) var(--edge); background: var(--deep); color: #fff }
+.notes > p { max-width: 20ch; margin-top: clamp(28px, 3.6vw, 60px); font-size: clamp(30px, 4.1vw, 72px); line-height: 1; font-weight: 870; letter-spacing: -.015em; color: var(--sun); text-wrap: balance }
+.notes cite { display: block; max-width: 56ch; margin-top: 14px; font-style: normal; font-size: 18px; line-height: 1.4 }
+.notes .all { columns: 3 300px; column-gap: clamp(20px, 3vw, 54px); margin-top: clamp(34px, 4.6vw, 76px) }
+.notes .all > div { break-inside: avoid; padding-bottom: 24px }
+.notes h3 { font-size: 23px; line-height: 1.12; font-weight: 820 }
+.notes h3 + p { margin-top: 6px }
+.notes .go { margin-top: 18px }
 
-.near { background: var(--leaf) }
-.near ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: clamp(24px, 3vw, 46px) }
-.near li { padding: 18px 20px 20px; border-radius: 22px; background: #fff }
-.near b { font: 400 clamp(34px, 3.900vw, 60px)/1 Dela, sans-serif }
-.near small { font-size: 18px; font-weight: 700 }
-.near h3 { margin-top: 10px; font-size: 20px; line-height: 1.15; font-weight: 750 }
-.near li p { margin-top: 4px; font-size: 16px; line-height: 1.35 }
-
-#book { background: #fff }
-#calendar { max-width: 1180px; margin-top: clamp(24px, 3vw, 44px) }
-footer { padding: clamp(40px, 5vw, 76px) var(--edge) 40px; background: var(--ink); color: #fff }
-footer .dela { font-size: clamp(34px, 7vw, 116px) }
-footer .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: clamp(26px, 3.500vw, 52px) }
-footer h2 { font-size: 22px; margin-bottom: 8px }
-footer li a { display: inline-block; padding: 6px 0 }
-footer .end { margin-top: 30px; font-size: 16px; color: #cfcbf5 }
-
-.bk-bar { background: var(--bk-paper) }
-@media (max-width: 1080px) {
-  .contains ul { grid-template-columns: repeat(6, minmax(0, 1fr)) }
-  .contains li { flex-direction: column; align-items: start; justify-content: center; gap: 2px; padding: 9px 12px }
-  .how ol { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .near ol { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) }
+@media (max-width: 860px) and (max-aspect-ratio: 5/4), (max-aspect-ratio: 1/1) {
+  .whole { --x: 1900; --w: 6164 }
+  .edge { background: linear-gradient(transparent calc(100% - 350px), var(--mist) calc(100% - 245px)) }
+  .say, .room { left: var(--edge); right: var(--edge); width: auto; max-width: 620px; top: auto; bottom: 80px; translate: none }
+  .step { top: auto; bottom: 0; translate: none }
+  .step h1, .step h2 { font-size: clamp(29px, 8.6vw, 54px) }
+  .step p { margin-top: 10px; font-size: 16px; line-height: 1.38 }
+  .step .go { margin-top: 14px }
+  .many { margin-top: 10px }
+  .many button { width: 50px; height: 50px }
+  .many output { font-size: 54px }
+  .room .shot { aspect-ratio: 16 / 10; max-height: 32svh; width: 100% }
+  .room .row { margin-top: 6px }
+  .room h3 { margin-top: 2px; font-size: 25px }
+  .room > p { margin-top: 4px; font-size: 15px; line-height: 1.36 }
+  .room .text { display: none }
+  .floors { left: var(--edge); bottom: 14px }
+  .floors button { flex: 1; padding: 4px 6px; font-size: 15px }
+  .pin span { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%) }
 }
-@media (max-width: 860px) {
-  .show { height: 460vh }
-  .toy { left: 50%; top: 54%; --size: min(136vw, 82svh) }
-  .box { width: auto; right: var(--edge); top: 10px }
-  .brand { gap: 7px; margin-bottom: 2px; font-size: clamp(16px, 4.900vw, 19px) }
-  .brand img { width: clamp(34px, 10.500vw, 42px) }
-  .box h1 { font-size: clamp(36px, min(11.600vw, 7.400svh), 74px) }
-  .box h1 br { display: none }
-  .box p { max-width: 27em; margin-block: 10px; font-size: 16px }
-  .box .btn { position: absolute; right: 0; top: 0; min-height: 46px; padding-inline: 18px; font-size: 17px }
-  .sticker { top: auto; bottom: calc(158px + 11svh); right: 10px; width: 116px }
-  .lights { left: var(--edge); right: auto; bottom: 158px; min-height: 50px }
-  .lights i { width: 84px; height: 48px }
-  .lights i::before { width: 32px; height: 32px }
-  .dark .lights i::before { translate: 36px 0 }
-  .contains { display: block; border-width: 3px; bottom: max(12px, env(safe-area-inset-bottom)) }
-  .contains h2 { justify-items: start; padding: 3px 12px; font-size: 16px; min-height: 28px }
-  .contains ul { grid-template-columns: 1.180fr 1fr 1.150fr }
-  .contains li { flex-direction: row; align-items: center; justify-content: start; gap: 6px; padding: 7px clamp(6px, 2.300vw, 10px); font-size: clamp(13px, 3.800vw, 15px) }
-  .contains li + li { border-left-width: 2px }
-  .contains li:nth-child(4) { border-left: 0 }
-  .contains li:nth-child(n + 4) { border-top: 2px solid currentColor }
-  .contains b { font-size: clamp(20px, 6vw, 24px) }
-  .steps li { top: auto; bottom: 18px; width: auto; right: var(--edge); translate: 0 40px; padding: 16px 18px; border-radius: 20px; background: var(--ink); color: #fff }
-  .steps li.on { translate: 0 0 }
-  .steps h2 { font-size: 30px }
-  .steps p { margin-top: 6px; font-size: 16px; line-height: 1.36 }
-  .steps p + p { margin-top: 5px }
-  .show .toy.apart { top: 43%; scale: 1 }
-  .pair { grid-template-columns: minmax(0, 1fr) }
-  .stack { margin-inline: -6px }
-  .people .in { grid-template-columns: minmax(0, 1fr) }
-  .garden { margin-inline: -10px; order: -1 }
-  .many { margin-top: 12px }
-  /* Swipe from group to group, so the list isn't seventy lines tall. */
-  .dishes { columns: auto; display: flex; gap: 12px; margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); overscroll-behavior-x: contain; scrollbar-width: none }
-  .dishes::-webkit-scrollbar { display: none }
-  .dishes section { flex: none; width: min(80vw, 310px); margin: 0; scroll-snap-align: start }
-  .how ol { grid-template-columns: minmax(0, 1fr) }
-  .caution { grid-template-columns: minmax(0, 1fr) }
-  footer .cols { grid-template-columns: minmax(0, 1fr) }
-  .showing .bk-bar { translate: 0 101% }
-}
-@media (max-width: 860px) and (max-height: 740px) {
-  .box p .long { display: none }
-  .toy { top: 56%; --size: min(112vw, 66svh) }
-  .sticker { width: 104px; font-size: 13px; bottom: calc(150px + 7svh) }
-  .sticker b { font-size: 23px }
-  .lights { bottom: 150px }
-}
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important }
-  /* The model stays whole here. The rooms section below shows it taken apart. */
-  .show { height: auto }
-  .stage { position: relative }
-  .steps { display: none }
+@media (max-width: 860px) { .parts { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+/* a phone held sideways */
+@media (max-height: 520px) and (min-aspect-ratio: 5/4) {
+  .stage { min-height: 0 }
+  .say { translate: 0 -40% }
+  .step h1, .step h2 { font-size: 27px }
+  .step p { margin-top: 8px; font-size: 15px; line-height: 1.35 }
+  .step .go { margin-top: 10px; min-height: 46px }
+  .many { margin-top: 8px }
+  .many button { width: 46px; height: 46px }
+  .many output { font-size: 46px }
+  .room { width: 34vw; translate: 0 -43% }
+  .room .shot { aspect-ratio: 16 / 10; max-height: 40svh }
+  .room .text, .room .has { display: none }
+  .room h3 { margin-top: 4px; font-size: 22px }
+  .floors { bottom: 8px }
+  .floors button { min-height: 40px; padding: 2px 11px; font-size: 15px }
+  .pin span { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%) }
 }
 </style>
 </head>
-<body class="showing">
+<body>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="media/emblem.webp" width="96" height="96" alt=""><span>Sierra Trails</span></a>
+  <nav aria-label="Main"><a href="index.html#house">The house</a><a class="keep" href="kit.html" aria-current="page">Weekend kit</a><a href="index.html#food">Food</a><a href="index.html#way">Getting here</a></nav>
+  <a class="go" href="book.html" data-book-link><span>Check dates</span><span>Book</span></a>
+</header>
+
 <main>
-<section class="show" aria-label="The villa as a toy that comes apart as you scroll">
+<section class="take" aria-label="The villa, taken apart">
   <div class="stage">
-    <div class="toy">
-      <img class="day" src="media/kit-day-1400.webp" srcset="media/kit-day-800.webp 800w, media/kit-day-1400.webp 1400w" sizes="(max-width: 860px) 136vw, min(78vw, 118vh)" width="1400" height="1400" fetchpriority="high" alt="A toy model of the villa: a blue-roofed house with two gables, a pool on a timber deck, trees, a campfire and a stream, on a slice of green hill">
-      <canvas aria-hidden="true"></canvas>
-      <img class="night" data-src="media/kit-night-1400.webp" data-small="media/kit-night-800.webp" width="1400" height="1400" alt="">
+    <div class="cam" data-cam="house"><picture><source media="(max-width: 860px) and (max-aspect-ratio: 5/4), (max-aspect-ratio: 1/1)" srcset="media/kit-photo-tall-900.webp 900w, media/kit-photo-tall-1500.webp 1500w" sizes="140vw"><img class="whole" src="media/kit-photo-1600.webp" srcset="media/kit-photo-1600.webp 1600w, media/kit-photo-2800.webp 2800w" sizes="100vw" width="8064" height="4536" fetchpriority="high" alt="The villa from the air: a grey metal roof with two gables, glass ends, white walls and balconies, with the turquoise pool beside it and a grassy hill behind"></picture></div>
+    <div class="edge"></div>
+    <div class="dim"></div>
+    <div class="cam" data-cam="lights"></div>
+    <div class="pins"></div>
+    <div class="say">
+      <div class="step on" data-step="photo"><h1>One whole villa. People not included.</h1><p>This is a photo of the real house. Scroll, and it comes apart.</p></div>
+      <div class="step" data-step="loft"><h2>Lift off the roof.</h2><p>Under it is the loft: one huge room with glass at both ends, three balconies and its own washroom.</p></div>
+      <div class="step" data-step="first"><h2>Take out the loft.</h2><p>Now you see the living and dining room and three of the bedrooms. Press a number to switch on its lights.</p></div>
+      <div class="step" data-step="ground"><h2>Take out the first floor.</h2><p>Two more bedrooms, either side of the sunken living room and its deck. Behind them is the courtyard, which has a roof of its own.</p></div>
+      <div class="step" data-step="people"><h2>Put it back, add your people.</h2>
+        <div class="many" role="group" aria-label="How many people"><button type="button" data-by="-1" aria-label="One fewer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output></output><button type="button" data-by="1" aria-label="One more"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <p data-price></p></div>
+      <div class="step" data-step="night"><h2>Then wait for dark.</h2><p>Your kit is ready from 2 pm on a Friday. The next free weekend is <b data-when>in the calendar</b>.</p><a class="go large" href="book.html" data-book-link>Get the kit</a></div>
     </div>
-    <div class="box">
-      <a class="brand" href="#rooms"><img src="media/emblem.webp" width="96" height="63" alt="">Sierra Trails</a>
-      <h1>One whole <br>villa. <br>People not <br>included.</h1>
-      <p>A private five-bedroom villa with an infinity pool in the hills above Parunthumpara, Kerala.<span class="long"> Just add your own people.</span></p>
-      <a class="btn" href="#book" data-book>Check dates</a>
+    <div class="room" role="region" aria-label="Photos of the room">
+      <button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="shot"><img alt=""></div>
+      <div class="row"><p aria-live="polite"></p><button type="button" data-turn="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" data-turn="1" aria-label="Next photo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+      <h3></h3><p class="text"></p><p class="has"></p>
     </div>
-    <p class="sticker"><b data-each>₹2,999</b><span>each a night<br>for <span data-many>12</span> people</span></p>
-    <button type="button" class="lights" role="switch" aria-checked="false"><i aria-hidden="true"></i>Night</button>
-    <div class="contains"><h2><span>Contains</span></h2><ul><li><b>5</b>bedrooms</li><li><b>2</b>living rooms</li><li><b>1</b>glass loft</li><li><b>1</b>pool</li><li><b>5</b>acres</li><li><b>0</b>other guests</li></ul></div>
-    <ol class="steps">
-      <li><h2>Lift off the roof</h2><p>There’s a glass loft underneath, with three balconies and its own washroom. Works well for karaoke, carrom and doing nothing at all.</p></li>
-      <li><h2>First floor</h2><p>A long living and dining room with a king bedroom at each end, and a bunk room at the back.</p><p>Balcony along the front, as shown.</p></li>
-      <li><h2>Ground floor</h2><p>A sunken living room that opens onto the deck, with a queen bedroom on either side.</p><p>Every bedroom comes with a bathroom.</p></li>
-      <li><h2>Pool, fitted</h2><p>Infinity edge, timber deck, sunken seat and an outdoor shower. Comes filled.</p></li>
-    </ol>
+    <div class="floors" role="group" aria-label="Go to a floor"><button type="button" data-to="photo">House</button><button type="button" data-to="loft">Loft</button><button type="button" data-to="first">First floor</button><button type="button" data-to="ground">Ground floor</button></div>
   </div>
+  <script>
+    // Puts the photo in its place before anything else has loaded. The module at the end of the page uses these too.
+    const PHOTO = { w: 8064, h: 4536 };
+    const WIDE = { view: [2850, 60, 7750, 3180], phone: [3330, 40, 7750, 3250] };
+    const tall = matchMedia('(max-width: 860px) and (max-aspect-ratio: 5/4), (max-aspect-ratio: 1/1)');
+    /** Fits a part of the photo into the space that the words leave free. */
+    function aim({ view, phone }) {
+      const { clientWidth: w, clientHeight: h } = document.querySelector('.stage');
+      const [left, top, right, bottom] = tall.matches ? phone : view;
+      const free = tall.matches ? { x: 0, y: 64, w, h: h - 64 - 285 } : { x: w * 0.4, y: 82, w: w * 0.6, h: h - 116 };
+      const s = Math.min(free.w / (right - left), free.h / (bottom - top));
+      return { s, x: free.x + free.w / 2 - ((left + right) / 2) * s, y: free.y + free.h / 2 - ((top + bottom) / 2) * s };
+    }
+    const hold = (cam, { s, x, y }) => (cam.style.transform = `translate(${x}px, ${y}px) scale(${(s * PHOTO.w) / 1344})`);
+    hold(document.querySelector('.cam'), aim(WIDE));
+  </script>
 </section>
 
-<section class="block rooms" id="rooms" aria-labelledby="t-rooms">
-  <h2 id="t-rooms">Light up a room, see the real one</h2>
-  <div class="pair">
-    <div>
-      <div class="stack"><img src="media/kit-stack-dim.webp" width="900" height="1113" loading="lazy" alt="The toy villa taken apart, floor above floor"></div>
-      <div class="names" role="group" aria-label="Rooms"></div>
-    </div>
-    <div class="real">
-      <div class="shots" tabindex="0" role="group" aria-label="Photos of this room"></div>
-      <div class="about"><h3 class="dela" aria-live="polite"></h3><p class="where"></p><p class="what"></p><p class="has"></p>
-        <div class="turn"><button type="button" data-turn-photo="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" data-turn-photo="1" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
-      </div>
-    </div>
-  </div>
+<section class="box" aria-labelledby="t-box">
+  <h2 class="fit" id="t-box"><span>What’s in the box</span></h2>
+  <div class="parts"></div>
+  <ul class="list">
+    <li><b>5</b><span>bedrooms, each with a bathroom of its own</span></li>
+    <li><b>2</b><span>living rooms, one of them sunken</span></li>
+    <li><b>1</b><span>glass loft with three balconies</span></li>
+    <li><b>2</b><span>pools, a big one and a small one</span></li>
+    <li><b>1</b><span>covered courtyard with a table and a barbecue</span></li>
+    <li><b>1</b><span>full kitchen, yours to use</span></li>
+    <li><b>1</b><span>chef, who cooks to order</span></li>
+    <li><b>1</b><span>Pajero for the last kilometre</span></li>
+    <li><b>5</b><span>acres of plantation and hillside, with streams</span></li>
+    <li><b>4</b><span>things for the evening: karaoke, carrom, chess and ludo</span></li>
+    <li><b>0</b><span>other guests</span></li>
+  </ul>
 </section>
 
-<section class="block people" aria-labelledby="t-people">
-  <div class="in">
-    <div>
-      <h2 id="t-people">Add your people</h2>
-      <div class="many"><output id="count" for="slide">12</output><span>of you</span></div>
-      <input class="slide" id="slide" type="range" min="1" max="16" value="12" aria-label="How many people are coming">
-      <p class="each"><b data-each>₹2,999</b> each a night at the weekend, <span data-week>₹2,749</span> on other nights. That covers 12 guests, and each one more adds ₹2,000 a night.</p>
-      <a class="btn" href="#book" data-book><span>Check dates for <span data-many>12</span></span></a>
-    </div>
-    <div class="garden"><img src="media/kit-people-12.webp" width="1100" height="871" loading="lazy" alt="Toy people around the pool, balconies and campfire of the toy villa"></div>
-  </div>
-</section>
-
-<section class="block parts" aria-labelledby="t-parts">
-  <h2 id="t-parts">Parts list: 70 dishes, one chef</h2>
-  <p class="lead">Our chef cooks to order, from idli in the morning to barbecue at night, and you only pay for what you ask for. The full kitchen is yours too, if someone in your group loves to cook.</p>
-  <p class="key"><span><i class="mark veg"></i>Vegetarian</span><span><i class="mark egg"></i>With egg</span><span><i class="mark meat"></i>With meat</span></p>
-  <div class="dishes" tabindex="0" role="group" aria-label="The menu"><p>Ask us for the menu on WhatsApp.</p></div>
-</section>
-
-<section class="block how" aria-labelledby="t-how">
-  <h2 id="t-how">How it goes together</h2>
-  <ol>
-    <li><div class="pic" style="--c: #bfe9ef"><b>1</b><div class="park">P</div></div><div class="words"><h3>Park where the tar ends</h3><p>A supervised spot with room for cars, vans and even a bus. We send the exact place once you book.</p></div></li>
-    <li><div class="pic" style="--c: #ffe08a"><b>2</b><img class="whole" src="media/kit-jeep.webp" width="700" height="544" loading="lazy" alt="A white toy Pajero with luggage on the roof"></div><div class="words"><h3>Hop in the Pajero</h3><p>The last kilometre is a proper off-road track, and half the fun of arriving. We drop you back when you leave.</p></div></li>
-    <li><div class="pic" style="--c: #ffc9b8"><b>3</b><img class="fill" src="media/kit-step-house.webp" width="720" height="560" loading="lazy" alt="The balconies and deck of the toy villa"></div><div class="words"><h3>Drop your bags</h3><p>Check in is from 2 pm to 8 pm. Rooms are made up for all of you, in beds and on mattresses.</p></div></li>
-    <li><div class="pic" style="--c: #b8e6a0"><b>4</b><img class="fill" src="media/kit-step-pool.webp" width="720" height="560" loading="lazy" alt="The toy pool with its deck and loungers"></div><div class="words"><h3>Jump in</h3><p>That’s it. Check out is by 11 am, but nobody will mind if you talk about staying longer.</p></div></li>
-  </ol>
-</section>
-
-<section class="block said" aria-labelledby="t-said">
-  <h2 id="t-said">4.78 out of 5 from 37 groups who tried it</h2>
-  <div class="grid">
-    <blockquote><p>“We arrived from the US as guests and left three days later, almost in tears, feeling like family.”</p><cite>Devanjan, December 2026</cite></blockquote>
-    <blockquote style="--c: #ffc21a"><p>“We were served an unbelievable sadya in the open, surrounded by nature – this meal will remain in my mind for years to come.”</p><cite>Aman, eight friends, April 2025</cite></blockquote>
-    <blockquote style="--c: #8bdbe6"><p>“Breathtaking location with 360-degree views of the mountains.”</p><cite>Shiv Sagar, a family of 16, June 2025</cite></blockquote>
-    <blockquote><p>“Bonus points for the sunken living room, it’s the first time I’ve seen one in an Indian Airbnb.”</p><cite>Aman, eight friends, April 2025</cite></blockquote>
-    <blockquote style="--c: #8bcf52"><p>“Everybody in the family from the youngest to the eldest loved the property and its calmness.”</p><cite>Emanuel, a family of ten, September 2025</cite></blockquote>
-    <blockquote style="--c: #ffc21a"><p>“Went for a team outing and had an amazing time! Check-in was super smooth, they made great food and the hospitality was good.”</p><cite>Saven Jude, July 2025</cite></blockquote>
-  </div>
-  <p class="lead">Airbnb Superhost for two years, with 4.8 for cleanliness, check-in, communication and location. We are affiliated to Kerala Tourism.</p>
-</section>
-
-<div class="stripes" aria-hidden="true"></div>
-<section class="block first" aria-labelledby="t-first">
-  <h2 id="t-first">Read this before you start</h2>
-  <div class="caution"><svg viewBox="0 0 120 108" aria-hidden="true"><path d="M60 8 112 100H8z" fill="#1b1747" stroke="#1b1747" stroke-width="14" stroke-linejoin="round"/><path d="M60 22 100 94H20z" fill="#ffc21a"/><path d="M60 44v24" stroke="#1b1747" stroke-width="10" stroke-linecap="round"/><circle cx="60" cy="83" r="6" fill="#1b1747"/></svg><div><p class="dela">May cause one more night</p><cite>“If we could change one thing, it would be to have booked one more night!” Mathen, ten adults and five children, May 2025</cite></div></div>
-  <div class="notes">
+<section class="notes" aria-labelledby="t-notes">
+  <h2 class="fit" id="t-notes"><span>Read this before you start</span></h2>
+  <p>May cause one more night.</p>
+  <cite>“If we could change one thing, it would be to have booked one more night!” Mathen, ten adults and five children, May 2025</cite>
+  <div class="all">
     <div><h3>One price for up to 12</h3><p>₹32,990 a night for the whole villa. Friday, Saturday and Sunday nights are ₹35,990. Each guest after the twelfth adds ₹2,000 a night.</p></div>
     <div><h3>Fits 16</h3><p>In beds and on mattresses we set up before you arrive. Every bedroom has its own bathroom, with hot water.</p></div>
-    <div><h3>Runs in the evenings too</h3><p>Karaoke, carrom, chess and ludo are all in the box. Campfires and barbecues are set up on request, for an extra charge.</p></div>
-    <div><h3>Works outdoors</h3><p>Plantation walks by the streams, trekking, birdwatching, and stargazing on clear nights.</p></div>
-    <div><h3>Keep cosy</h3><p>Evenings are cool up here, so bring something warm. There is Wi-Fi, and a desk in bedroom three.</p></div>
+    <div><h3>Sold separately</h3><p>Meals, which our chef cooks to order, and a campfire or barbecue whenever you ask for one.</p></div>
+    <div><h3>Keep cosy</h3><p>Evenings are cool up here, so bring something warm.</p></div>
     <div><h3>Has steps</h3><p>The two ground-floor bedrooms are reached by outside steps. Tell us if stairs are hard for anyone and we will plan the rooms.</p></div>
-    <div><h3>Pets, offsites, parties</h3><p>Bring up to two pets. Offsites, celebrations and shoots are all possible, just tell us what you have in mind.</p></div>
-    <div><h3>Made by a family</h3><p>Sierra Trails began as our family’s passion project, and we look after every stay ourselves.</p></div>
-    <details><summary>House rules</summary><p>The pool is open from 7 am to 10 pm and the kitchen takes orders until 9 pm. You are welcome to bring your own food, though our staff can’t prepare it for you. Smoking is fine outdoors.</p></details>
+    <div><h3>No assembly needed</h3><p>Check in from 2 pm to 8 pm, check out by 11 am. Beds are made before you arrive.</p><a class="go large" href="book.html" data-book-link>Check dates</a></div>
   </div>
-</section>
-
-<section class="block near" aria-labelledby="t-near">
-  <h2 id="t-near">Sold separately</h2>
-  <p class="lead">Good things nearby that go well with your villa.</p>
-  <ol>
-    <li><b>1.3</b> <small>km</small><h3>Parunthumpara View Point</h3><p>Clifftop views over the Ghats.</p></li>
-    <li><b>10</b> <small>km</small><h3>Sathram</h3><p>Quiet trails and nature safaris.</p></li>
-    <li><b>23</b> <small>km</small><h3>Thekkady</h3><p>Wildlife sanctuary and spice gardens.</p></li>
-    <li><b>32</b> <small>km</small><h3>Gavi</h3><p>Dense forest and eco-tourism trips.</p></li>
-    <li><b>36</b> <small>km</small><h3>Vagamon</h3><p>Rolling meadows and pine forest.</p></li>
-  </ol>
-</section>
-
-<section class="block" id="book" aria-labelledby="t-book">
-  <h2 id="t-book">See what’s in stock</h2>
-  <p class="lead" data-weekends-left></p>
-  <div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://wa.me/919353310139" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p></div>
 </section>
 </main>
 
 <footer>
-  <p class="dela">For ages 0 to 99</p>
   <div class="cols">
     <div><h2>Talk to us</h2><ul><li><a href="https://wa.me/919353310139" target="_blank" rel="noopener">WhatsApp +91 93533 10139</a></li><li><a href="tel:+917025357700">+91 70253 57700</a></li><li><a href="tel:+918590931445">+91 85909 31445</a></li><li><a href="tel:+16172568515">+1 617 256 8515</a></li><li><a href="mailto:sierratrailsindia@gmail.com">sierratrailsindia@gmail.com</a></li></ul></div>
-    <div><h2>Find us</h2><p>Parunthumpara, Idukki<br>Kerala 685 533, India</p></div>
+    <div><h2>Find us</h2><p>Parunthumpara, Idukki<br>Kerala 685 533, India</p><p>We send the exact pickup point once you book.</p></div>
     <div><h2>Follow and read</h2><ul><li><a href="https://www.instagram.com/sierratrailsindia" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://sierratrails.in/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></li></ul></div>
   </div>
-  <p class="end">You can also find us on <a href="https://www.airbnb.com/h/sierratrails" target="_blank" rel="noopener">Airbnb</a>. Prototype for review. Photos are from the current website and listing. The model is our drawing of the villa and its garden, made from those photos.</p>
+  <p class="end">You can also find us on <a href="https://www.airbnb.com/h/sierratrails" target="_blank" rel="noopener">Airbnb</a>. Prototype for review.</p>
 </footer>
 
 <script type="module">
-import { mountBooking } from './shared/booking.js';
-import { loadMenu } from './shared/menu.js';
-import { rooms } from './shared/rooms.js';
-import { snapshot } from './shared/snapshot.js';
-import { nightly, rates, rupees } from './shared/villa.js';
+import { fitHeadings } from './shared/fit.js';
+import { freeWeekends } from './shared/free.js';
+import { people, pictures } from './shared/kit.js';
+import { spaces } from './shared/spaces.js';
+import { nightly, rates, rupees, villa } from './shared/villa.js';
 
 const $ = (selector, within = document) => within.querySelector(selector);
 const $$ = (selector, within = document) => [...within.querySelectorAll(selector)];
 const clamp = (low, value, high) => Math.min(high, Math.max(low, value));
-const node = (tag, className = '', text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
+/** 0 before a, 1 after b, with a soft start and stop in between. */
+const ease = (t, a, b) => {
+  const x = clamp(0, (t - a) / (b - a), 1);
+  return x * x * (3 - 2 * x);
+};
+const make = (tag, className, text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const small = matchMedia('(max-width: 860px)');
-const two = (n) => String(n).padStart(2, '0');
-
-// ---- dates and prices ----
-
-const calendar = $('#calendar');
-const booking = mountBooking(calendar, snapshot);
-const slide = $('#slide');
-function price({ guests: people, adults }) {
-  for (const n of $$('[data-each]')) n.textContent = rupees(nightly(rates.weekend, adults) / people);
-  for (const n of $$('[data-many]')) n.textContent = people;
-  $('[data-week]').textContent = rupees(nightly(rates.weekday, adults) / people);
-  $('#count').textContent = slide.value = people;
-  slide.style.setProperty('--part', `${((people - 1) / 15) * 100}%`);
-}
-calendar.addEventListener('stay', ({ detail }) => {
-  price(detail);
-  gather(detail.guests);
-});
-slide.addEventListener('input', () => booking.setGuests(Number(slide.value)));
-
-// The people pictures: media/kit-people-*.webp, one for every size of group.
-const garden = $('.garden');
-// Where each person joins the picture, in order, as shares of its width and height.
-const ARRIVALS = [
-  [0.261, 0.441], [0.28, 0.43], [0.566, 0.561], [0.606, 0.409], [0.56, 0.584], [0.362, 0.469], [0.694, 0.466], [0.716, 0.446],
-  [0.612, 0.546], [0.537, 0.624], [0.304, 0.486], [0.777, 0.42], [0.601, 0.315], [0.658, 0.529], [0.676, 0.373], [0.429, 0.423],
-];
-let crowd = 12;
-/** Rings the people who have just joined, so nobody is missed among the trees. */
-function welcome(from, to) {
-  if (calm) return;
-  for (let i = from; i < to; i++) {
-    const ring = node('i', 'pop');
-    ring.style.cssText = `left: ${ARRIVALS[i][0] * 100}%; top: ${ARRIVALS[i][1] * 100}%; --wait: ${(i - from) * 0.07}s`;
-    ring.addEventListener('animationend', () => ring.remove());
-    garden.append(ring);
-  }
-}
-async function gather(people) {
-  if (people === crowd) return;
-  const before = crowd;
-  crowd = people;
-  const next = new Image();
-  next.src = `media/kit-people-${two(people)}.webp`;
-  next.alt = $('img', garden).alt;
-  await next.decode().catch(() => {});
-  if (crowd !== people) return;
-  $('img', garden).replaceWith(next);
-  welcome(before, people);
-  const ready = (n) => n >= 1 && n <= 16 && (new Image().src = `media/kit-people-${two(n)}.webp`);
-  ready(people - 1);
-  ready(people + 1);
-}
-price(booking.stay());
-gather(booking.guests);
-new IntersectionObserver(([entry], watch) => {
-  if (!entry.isIntersecting) return;
-  watch.disconnect();
-  welcome(0, crowd);
-}, { threshold: 0.6 }).observe(garden);
-
-// ---- day and night ----
+const sharp = innerWidth * devicePixelRatio > 1100;
 
 const stage = $('.stage');
-const lights = $('.lights');
-const night = $('.toy .night');
-function dusk(on) {
-  night.src ||= small.matches ? night.dataset.small : night.dataset.src;
-  const go = () => {
-    stage.classList.toggle('dark', on);
-    lights.setAttribute('aria-checked', String(on));
-  };
-  if (on) night.decode().then(go, go);
-  else go();
-}
-lights.addEventListener('click', () => dusk(!stage.classList.contains('dark')));
-lights.addEventListener('pointerenter', () => (night.src ||= small.matches ? night.dataset.small : night.dataset.src), { once: true });
+const [house, lamps] = $$('.cam');
 
-// ---- the model comes apart as the page scrolls ----
+// ---- where the camera looks at each stop, where that stop sits on the way down, and when its words come ----
 
-// Frames for big screens are media/kit-seq-*.webp and for phones media/kit-sm-*.webp.
-const set = small.matches ? { name: 'kit-sm', count: 36 } : { name: 'kit-seq', count: 72 };
-// How far apart the model is at each point of the scroll, both from 0 to 1.
-const PACE = [[0, 0], [0.06, 0], [0.24, 0.4], [0.36, 0.47], [0.48, 0.6], [0.6, 0.66], [0.74, 0.8], [1, 1]];
-const STEPS = [0.14, 0.38, 0.6, 0.8];
-const show = $('.show');
-const toy = $('.toy');
-const canvas = $('canvas', toy);
-const brush = canvas.getContext('2d');
-const frames = [];
-const steps = $$('.steps li');
-let drawn = -1; // the still picture shows until the first scroll, because it is sharper
-let wanted = 0;
-
-function frame(i) {
-  frames[i] ??= Object.assign(new Image(), { src: `media/${set.name}-${two(i + 1)}.webp`, onload: () => drawn >= 0 && i === Math.round(wanted) && paint(), decoding: 'async' });
-  return frames[i];
-}
-function paint() {
-  // The nearest frame that has arrived, so the model never blinks out.
-  const i = Math.round(wanted);
-  let best = -1;
-  for (let d = 0; d < set.count && best < 0; d++) for (const k of [i - d, i + d]) if (best < 0 && frames[k]?.complete && frames[k].naturalWidth) best = k;
-  if (best < 0 || best === drawn) return;
-  drawn = best;
-  const picture = frames[best];
-  if (canvas.width !== picture.naturalWidth) canvas.width = canvas.height = picture.naturalWidth;
-  brush.clearRect(0, 0, canvas.width, canvas.height);
-  brush.drawImage(picture, 0, 0);
-  $('.day', toy).style.visibility = 'hidden';
-}
-function apart(p) {
-  const k = clamp(1, PACE.findIndex(([at]) => at >= p), PACE.length - 1);
-  const [[a, from], [b, to]] = [PACE[k - 1], PACE[k]];
-  return from + (to - from) * clamp(0, (p - a) / (b - a), 1);
-}
-let queued = false;
-function scrolled() {
-  queued = false;
-  const p = clamp(0, -show.getBoundingClientRect().top / (show.offsetHeight - innerHeight), 1);
-  const away = p > 0.045;
-  stage.classList.toggle('away', away);
-  if (away && stage.classList.contains('dark')) dusk(false);
-  toy.classList.toggle('apart', p > 0.1);
-  wanted = apart(p) * (set.count - 1);
-  if (p > 0.03 || drawn >= 0) {
-    for (const ahead of [0, 1, 2, -1]) if (wanted + ahead >= 0 && wanted + ahead <= set.count - 1) frame(Math.round(wanted + ahead));
-    paint();
-  }
-  const now = STEPS.findLastIndex((at) => p >= at);
-  steps.forEach((step, i) => step.classList.toggle('on', i === now));
-}
-if (!calm) {
-  addEventListener('scroll', () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(scrolled);
-  }, { passive: true });
-  scrolled();
-  // Every eighth frame first, then the ones between them, once the page itself is ready.
-  const load = async () => {
-    const order = [...new Set([8, 4, 2, 1].flatMap((gap) => Array.from({ length: Math.ceil(set.count / gap) }, (_, i) => i * gap)))];
-    for (let i = 0; i < order.length; i += 4) await Promise.all(order.slice(i, i + 4).map((k) => frame(k).decode().catch(() => {})));
-  };
-  if (document.readyState === 'complete') load();
-  else addEventListener('load', load);
-}
-new IntersectionObserver(([entry]) => document.body.classList.toggle('showing', entry.isIntersecting), { rootMargin: '0px 0px -60% 0px' }).observe(show);
-
-// ---- rooms: the toy on one side, the real photos on the other ----
-
-const stack = $('.stack');
-const names = $('.names');
-const shots = $('.shots');
-const [back, next] = $$('.turn button');
-// Where each room sits in the picture of the open model, as shares of its width and height.
-const SPOTS = {
-  loft: [0.605, 0.338], living: [0.608, 0.492], bed1: [0.711, 0.476], bed2: [0.52, 0.538], bunk: [0.482, 0.486],
-  sunken: [0.597, 0.653], bed3: [0.501, 0.675], bed4: [0.699, 0.62], pool: [0.278, 0.693],
+const PARTY = { view: WIDE.view, phone: [2050, 300, 6780, 3220] }; // the pool has to be in the picture too
+const STOPS = {
+  photo: { at: 0, from: 0, ...WIDE },
+  loft: { at: 1, from: 0.5, view: [4250, 560, 7250, 2560], phone: [4380, 560, 7180, 2560] },
+  first: { at: 2.2, from: 1.6, view: [4300, 1180, 7150, 2960], phone: [4400, 1180, 7080, 2960] },
+  ground: { at: 3.4, from: 2.8, view: [4380, 980, 7080, 3040], phone: [4520, 1020, 7040, 3060] },
+  people: { at: 4.75, from: 4.1, ...PARTY },
+  night: { at: 6, from: 5.45, ...PARTY },
 };
-const lit = {};
-const wide = (file) => Number(file.match(/-(\d+)\.webp$/)[1]);
+const LAST = 6.35;
+const order = Object.keys(STOPS);
+let views = {};
+let now = { s: 1, x: 0, y: 0 };
+let t = 0;
+let step = '';
 
-// From the roof down, as the model comes apart. Each lit room is a picture of its own: media/kit-stack-*.webp.
-for (const { id, name } of ['loft', 'living', 'bed1', 'bed2', 'bunk', 'sunken', 'bed3', 'bed4', 'pool'].map((id) => rooms.find((room) => room.id === id))) {
-  lit[id] = Object.assign(new Image(), { className: 'lit', src: `media/kit-stack-${id}.webp`, alt: '', loading: 'lazy' });
-  stack.append(lit[id]);
-  const button = Object.assign(node('button', '', name), { type: 'button' });
-  button.dataset.room = id;
-  names.append(button);
+// ---- the pieces, from back to front ----
+
+function picture(name, className = '') {
+  const { x, y, w, h, small, large } = pictures[name];
+  const image = Object.assign(new Image(w, h), { className, alt: '', decoding: 'async', src: sharp ? large : small });
+  image.style.cssText = `--x: ${x}; --y: ${y}; --w: ${w}; --h: ${h}`;
+  return image;
 }
-for (const [id, [x, y]] of Object.entries(SPOTS)) {
-  const spot = node('i', 'spot');
-  spot.dataset.room = id;
-  Object.assign(spot.style, { left: `${x * 100}%`, top: `${y * 100}%` });
-  stack.append(spot);
+function group(...names) {
+  const holder = make('div', 'group');
+  holder.append(...names.map((name) => picture(name)));
+  return holder;
 }
-/** The room someone is pointing at: a name, or the nearest spot on the model. */
-function pointedAt(event) {
-  const named = event.target.closest('.names [data-room]');
-  if (named || !event.target.closest('.stack')) return named?.dataset.room;
-  const box = stack.getBoundingClientRect();
-  const away = ([x, y]) => Math.hypot(event.clientX - box.left - x * box.width, event.clientY - box.top - y * box.height);
-  const [id, spot] = Object.entries(SPOTS).sort((a, b) => away(a[1]) - away(b[1]))[0];
-  return away(spot) < box.width * 0.17 ? id : undefined;
+let pieces = null;
+const lights = new Map();
+const crowd = make('div', 'group');
+
+/** Lays the pieces over the photo. Closed, each one shows the photo itself, so nothing seems to change. */
+async function unpack() {
+  await $('.whole').decode().catch(() => {});
+  const plate = picture('plate');
+  const all = { ground: group('groundOpen', 'groundShut'), first: group('firstOpen', 'firstShut', 'canopy'), loft: group('loftOpen', 'loftShut'), roof: group('roof') };
+  const trees = picture('trees');
+  const images = [plate, trees, ...Object.values(all).flatMap((piece) => [...piece.children])];
+  await Promise.all(images.map((image) => image.decode().catch(() => {})));
+  house.append(plate, make('div', 'behind'), all.ground, all.first, all.loft, all.roof, trees, make('div', 'evening'), crowd);
+  pieces = { ...all, trees };
+  if (order.indexOf(step) > 2) prepare('ground');
+  frame();
 }
-function turnable() {
-  const end = shots.scrollWidth - shots.clientWidth;
-  back.disabled = shots.scrollLeft < 8;
-  next.disabled = shots.scrollLeft > end - 8;
+
+/** The lamps of a floor, and the villa at night, are fetched when they are about to be needed. */
+function prepare(floor) {
+  for (const { id, step: on } of ROOMS) {
+    if (on !== floor || lights.has(id)) continue;
+    const light = picture(`lit-${id}`, 'lit');
+    lights.set(id, light);
+    lamps.append(light);
+  }
+  if (floor === 'ground' && pieces && !$('.night')) crowd.before(picture('night', 'night'));
 }
+
+/** Raises a piece straight up, and lets it fade once it is well clear. */
+function lift(piece, share) {
+  piece.style.transform = `translateY(${-62 * share}%)`;
+  piece.style.opacity = 1 - ease(share, 0.62, 1);
+}
+
+function frame() {
+  // The camera holds still at each stop and travels in between.
+  const k = Math.max(0, order.findLastIndex((name) => STOPS[name].at <= t));
+  const [a, b] = [order[k], order[Math.min(k + 1, order.length - 1)]];
+  const share = a === b ? 0 : ease(t, STOPS[a].at + 0.3, STOPS[b].at - 0.12);
+  const [from, to] = [views[a], views[b]];
+  const s = from.s * (to.s / from.s) ** share;
+  const along = from.s === to.s ? share : (s - from.s) / (to.s - from.s);
+  now = { s, x: from.x + (to.x - from.x) * along, y: from.y + (to.y - from.y) * along };
+  for (const cam of [house, lamps]) hold(cam, now);
+
+  if (pieces) {
+    // 0 is in place and 1 is gone. Everything is back before the people arrive.
+    const roof = ease(t, 0.3, 0.95) * (1 - ease(t, 4.3, 4.62));
+    const loft = ease(t, 1.35, 2.08) * (1 - ease(t, 4.08, 4.44));
+    const first = ease(t, 2.55, 3.28) * (1 - ease(t, 3.8, 4.24));
+    lift(pieces.roof, roof);
+    lift(pieces.loft, loft);
+    lift(pieces.first, first);
+    // It is dark under a roof until the roof is off.
+    pieces.loft.style.filter = roof > 0 && roof < 0.9 ? `brightness(${0.5 + 0.5 * ease(roof, 0, 0.6)})` : '';
+    // As soon as the piece above starts to rise, the photo of a floor gives way to its opened inside.
+    pieces.loft.children[1].style.opacity = 1 - ease(roof, 0.04, 0.25);
+    pieces.first.children[1].style.opacity = 1 - ease(loft, 0.04, 0.25);
+    pieces.first.children[2].style.opacity = ease(first, 0, 0.1);
+    pieces.ground.children[1].style.opacity = 1 - ease(first, 0.04, 0.25);
+    pieces.trees.style.opacity = 1 - 0.9 * ease(first, 0.15, 0.7);
+  }
+  stage.style.setProperty('--dusk', ease(t, 5.2, 5.85).toFixed(3));
+  stage.classList.toggle('dark', t > 5.5);
+  const next = order.findLast((name) => t >= STOPS[name].from);
+  if (next !== step) arrive(next);
+  // The numbers belong to a floor that is standing still and open.
+  const still = Math.abs(t - STOPS[step].at) < 0.42;
+  for (const { at, button, step: on } of pins) {
+    button.classList.toggle('on', on === step && still);
+    if (on === step) button.style.transform = `translate(${now.x + at[0] * s}px, ${now.y + at[1] * s}px)`;
+  }
+}
+
+function arrive(next) {
+  step = next;
+  leave();
+  prepare(['people', 'night'].includes(step) ? 'ground' : step);
+  for (const words of $$('.step')) words.classList.toggle('on', words.dataset.step === step);
+  for (const { dataset, ...button } of $$('.floors button').map((element) => ({ element, dataset: element.dataset }))) {
+    const here = dataset.to === (['loft', 'first', 'ground'].includes(step) ? step : 'photo');
+    button.element.toggleAttribute('aria-current', here);
+  }
+  crowd.hidden = !['people', 'night'].includes(step);
+}
+
+// ---- rooms: a number on each, and the real photos behind it ----
+
+const ROOMS = [
+  { id: 'loft', step: 'loft', at: [5880, 1500] },
+  { id: 'living', step: 'first', at: [5674, 1900] },
+  { id: 'bed1', step: 'first', at: [6386, 1765] },
+  { id: 'bed2', step: 'first', at: [5330, 2210] },
+  { id: 'bunk', step: 'first', at: [4870, 1850], turned: true },
+  { id: 'bed3', step: 'ground', at: [5330, 2640], turned: true },
+  { id: 'sunken', step: 'ground', at: [5846, 2400] },
+  { id: 'bed4', step: 'ground', at: [6345, 2190] },
+  { id: 'court', step: 'ground', at: [5250, 1500], turned: true },
+];
+const spaceOf = (id) => spaces.find((space) => space.id === id);
+const pins = ROOMS.map(({ id, step: on, at, turned }, i) => {
+  const button = make('button', turned ? 'pin turned' : 'pin');
+  button.type = 'button';
+  button.setAttribute('aria-pressed', 'false');
+  button.append(make('i', '', i + 1), make('span', '', spaceOf(id).name));
+  button.addEventListener('click', () => (button.getAttribute('aria-pressed') === 'true' ? leave() : enter(id)));
+  $('.pins').append(button);
+  return { id, step: on, at, button };
+});
+
+const card = $('.room');
+let shown = { photos: [], i: 0 };
 function enter(id) {
-  const room = rooms.find((r) => r.id === id);
-  for (const [other, picture] of Object.entries(lit)) picture.classList.toggle('on', other === id);
-  for (const button of $$('[data-room]', chooser)) {
-    if (button.matches('.spot')) button.classList.toggle('on', button.dataset.room === id);
-    else button.setAttribute('aria-pressed', String(button.dataset.room === id));
-  }
-  shots.replaceChildren(...room.photos.flat().map(({ small: s, large, caption, alt, from }) => {
-    const figure = document.createElement('figure');
-    const picture = Object.assign(new Image(), { srcset: `${s} ${wide(s)}w, ${large} ${wide(large)}w`, sizes: '(max-width: 860px) 100vw, 46vw', src: s, alt, loading: 'lazy' });
-    if (from) picture.style.objectPosition = `${from} 50%`;
-    figure.append(picture, node('figcaption', '', caption));
-    return figure;
-  }));
-  shots.scrollLeft = 0;
-  if (!calm) shots.animate({ opacity: [0.2, 1], scale: [0.97, 1] }, { duration: 320, easing: 'ease-out' });
-  $('.real h3').textContent = room.name;
-  $('.real .where').textContent = room.where;
-  $('.real .what').textContent = room.text;
-  $('.real .has').textContent = room.has ?? '';
-  requestAnimationFrame(turnable);
+  const { name, text, has = '', photos } = spaceOf(id);
+  shown = { photos: photos.flat(), i: 0 };
+  $('h3', card).textContent = name;
+  $('.text', card).textContent = text;
+  $('.has', card).textContent = has;
+  turn(0);
+  for (const pin of pins) pin.button.setAttribute('aria-pressed', String(pin.id === id));
+  for (const [room, light] of lights) light.classList.toggle('on', room === id);
+  stage.classList.add('inside');
 }
-const chooser = stack.parentElement;
-chooser.addEventListener('click', (event) => {
-  const id = pointedAt(event);
-  if (id) enter(id);
+function leave() {
+  stage.classList.remove('inside');
+  for (const pin of pins) pin.button.setAttribute('aria-pressed', 'false');
+  for (const light of lights.values()) light.classList.remove('on');
+}
+function turn(by) {
+  const { photos } = shown;
+  shown.i = (shown.i + by + photos.length) % photos.length;
+  const { small, large, caption, alt } = photos[shown.i];
+  Object.assign($('.shot img', card), { src: sharp ? large : small, alt });
+  $('.row p', card).textContent = `${caption} (${shown.i + 1} of ${photos.length})`;
+}
+card.addEventListener('click', ({ target }) => {
+  const button = target.closest('button');
+  if (button?.dataset.turn) turn(Number(button.dataset.turn));
+  else if (button) leave();
 });
-const hint = (id) => {
-  for (const [other, picture] of Object.entries(lit)) picture.classList.toggle('hint', other === id);
-  for (const spot of $$('.spot', stack)) spot.classList.toggle('hint', spot.dataset.room === id);
-};
-chooser.addEventListener('pointermove', (event) => event.pointerType === 'mouse' && hint(pointedAt(event)));
-chooser.addEventListener('pointerleave', () => hint());
-const turn = (way) => shots.scrollBy({ left: way * shots.clientWidth, behavior: calm ? 'instant' : 'smooth' });
-back.addEventListener('click', () => turn(-1));
-next.addEventListener('click', () => turn(1));
-shots.addEventListener('scroll', turnable, { passive: true });
-shots.addEventListener('keydown', (event) => {
-  const way = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-  if (!way) return;
-  event.preventDefault();
-  turn(way);
+addEventListener('keydown', ({ key }) => {
+  if (!stage.classList.contains('inside')) return;
+  if (key === 'Escape') leave();
+  if (key === 'ArrowRight') turn(1);
+  if (key === 'ArrowLeft') turn(-1);
 });
-enter('loft');
 
-// ---- the parts list ----
+// ---- people ----
 
-const NAMES = { veg: 'Vegetarian', egg: 'With egg', meat: 'With meat' };
-loadMenu().then(
-  (menu) => $('.dishes').replaceChildren(
-    ...menu.map(({ group, dishes }) => {
-      const section = node('section');
-      const list = document.createElement('ul');
-      list.append(...dishes.map(({ dish, kind }) => {
-        const line = document.createElement('li');
-        const mark = node('i', `mark ${kind}`);
-        mark.setAttribute('role', 'img');
-        mark.setAttribute('aria-label', NAMES[kind]);
-        line.append(mark, dish);
-        return line;
-      }));
-      section.append(node('h3', '', group), list);
-      return section;
-    }),
-  ),
-  (error) => console.error('The menu could not be read', error),
-);
+const [weekend] = freeWeekends(1);
+if (weekend) $('[data-when]').textContent = weekend.label;
+let many = 8;
+function gather() {
+  while (crowd.children.length > many) crowd.lastChild.remove();
+  for (const { x, y, w, h, src } of people.slice(crowd.children.length, many)) {
+    const person = Object.assign(new Image(), { src, alt: '', className: 'person' });
+    person.style.cssText = `--x: ${x}; --y: ${y}; --w: ${w}; --h: ${h}`;
+    crowd.append(person);
+  }
+  $('.many output').textContent = many;
+  const [fewer, more] = $$('.many button');
+  fewer.disabled = many <= 1;
+  more.disabled = many >= villa.maxGuests;
+  const each = (rate) => rupees(nightly(rate, many) / many);
+  $('[data-price]').textContent = many === 1 ? 'A whole villa for one. We won’t ask.' : `That makes ${each(rates.weekend)} each a night at the weekend, and ${each(rates.weekday)} on other nights.`;
+  const choice = new URLSearchParams({ adults: many, ...(weekend && { in: weekend.checkIn, out: weekend.checkOut }) });
+  for (const link of $$('[data-book-link]')) link.href = `book.html?${choice}`;
+}
+for (const button of $$('.many button')) {
+  button.addEventListener('click', () => {
+    many = clamp(1, many + Number(button.dataset.by), villa.maxGuests);
+    gather();
+  });
+}
+gather();
+
+// ---- scrolling ----
+
+const take = $('.take');
+function read() {
+  const far = clamp(0, -take.getBoundingClientRect().top / (take.offsetHeight - innerHeight), 1) * LAST;
+  // Without motion, the picture changes from stop to stop and never in between.
+  return calm ? STOPS[order.findLast((name) => far >= STOPS[name].from)].at : far;
+}
+function measure() {
+  views = Object.fromEntries(order.map((name) => [name, aim(STOPS[name])]));
+  t = read();
+  frame();
+}
+for (const button of $$('.floors button')) {
+  button.addEventListener('click', () => scrollTo({ top: take.offsetTop + (STOPS[button.dataset.to].at / LAST) * (take.offsetHeight - innerHeight) + 2, behavior: calm ? 'instant' : 'smooth' }));
+}
+let waiting = false;
+addEventListener('scroll', () => {
+  if (waiting) return;
+  waiting = true;
+  requestAnimationFrame(() => {
+    waiting = false;
+    const next = read();
+    if (next === t) return;
+    t = next;
+    frame();
+  });
+}, { passive: true });
+new ResizeObserver(measure).observe(stage);
+unpack();
+
+// ---- in the box ----
+
+const PARTS = [
+  ['roof', 'The roof', 'Lifts off in one piece'],
+  ['loftOpen', 'The loft', 'Comes with its own stairs'],
+  ['firstOpen', 'The first floor', 'Three bedrooms, living, dining and kitchen'],
+  ['groundOpen', 'The ground floor', 'Two bedrooms, the sunken living room and a deck'],
+];
+$('.parts').innerHTML = PARTS.map(([name, title, text]) => {
+  const { small, large, w, h } = pictures[name];
+  return `<figure><img src="${small}" srcset="${small} 1x, ${large} 2x" width="${Math.round(w / 3)}" height="${Math.round(h / 3)}" loading="lazy" alt="${title} of the villa, on its own"><figcaption><b>${title}</b>${text}</figcaption></figure>`;
+}).join('');
+fitHeadings();
 </script>
 </body>
 </html>

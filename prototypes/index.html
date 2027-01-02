@@ -9,8 +9,11 @@
 <link rel="icon" href="media/icon.png">
 <meta name="theme-color" content="#0c0907">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="shared/fit.js">
+<link rel="modulepreload" href="shared/free.js">
+<link rel="modulepreload" href="shared/villa.js">
+<link rel="modulepreload" href="shared/snapshot.js">
 <link rel="stylesheet" href="shared/site.css">
-<link rel="stylesheet" href="shared/tour.css">
 <style>
 /* ---- the pool, from day into night ---- */
 .dusk { position: relative; height: 250svh; color: #fff; --a: 0; --b: 0 }
@@ -96,13 +99,16 @@
 .reel + .arrows { justify-content: flex-end; margin: 18px var(--edge) 0 }
 
 /* ---- the kit ---- */
-.kit { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: 20px clamp(20px, 4vw, 70px); padding: clamp(50px, 7vw, 110px) var(--edge); background: #cfe3ea; color: #10222b; overflow: clip }
+.kit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: 20px clamp(20px, 4vw, 70px); padding: clamp(50px, 7vw, 110px) var(--edge); background: #cfe3ea; color: #10222b; overflow: clip }
 .kit h2 { font-size: clamp(36px, 5vw, 84px); line-height: .95; font-weight: 880; letter-spacing: -.02em; text-wrap: balance }
 .kit .lead { margin: 18px 0 26px }
+.kit > div:first-child { position: sticky; top: 24svh; align-self: start; padding-top: 12svh }
 .kit .go { background: #10222b; color: #fff }
 .kit .go:hover { background: #24404d }
-.kit picture { margin-right: calc(var(--edge) * -1) }
-.kit img { width: 100% }
+/* the real house, floor by floor. Pictures are placed in the pixels of the drone photo */
+.stack { position: relative; width: min(100%, 92svh); aspect-ratio: 2960 / 4660; justify-self: center }
+.stack img { position: absolute; left: calc((var(--x) - 4020) / 2960 * 100%); top: calc((var(--y) + 980) / 4660 * 100%); width: calc(var(--w) / 2960 * 100%); max-width: none; transition: transform 1.5s cubic-bezier(.3, .9, .3, 1) }
+.stack.open img { transform: translateY(var(--go)) }
 
 /* ---- food ---- */
 #food { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); background: var(--clay); color: #fff }
@@ -183,7 +189,8 @@
   .reel img { height: min(58svh, 118vw) }
   .reel figure { max-width: 86vw }
   .reel img.broad { width: 86vw; object-fit: cover }
-  .kit picture { order: -1; margin: 0 calc(var(--edge) * -1) }
+  .stack { order: -1; width: min(100%, 66svh) }
+  .kit > div:first-child { position: static; padding-top: 0 }
   #food > img { aspect-ratio: 4 / 3; min-height: 0 }
   #food > div { padding-left: var(--edge) }
   .said blockquote, .said blockquote:first-child { grid-column: span 12 }
@@ -238,7 +245,7 @@
 <section class="yours" aria-labelledby="t-yours">
   <div class="open">
     <h2 id="t-yours">Five bedrooms, a loft made of glass, a pool at the edge of the slope.</h2>
-    <p class="lead">And five acres of hillside around them, about 1,040 metres up in the Western Ghats. Once your group arrives, there is nobody else here.</p>
+    <p class="lead">And five acres of hillside around them, about 1,040 metres up in the Western Ghats. We host one group at a time, so there are never any other guests.</p>
   </div>
   <div class="above">
     <picture><source media="(max-width: 860px)" srcset="media/above-tall-800.webp 800w, media/above-tall-1200.webp 1200w" sizes="100vw"><img src="media/above-1200.webp" srcset="media/above-1200.webp 1200w, media/above-1800.webp 1800w, media/above-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" alt="The villa’s pool terrace from straight above: a turquoise pool with a timber deck around it, a smaller pool, lawns and the grey metal roof of the house, with thick green forest beside it"></picture>
@@ -246,6 +253,7 @@
   </div>
 </section>
 
+<link rel="stylesheet" href="shared/tour.css">
 <section id="house" aria-labelledby="t-house">
   <h2 class="fit" id="t-house"><span>Look around the house</span></h2>
   <p class="lead">Pick a room and its lights come on.</p>
@@ -260,10 +268,10 @@
 <section class="kit" aria-labelledby="t-kit">
   <div>
     <h2 id="t-kit">We made a photo you can take apart.</h2>
-    <p class="lead">Lift the roof, the loft and each floor off the real house, look into every room and put your people in it. Measured from 80 drone photos, so everything is where it really is.</p>
+    <p class="lead">Lift the roof, the loft and each floor off the real house, look into every room and put your people in it. It was measured from 80 drone photos.</p>
     <a class="go large" href="kit.html">Open the weekend kit</a>
   </div>
-  <picture><img src="media/loft-dormers-800.webp" srcset="media/loft-dormers-800.webp 800w, media/loft-dormers-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 56vw" width="1400" height="933" loading="lazy" alt="The villa from the air, seen from the south-west"></picture>
+  <div class="stack" role="img" aria-label="The villa taken apart: the roof above the glass loft, the first floor and the ground floor, with all the rooms and furniture visible"></div>
 </section>
 
 <section id="food" aria-labelledby="t-food">
@@ -337,6 +345,7 @@
 
 <script type="module">
 import { fit, fitHeadings, forget } from './shared/fit.js';
+import { pictures } from './shared/kit.js';
 import { addArrows } from './shared/row.js';
 import { spaces } from './shared/spaces.js';
 import { mountTour } from './shared/tour.js';
@@ -446,7 +455,7 @@ new ResizeObserver(hang).observe(stage);
 // ---- from above: the places were measured from the drone photos, in hundredths of the picture ----
 
 const PLACES = [
-  ['Pool, 8.4 m long', 51.3, 45, 50, 45],
+  ['Pool, 8.5 m long', 51.3, 45, 50, 45],
   ['Sunken seat', 59.4, 58.5, 40, 60, 'left back'],
   ['Timber deck', 48, 70.5, 31, 51, 'left back'],
   ['Benches', 68.6, 47, 53, 70, 'ahead'],
@@ -485,6 +494,19 @@ reel.innerHTML = NIGHT.map(([name, broad, caption, alt]) => {
   return `<figure><img class="${broad ? 'broad' : ''}" src="media/${name}-${small}.webp" srcset="media/${name}-${small}.webp ${small}w, media/${name}-${large}.webp ${large}w" sizes="${broad ? '(max-width: 860px) 86vw, 93svh' : '(max-width: 860px) 70vw, 47svh'}" width="${w}" height="${h}" loading="lazy" alt="${alt}"><figcaption>${caption}</figcaption></figure>`;
 }).join(''); // media/lamp-wall-*.webp media/stone-arch-*.webp media/steps-*.webp media/house-night-*.webp media/pool-long-*.webp
 addArrows(reel);
+
+// ---- the kit: the floors move apart when they come into view ----
+
+const stack = $('.stack');
+stack.innerHTML = [['groundOpen', 900], ['firstOpen', 270], ['loftOpen', -330], ['roof', -1130]].map(([name, go]) => {
+  const { x, y, w, h, small, large } = pictures[name];
+  return `<img src="${small}" srcset="${small} ${Math.round(w * 0.31)}w, ${large} ${Math.round(w / 2)}w" sizes="(max-width: 860px) 90vw, 44vw" style="--x: ${x}; --y: ${y}; --w: ${w}; --go: ${((go / h) * 100).toFixed(1)}%" width="${Math.round(w / 2)}" height="${Math.round(h / 2)}" loading="lazy" alt="">`;
+}).join('');
+new IntersectionObserver(([entry], watch) => {
+  if (!entry.isIntersecting) return;
+  watch.disconnect();
+  stack.classList.add('open');
+}, { threshold: 0.45 }).observe(stack);
 
 // ---- the menu ----
 

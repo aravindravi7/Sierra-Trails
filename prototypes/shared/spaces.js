@@ -73,9 +73,9 @@ export const spaces = [
     id: 'sunken',
     name: 'Sunken living room',
     where: 'Ground floor, in the middle',
-    text: 'Step down into leather sofas beside a glowing copper wall, then fold the doors right back and walk out onto the deck.',
+    text: 'Step down into leather sofas beside a glowing copper-coloured wall, then fold the doors right back and walk out onto the deck.',
     photos: [
-      wide('sunken-wall', 'Leather sofas and a copper wall', 'Two brown leather sofas in a sunken floor, facing a copper wall crossed by lines of light'),
+      wide('sunken-wall', 'Leather sofas and a glowing wall', 'Two brown leather sofas in a sunken floor, facing a copper wall crossed by lines of light'),
       [tall('sunken-sofa', 'The wall is its own lamp', 'The sunken seating seen from above its timber edge, copper wall at the back'), tall('sunken-open', 'Seen from the deck', 'Folding timber doors half open at night, the lit room behind them')],
       wide('sunken-doors', 'Doors onto the deck', 'Timber doors folded open to a deck above the trees'),
     ],
