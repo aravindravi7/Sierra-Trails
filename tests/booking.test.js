@@ -16,6 +16,17 @@ test('adds up a stay night by night', () => {
   assert.equal(quote('2027-01-22', '2027-01-22').total, 0);
 });
 
+test('the price covers twelve guests aged 10 and over, and each one more is charged every night', () => {
+  const two = (adults) => quote('2027-01-22', '2027-01-24', adults).total;
+  assert.equal(two(1), two(12));
+  assert.equal(two(13), two(12) + 2 * rates.extra);
+  assert.equal(two(16), two(12) + 4 * 2 * rates.extra);
+  const stay = { name: 'Priya', checkIn: '2027-01-22', checkOut: '2027-01-24' };
+  assert.match(enquiry({ ...stay, adults: 14, kids: 0 }), /₹79,980, with 2 extra guests$/);
+  assert.match(enquiry({ ...stay, adults: 12, kids: 4 }), /₹71,980$/); // kids under 10 don't count
+  assert.match(invitation({ ...stay, adults: 14, kids: 2 }), /₹79,980 in total, ₹4,999 each for 16 of us\./);
+});
+
 test('the WhatsApp message carries the name, dates, group and price', () => {
   const message = enquiry({ name: 'Priya', checkIn: '2027-01-22', checkOut: '2027-01-24', adults: 10, kids: 3 });
   assert.match(message, /^Hi Sierra Trails, I’m Priya\. /);

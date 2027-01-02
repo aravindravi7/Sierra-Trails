@@ -291,7 +291,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
 <section class="villa-photo" id="villa">
   <div class="band"><h2>This is the villa on the pin</h2></div>
   <picture><source media="(max-width: 700px)" srcset="media/dusk-tall-788.webp" width="788" height="1704"><img src="media/dusk-1920.webp" srcset="media/dusk-1000.webp 1000w, media/dusk-1920.webp 1920w" sizes="100vw" width="1920" height="1278" loading="lazy" alt="The villa at dusk, three glass gables lit up on a wooded slope with green hills behind"></picture>
-  <ul class="quick"><li>The whole house is yours, with no other guests</li><li>Five bedrooms, each with its own bathroom</li><li>A private infinity pool</li><li>Breakfast included, and a chef for the rest</li></ul>
+  <ul class="quick"><li>The whole house is yours, with no other guests</li><li>Five bedrooms, each with its own bathroom</li><li>A private infinity pool</li><li>A chef in the house, cooking to order</li></ul>
 </section>
 
 <section class="sleep" id="house">
@@ -335,7 +335,7 @@ footer small { grid-column: 1 / -1; font-size: 14px; color: #9fb0a7; border-top:
       <figure><img src="media/clear-1600.webp" srcset="media/clear-900.webp 900w, media/clear-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 48vw" width="1600" height="1067" loading="lazy" alt="Cloud filling the valley below the villa in the morning"><figcaption>The valley in the morning</figcaption></figure>
     </div>
     <div class="facts">
-      <p><b>Food.</b> Breakfast is included. Our in-house chef cooks to order, from Kerala dishes to barbecue and plenty more, and the full kitchen is yours to use. <a href="https://wa.me/919353310139?text=Hi%20Sierra%20Trails%2C%20could%20you%20send%20me%20the%20current%20food%20menu%3F" target="_blank" rel="noopener">Get the current menu on WhatsApp</a>.</p>
+      <p><b>Food.</b> Our in-house chef cooks to order, from breakfast to barbecue and plenty more, and the full kitchen is yours to use. <a href="https://wa.me/919353310139?text=Hi%20Sierra%20Trails%2C%20could%20you%20send%20me%20the%20current%20food%20menu%3F" target="_blank" rel="noopener">Get the current menu on WhatsApp</a>.</p>
       <p><b>On foot.</b> Plantation walks, trekking into the grassland, birdwatching, and stargazing on clear nights.</p>
       <p><b>Evenings.</b> Karaoke, carrom, chess and ludo. We can set up a campfire or barbecue for an extra charge.</p>
     </div>
@@ -454,7 +454,6 @@ board.append(
 // ---- the dollhouse fills up: beds first, then a mattress in each room, then the rest ----
 
 const party = document.querySelector('#party');
-const weekend = quote('2027-01-22', '2027-01-24').total; // any Friday to Sunday costs the same
 const ask = document.querySelector('.ask');
 const beds = [...document.querySelectorAll('.beds')].map((row) => {
   const [inBeds, onMattresses] = row.dataset.beds.split(' ').map(Number);
@@ -463,16 +462,16 @@ const beds = [...document.querySelectorAll('.beds')].map((row) => {
 });
 const places = [...beds.flatMap((row) => [...row.querySelectorAll('i:not(.mat)')]), ...beds.flatMap((row) => [...row.querySelectorAll('.mat')].slice(0, 1)), ...beds.flatMap((row) => [...row.querySelectorAll('.mat')].slice(1))];
 
-function seat(guests) {
+function seat({ guests, adults }) {
   party.value = guests;
   fill(party);
   places.forEach((spot, i) => spot.classList.toggle('in', i < guests));
   ask.querySelector('output').textContent = guests;
-  ask.querySelector('.each b').textContent = rupees(weekend / guests);
+  ask.querySelector('.each b').textContent = rupees(quote('2027-01-22', '2027-01-24', adults).total / guests); // any Friday to Sunday costs the same
   ask.querySelector('.btn').textContent = `Check dates for ${guests}`;
 }
 party.addEventListener('input', () => booking.setGuests(Number(party.value)));
-slot.addEventListener('stay', ({ detail }) => seat(detail.guests));
+slot.addEventListener('stay', ({ detail }) => seat(detail));
 seat(booking.guests);
 
 // ---- the hills ----

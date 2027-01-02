@@ -31,7 +31,7 @@ Then open <http://localhost:8000/prototypes/kit.html>.
 
 ## Change facts and prices
 
-- `prototypes/shared/villa.js` holds the group size, WhatsApp number and the direct price per night, one figure for Friday, Saturday and Sunday nights and one for the rest.
+- `prototypes/shared/villa.js` holds the group size, WhatsApp number and the direct price per night, one figure for Friday, Saturday and Sunday nights and one for the rest, with how many guests it covers and what each extra one adds.
 - `prototypes/shared/rooms.js` holds the rooms, their photos and descriptions for the house tour.
 - `prototypes/shared/enquiry.js` writes the WhatsApp message people send, from their name, dates, adults and kids.
 - `prototypes/shared/snapshot.js` holds the booked dates the prototypes show. They are a copy of the Airbnb calendar on 1 January 2027 and don't update.

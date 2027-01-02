@@ -1,7 +1,7 @@
 import { createAvailability } from '../../src/lib/calendar/availability.js';
 import { addDays, dateIn, weekday } from '../../src/lib/calendar/dates.js';
 import { enquiry, invitation, plural, whatsAppLink } from './enquiry.js';
-import { isWeekendNight, quote, rates, rupees, villa } from './villa.js';
+import { extraGuests, isWeekendNight, quote, rates, rupees, villa } from './villa.js';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -39,7 +39,7 @@ const COMPONENT = `
       <button type="button" data-turn="1" aria-label="Later months">${arrow('M9.5 5.5 16 12l-6.5 6.5')}</button>
     </div>
     <div class="bk-months" data-bk="months"></div>
-    <p class="bk-rates">Fri, Sat and Sun nights ${rupees(rates.weekend)}. Other nights ${rupees(rates.weekday)}.</p>
+    <p class="bk-rates">Fri, Sat and Sun nights ${rupees(rates.weekend)}. Other nights ${rupees(rates.weekday)}. That covers ${rates.covers} guests, and each one more is ${rupees(rates.extra)} a night.</p>
     <p class="bk-say" role="status" data-bk="say"></p>
     <div class="bk-quick">
       <p id="bk-quick-label">Free weekends</p>
@@ -188,16 +188,17 @@ export function mountBooking(slot, { busy, readOn }) {
       button.disabled = button.dataset.by === '1' ? full : stay[button.dataset.who] <= least;
     }
 
-    const price = checkOut && quote(checkIn, checkOut);
+    const price = checkOut && quote(checkIn, checkOut, adults);
+    const extras = extraGuests(adults);
     const each = price && `${rupees(price.total / price.nights / guests())} each a night for ${guests()}`;
     part.price.hidden = !price;
     if (price) {
       const longer = addDays(checkOut, 1);
       part.total.textContent = rupees(price.total);
       part.nights.textContent = `for ${plural(price.nights, 'night')}, the whole villa`;
-      part.each.textContent = each;
+      part.each.textContent = extras ? `${each}, including ${plural(extras, 'extra guest')}` : each;
       part.more.hidden = !calendar.canStay(checkIn, longer);
-      part.more.textContent = `Stay one more night for ${rupees(quote(checkOut, longer).total)}`;
+      part.more.textContent = `Stay one more night for ${rupees(quote(checkOut, longer, adults).total)}`;
     }
 
     part.message.textContent = enquiry(stay);

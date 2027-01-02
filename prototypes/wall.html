@@ -323,7 +323,7 @@ footer { padding: 34px var(--edge) 110px; background: #1b2247; color: #cdd5ff; f
       <a class="btn" href="#book" data-book>Open the calendar</a>
     </header>
     <div class="board" data-board hidden><h3>Coming weekends</h3><div class="weekends"></div></div>
-    <div class="painted"><h3>One price for everyone</h3><p>₹32,990 a night for the whole villa. Friday, Saturday and Sunday nights are ₹35,990.</p></div>
+    <div class="painted"><h3>One price for up to 12</h3><p>₹32,990 a night for the whole villa. Friday, Saturday and Sunday nights are ₹35,990. Each guest after the twelfth adds ₹2,000 a night.</p></div>
     <figure class="photo" style="--r: 1.25"><img src="media/deck-chair-700.webp" srcset="media/deck-chair-700.webp 700w, media/deck-chair-1100.webp 1100w" sizes="420px" width="700" height="933" alt="An empty chair on the balcony above a valley full of cloud" loading="lazy"><figcaption>This seat is free</figcaption></figure>
     <blockquote class="painted"><p>“If we could change one thing, it would be to have booked one more night!”</p><cite>Mathen, ten adults and five children, May 2025</cite></blockquote>
     <div class="painted"><h3>Arriving and leaving</h3><p>Check in from 2 pm to 8 pm, check out by 11 am. We send the exact pickup point once you book.</p></div>
@@ -380,7 +380,7 @@ import { loadMenu } from './shared/menu.js';
 import { snapshot } from './shared/snapshot.js';
 import { rooms } from './shared/rooms.js';
 import { mountTour } from './shared/tour.js';
-import { quote, rates, rupees } from './shared/villa.js';
+import { nightly, quote, rates, rupees } from './shared/villa.js';
 
 const $ = (selector, within = document) => within.querySelector(selector);
 const $$ = (selector, within = document) => [...within.querySelectorAll(selector)];
@@ -527,25 +527,25 @@ $('header button', house).addEventListener('click', () => house.close());
 
 const calendar = $('#calendar');
 const booking = mountBooking(calendar, snapshot);
-let people = booking.guests;
+let { guests: people, adults } = booking.stay();
 
 function price() {
   $('[data-many]').textContent = people;
   const [fewer, more] = $$('.step button');
   fewer.disabled = people <= 2;
   more.disabled = people >= 16;
-  $('[data-each]').textContent = `${rupees(rates.weekend / people)} each a night at the weekend, ${rupees(rates.weekday / people)} on other nights`;
+  $('[data-each]').textContent = `${rupees(nightly(rates.weekend, adults) / people)} each a night at the weekend, ${rupees(nightly(rates.weekday, adults) / people)} on other nights`;
   const free = booking.weekends(10).find((w) => w.free);
   if (free) {
-    const { total, nights } = quote(free.checkIn, free.checkOut);
+    const { total, nights } = quote(free.checkIn, free.checkOut, adults);
     $('[data-weekend-price]').textContent = `${rupees(total / people)} each for ${people} of you, ${nights} nights`;
   }
 }
 calendar.addEventListener('stay', ({ detail }) => {
-  people = detail.guests;
+  ({ guests: people, adults } = detail);
   price();
   const plan = $('[data-plan]');
-  plan.textContent = detail.checkOut ? `${rupees(quote(detail.checkIn, detail.checkOut).total / detail.guests)} each for your dates` : '';
+  plan.textContent = detail.checkOut ? `${rupees(quote(detail.checkIn, detail.checkOut, detail.adults).total / detail.guests)} each for your dates` : '';
 });
 $('.step').addEventListener('click', (event) => {
   const by = Number(event.target.closest('button')?.dataset.by ?? 0);

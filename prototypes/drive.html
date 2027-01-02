@@ -301,7 +301,7 @@ footer .end { margin-top: 28px; font-size: 16px }
 <section class="panel" id="know" style="--of: #8f1f3d" aria-labelledby="t-know">
   <div class="in"><h2 class="lettered" id="t-know">Good to know, OK</h2>
   <div class="know">
-    <div><h3>One price for everyone</h3><p>₹32,990 a night for the whole villa. Friday, Saturday and Sunday nights are ₹35,990.</p></div>
+    <div><h3>One price for up to 12</h3><p>₹32,990 a night for the whole villa. Friday, Saturday and Sunday nights are ₹35,990. Each guest after the twelfth adds ₹2,000 a night.</p></div>
     <div><h3>The last stretch</h3><p>Park at the supervised spot where the tar ends. Our Pajero brings everyone the rest of the way, and drops you back when you leave.</p></div>
     <div><h3>Arriving and leaving</h3><p>Check in from 2 pm to 8 pm, check out by 11 am. We send the exact pickup point once you book.</p></div>
     <div><h3>Room for 16</h3><p>In beds and on mattresses we set up before you arrive. Every bedroom has its own bathroom, with hot water.</p></div>
@@ -338,7 +338,7 @@ import { loadMenu } from './shared/menu.js';
 import { openRoad } from './shared/road.js';
 import { snapshot } from './shared/snapshot.js';
 import { mountTour } from './shared/tour.js';
-import { rates, rupees } from './shared/villa.js';
+import { nightly, rates, rupees } from './shared/villa.js';
 
 const $ = (selector, within = document) => within.querySelector(selector);
 const node = (tag, className = '', text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
@@ -363,8 +363,9 @@ $('[data-art=peacock]').innerHTML = art.peacock();
 
 mountTour($('.tour'));
 const booking = mountBooking($('#calendar'), snapshot);
-$('#calendar').addEventListener('stay', ({ detail }) => ($('[data-each]').textContent = rupees(rates.weekend / detail.guests)));
-$('[data-each]').textContent = rupees(rates.weekend / booking.guests);
+const share = ({ adults, guests }) => ($('[data-each]').textContent = rupees(nightly(rates.weekend, adults) / guests));
+$('#calendar').addEventListener('stay', ({ detail }) => share(detail));
+share(booking.stay());
 
 const NAMES = { veg: 'Vegetarian', egg: 'With egg', meat: 'With meat' };
 loadMenu().then(

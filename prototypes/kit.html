@@ -323,7 +323,7 @@ footer .end { margin-top: 30px; font-size: 16px; color: #cfcbf5 }
       <h2 id="t-people">Add your people</h2>
       <div class="many"><output id="count" for="slide">12</output><span>of you</span></div>
       <input class="slide" id="slide" type="range" min="1" max="16" value="12" aria-label="How many people are coming">
-      <p class="each"><b data-each>₹2,999</b> each a night at the weekend, <span data-week>₹2,749</span> on other nights. The villa costs the same however many you are.</p>
+      <p class="each"><b data-each>₹2,999</b> each a night at the weekend, <span data-week>₹2,749</span> on other nights. That covers 12 guests, and each one more adds ₹2,000 a night.</p>
       <a class="btn" href="#book" data-book><span>Check dates for <span data-many>12</span></span></a>
     </div>
     <div class="garden"><img src="media/kit-people-12.webp" width="1100" height="871" loading="lazy" alt="Toy people around the pool, balconies and campfire of the toy villa"></div>
@@ -365,7 +365,7 @@ footer .end { margin-top: 30px; font-size: 16px; color: #cfcbf5 }
   <h2 id="t-first">Read this before you start</h2>
   <div class="caution"><svg viewBox="0 0 120 108" aria-hidden="true"><path d="M60 8 112 100H8z" fill="#1b1747" stroke="#1b1747" stroke-width="14" stroke-linejoin="round"/><path d="M60 22 100 94H20z" fill="#ffc21a"/><path d="M60 44v24" stroke="#1b1747" stroke-width="10" stroke-linecap="round"/><circle cx="60" cy="83" r="6" fill="#1b1747"/></svg><div><p class="dela">May cause one more night</p><cite>“If we could change one thing, it would be to have booked one more night!” Mathen, ten adults and five children, May 2025</cite></div></div>
   <div class="notes">
-    <div><h3>One price for everyone</h3><p>₹32,990 a night for the whole villa. Friday, Saturday and Sunday nights are ₹35,990.</p></div>
+    <div><h3>One price for up to 12</h3><p>₹32,990 a night for the whole villa. Friday, Saturday and Sunday nights are ₹35,990. Each guest after the twelfth adds ₹2,000 a night.</p></div>
     <div><h3>Fits 16</h3><p>In beds and on mattresses we set up before you arrive. Every bedroom has its own bathroom, with hot water.</p></div>
     <div><h3>Runs in the evenings too</h3><p>Karaoke, carrom, chess and ludo are all in the box. Campfires and barbecues are set up on request, for an extra charge.</p></div>
     <div><h3>Works outdoors</h3><p>Plantation walks by the streams, trekking, birdwatching, and stargazing on clear nights.</p></div>
@@ -411,7 +411,7 @@ import { mountBooking } from './shared/booking.js';
 import { loadMenu } from './shared/menu.js';
 import { rooms } from './shared/rooms.js';
 import { snapshot } from './shared/snapshot.js';
-import { rates, rupees } from './shared/villa.js';
+import { nightly, rates, rupees } from './shared/villa.js';
 
 const $ = (selector, within = document) => within.querySelector(selector);
 const $$ = (selector, within = document) => [...within.querySelectorAll(selector)];
@@ -426,15 +426,15 @@ const two = (n) => String(n).padStart(2, '0');
 const calendar = $('#calendar');
 const booking = mountBooking(calendar, snapshot);
 const slide = $('#slide');
-function price(people) {
-  for (const n of $$('[data-each]')) n.textContent = rupees(rates.weekend / people);
+function price({ guests: people, adults }) {
+  for (const n of $$('[data-each]')) n.textContent = rupees(nightly(rates.weekend, adults) / people);
   for (const n of $$('[data-many]')) n.textContent = people;
-  $('[data-week]').textContent = rupees(rates.weekday / people);
+  $('[data-week]').textContent = rupees(nightly(rates.weekday, adults) / people);
   $('#count').textContent = slide.value = people;
   slide.style.setProperty('--part', `${((people - 1) / 15) * 100}%`);
 }
 calendar.addEventListener('stay', ({ detail }) => {
-  price(detail.guests);
+  price(detail);
   gather(detail.guests);
 });
 slide.addEventListener('input', () => booking.setGuests(Number(slide.value)));
@@ -472,7 +472,7 @@ async function gather(people) {
   ready(people - 1);
   ready(people + 1);
 }
-price(booking.guests);
+price(booking.stay());
 gather(booking.guests);
 new IntersectionObserver(([entry], watch) => {
   if (!entry.isIntersecting) return;

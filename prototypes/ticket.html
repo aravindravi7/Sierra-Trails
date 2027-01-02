@@ -371,7 +371,7 @@ footer :focus-visible, .printer :focus-visible, #house :focus-visible { outline-
 <section class="roll torn" style="--paper: var(--green)" aria-labelledby="t-small">
   <h2 class="fit" id="t-small"><span>The small print is nice</span></h2>
   <div class="small in">
-    <div><h3>One price for everyone</h3><p>₹32,990 a night for the whole villa. Friday, Saturday and Sunday nights are ₹35,990.</p></div>
+    <div><h3>One price for up to 12</h3><p>₹32,990 a night for the whole villa. Friday, Saturday and Sunday nights are ₹35,990. Each guest after the twelfth adds ₹2,000 a night.</p></div>
     <div><h3>Arriving and leaving</h3><p>Check in from 2 pm to 8 pm, check out by 11 am.</p></div>
     <div><h3>Room for 16</h3><p>In beds and on mattresses we set up before you arrive. Every bedroom has its own bathroom, with hot water.</p></div>
     <div><h3>Your kitchen or ours</h3><p>Our chef cooks to order and you only pay for what you ask for. The full kitchen is yours too.</p></div>
@@ -455,7 +455,7 @@ const inSentence = (dish) => (/^(American|Kerala)/.test(dish) ? dish : dish[0].t
 
 function sentence() {
   const people = stay.adults + stay.kids;
-  const total = stay.checkOut && quote(stay.checkIn, stay.checkOut).total;
+  const total = stay.checkOut && quote(stay.checkIn, stay.checkOut, stay.adults).total;
   return {
     who: trip.party.say(people),
     villa: 'with a villa to ourselves',
@@ -851,7 +851,7 @@ function fill() {
   at('for').textContent = trip.plan.label;
   at('eat').textContent = trip.dish;
   if (stay.checkOut) {
-    const { total, nights } = quote(stay.checkIn, stay.checkOut);
+    const { total, nights } = quote(stay.checkIn, stay.checkOut, stay.adults);
     at('in').replaceChildren(...day(stay.checkIn));
     at('out').replaceChildren(...day(stay.checkOut));
     at('fare').replaceChildren(rupees(total), node('small', '', `${plural(nights, 'night')}, ${rupees(total / stay.guests)} each`));
