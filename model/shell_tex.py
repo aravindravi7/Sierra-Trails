@@ -1,7 +1,7 @@
 """makes the textures for shell.py and parts.py from the drone photos (run once: python shell_tex.py). Everything lands in tex/."""
 from mytools import *; import roofgeo as G
 from scipy.ndimage import median_filter, gaussian_filter
-R = .006; X0, X1, Y0, Y1 = -9.3, 9.3, -7.0, 12.0; TEX = HERE + 'tex/'
+SLATE = 'slate'; R = .006; X0, X1, Y0, Y1 = -9.3, 9.3, -7.0, 12.0; TEX = HERE + 'tex/'
 def grid(): nx, ny = round((X1 - X0) / R), round((Y1 - Y0) / R); return np.meshgrid(X0 + (np.arange(nx) + .5) * R, Y1 - (np.arange(ny) + .5) * R)
 def ortho(n, x, y, z):
     """colours photo n shows at the roof points, and where it really sees them"""
@@ -58,7 +58,8 @@ def deck():
     save(d, 'deck'); print('   size m', w * .005, h * .005)
 def slate():
     """10 x 3 whole tiles of the real paving (0094), laid three times with a shift; the light corners softened so that the repeat does not show"""
-    d = rectify(['0094'], (-10, 5.3, -1.43), (1, 0, 0), (0, 1, 0), 7.2, 2.9, .005, 'first')[152:387, 499:1285]; d = flat(d, 60); m = d.mean((0, 1)); k = d - m; k = np.where(k > 0, 15 * np.tanh(k / 22), k * .9); g = (m + k).clip(0, 255); t = 79; g = np.concatenate([g, np.roll(g, 3 * t, 1), np.roll(g, 6 * t, 1)[:, ::-1]]); save(g, 'slate'); print('   size m', g.shape[1] * .005, g.shape[0] * .005)
+    d = rectify(['0094'], (-10, 5.3, -1.43), (1, 0, 0), (0, 1, 0), 7.2, 2.9, .005, 'first')[152:387, 499:1285]; d = flat(d, 60); m = d.mean((0, 1)); k = d - m; k = np.where(k > 0, 15 * np.tanh(k / 22), k * .9); g = (m + k).clip(0, 255); t = 79; g = np.concatenate([g, np.roll(g, 3 * t, 1), np.roll(g, 6 * t, 1)[:, ::-1]]); q = g / 255.; q = np.where(q <= .04045, q / 12.92, ((q + .055) / 1.055) ** 2.4) * (.750, .739, .730); g = np.where(q <= .0031308, q * 12.92, 1.055 * q ** (1 / 2.4) - .055) * 255.      # matched to 0099 with the site rendered alone
+    save(g, SLATE); print('   size m', g.shape[1] * .005, g.shape[0] * .005)
     d = rectify(['0100'], (-10.5, .9, -1.43), (1, 0, 0), (0, 1, 0), 3.2, 3.4, .005, 'first')[30:330, 10:430]; save(wrap(flat(d, 50), 60, 60), 'lawn')
 def tiles():
     p = rectify(['0180'], (-5.25 + .046 * 1.95, 1.95, 1.9), (-.046, -1, 0), (0, 0, 1), .9, .75, .0015, 'first').astype(np.float32); u = np.zeros((408, 408, 3), np.float32); u[:373] = p[127:500, 59:467]; u[382:408] = p[101:127, 59:467]; u[370:382] = u[366:370].mean(0) * np.linspace(1, 0, 12)[:, None, None] + u[382:386].mean(0) * np.linspace(0, 1, 12)[:, None, None]; g = cv2.GaussianBlur(u, (0, 0), 90, borderType=cv2.BORDER_WRAP if 0 else cv2.BORDER_REFLECT); u = u / g * g.mean((0, 1)); save(u, 'pattern')
@@ -86,6 +87,11 @@ def boards():
     save(b + g[..., None], 'platform'); n = 600; im = np.zeros((n, n), np.float32)
     for s_, a in ((2, 2.2), (9, 2.0), (40, 2.0)): q = np.fft.ifft2(np.fft.fft2(rng.normal(0, 1, (n, n))) * np.exp(-2 * (np.pi * s_) ** 2 * (np.fft.fftfreq(n)[:, None] ** 2 + np.fft.fftfreq(n)[None] ** 2))).real; im += q / q.std() * a
     save(np.array([186, 184, 179]) + im[..., None], 'screed')
+def brick():
+    """planter brick tile, 41.4 x 7.4 cm in half bond, straightened from night photo 06899 (camera in cam_court.json); night light and colour taken out, so the day colour comes from gains.json"""
+    CAM['06899'] = json.load(open(HERE + 'cam_court.json'))['99']; b = np.array([.377, 8.076, -.967]); d = np.array([.970, .243, 0]); d /= np.linalg.norm(d); o = b - d * 2.2; o[2] = -.967 - .47
+    im = rectify(['06899'], o, d, (0, 0, 1), 2.2, .47, .0015, 'first').astype(np.float32)[3:200, 914:1466]; g = im @ np.array([.3, .59, .11], np.float32); g = g / cv2.GaussianBlur(g, (0, 0), 55, borderType=cv2.BORDER_REFLECT); g = 1 + (g - 1) * .9
+    g = g[..., None] * 118.; f = g[:, ::-1]; sheet = np.concatenate([np.concatenate([g, f], 1), np.concatenate([f, g], 1)]); save(np.repeat(sheet, 3, 2), 'brick'); print('   size m', sheet.shape[1] * .0015, sheet.shape[0] * .0015)
 if __name__ == '__main__':
     import sys
-    for f in (sys.argv[1:] or ('roof', 'stones', 'deck', 'slate', 'tiles', 'boards')): globals()[f]()
+    for f in (sys.argv[1:] or ('roof', 'stones', 'deck', 'slate', 'tiles', 'boards', 'brick')): globals()[f]()

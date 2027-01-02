@@ -106,8 +106,8 @@
 .kit .go { background: #10222b; color: #fff }
 .kit .go:hover { background: #24404d }
 /* the real house, floor by floor. Pictures are placed in the pixels of the drone photo */
-.stack { position: relative; width: min(100%, 92svh); aspect-ratio: 2960 / 4660; justify-self: center }
-.stack img { position: absolute; left: calc((var(--x) - 4020) / 2960 * 100%); top: calc((var(--y) + 980) / 4660 * 100%); width: calc(var(--w) / 2960 * 100%); max-width: none; transition: transform 1.5s cubic-bezier(.3, .9, .3, 1) }
+.stack { position: relative; width: min(100%, 92svh); aspect-ratio: 2960 / 4800; justify-self: center }
+.stack img { position: absolute; left: calc((var(--x) - 4020) / 2960 * 100%); top: calc((var(--y) + 980) / 4800 * 100%); width: calc(var(--w) / 2960 * 100%); max-width: none; transition: transform 1.5s cubic-bezier(.3, .9, .3, 1) }
 .stack.open img { transform: translateY(var(--go)) }
 
 /* ---- food ---- */
@@ -189,7 +189,7 @@
   .reel img { height: min(58svh, 118vw) }
   .reel figure { max-width: 86vw }
   .reel img.broad { width: 86vw; object-fit: cover }
-  .stack { order: -1; width: min(100%, 66svh) }
+  .stack { order: -1; width: min(100%, 66svh); margin-bottom: 18px }
   .kit > div:first-child { position: static; padding-top: 0 }
   #food > img { aspect-ratio: 4 / 3; min-height: 0 }
   #food > div { padding-left: var(--edge) }

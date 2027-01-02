@@ -23,27 +23,27 @@ def only(parts):
     for c in bpy.context.scene.collection.children: c.hide_viewport = c.hide_render = c.name not in parts
 if mode == 'rays':
     from mathutils.bvhtree import BVHTree
-    c = S.CAM['0099']; f, cx, cy, *_ = c['p']; O = Vector(c['C']); R = np.array(c['R']); u = (CROP[0] + (np.arange(W) + .5) * 2 - cx) / f; v = (CROP[1] + (np.arange(H) + .5) * 2 - cy) / f; soup = {}
+    c = S.CAM['0099']; f, cx, cy, *_ = c['p']; O = Vector(c['C']); R = np.array(c['R']); u = (CROP[0] + (np.arange(W) + .5) * 2 - cx) / f; v = (CROP[1] + (np.arange(H) + .5) * 2 - cy) / f; soup = {}; STUFF = []
     def triangles(name):
         """all faces of one collection as one list, modifiers applied"""
         if name not in soup:
-            V, F, k = [], [], 0; dg = bpy.context.evaluated_depsgraph_get()
+            V, F, T, k = [], [], [], 0; dg = bpy.context.evaluated_depsgraph_get()
             for o in bpy.data.collections[name].all_objects:
                 if o.type != 'MESH': continue
-                e = o.evaluated_get(dg); m = e.to_mesh(); m.calc_loop_triangles(); a = np.empty(len(m.vertices) * 3, np.float32); m.vertices.foreach_get('co', a); q = np.array(o.matrix_world); V.append(a.reshape(-1, 3) @ q[:3, :3].T + q[:3, 3]); b = np.empty(len(m.loop_triangles) * 3, np.int32); m.loop_triangles.foreach_get('vertices', b); F.append(b.reshape(-1, 3) + k); k += len(m.vertices); e.to_mesh_clear()
-            soup[name] = np.concatenate(V), np.concatenate(F)
+                e = o.evaluated_get(dg); m = e.to_mesh(); m.calc_loop_triangles(); a = np.empty(len(m.vertices) * 3, np.float32); m.vertices.foreach_get('co', a); q = np.array(o.matrix_world); V.append(a.reshape(-1, 3) @ q[:3, :3].T + q[:3, 3]); b = np.empty(len(m.loop_triangles) * 3, np.int32); m.loop_triangles.foreach_get('vertices', b); F.append(b.reshape(-1, 3) + k); t = (m.materials[0].name if m.materials and m.materials[0] else '-'); STUFF.append(t) if t not in STUFF else None; T.append(np.full(len(m.loop_triangles), STUFF.index(t), np.int16)); k += len(m.vertices); e.to_mesh_clear()
+            soup[name] = np.concatenate(V), np.concatenate(F), np.concatenate(T)
         return soup[name]
     for name in names:
-        parts = OUT + ['terrace'] if name == 'full' else name.split('+'); need([p for p in parts if not bpy.data.collections.get(p)]); bpy.context.view_layer.update(); V, F, L = [], [], []; k = 0
-        for p in parts: a, b = triangles(p); V.append(a); F.append(b + k); L.append(np.full(len(b), ORDER.index(p), np.int8)); k += len(a)
-        V, F, L = np.concatenate(V), np.concatenate(F), np.concatenate(L); tree = BVHTree.FromPolygons(V.tolist(), F.tolist(), all_triangles=True); print(name, len(F), 'faces', round(time.time() - t0), 's', flush=True); D = np.full((H, W), np.nan, np.float32); K = np.full((H, W), -1, np.int8); cast = tree.ray_cast
+        parts = OUT + ['terrace'] if name == 'full' else name.split('+'); need([p for p in parts if not bpy.data.collections.get(p)]); bpy.context.view_layer.update(); V, F, L, T = [], [], [], []; k = 0
+        for p in parts: a, b, t = triangles(p); T.append(t); V.append(a); F.append(b + k); L.append(np.full(len(b), ORDER.index(p), np.int8)); k += len(a)
+        V, F, L, T = np.concatenate(V), np.concatenate(F), np.concatenate(L), np.concatenate(T); M = np.full((H, W), -1, np.int16); tree = BVHTree.FromPolygons(V.tolist(), F.tolist(), all_triangles=True); print(name, len(F), 'faces', round(time.time() - t0), 's', flush=True); D = np.full((H, W), np.nan, np.float32); K = np.full((H, W), -1, np.int8); cast = tree.ray_cast
         uv = (V - np.array(O)) @ R.T; uv = uv[:, :2] / uv[:, 2:3] * f + [cx, cy]; x0, y0, x1, y1 = (np.array([uv[:, 0].min() - CROP[0], uv[:, 1].min() - CROP[1], uv[:, 0].max() - CROP[0], uv[:, 1].max() - CROP[1]]) / 2).astype(int) + [-2, -2, 3, 3]
         for j in range(max(0, y0), min(H, y1)):
             a, b = max(0, x0), min(W, x1); d = np.stack([u[a:b], np.full(b - a, v[j]), np.ones(b - a)], -1) @ R; d /= np.linalg.norm(d, axis=1, keepdims=True)
             for i, w in enumerate(d.tolist()):
                 h = cast(O, w)
-                if h[3] is not None: D[j, a + i] = h[3]; K[j, a + i] = L[h[2]]
-        np.savez_compressed(HERE + f'work/rays-{name}.npz', D=D, L=K); print('rays', name, round(float((K >= 0).mean()), 3), round(time.time() - t0), 's', flush=True)
+                if h[3] is not None: D[j, a + i] = h[3]; K[j, a + i] = L[h[2]]; M[j, a + i] = T[h[2]]
+        np.savez_compressed(HERE + f'work/rays-{name}.npz', D=D, L=K, M=M, mats=np.array(STUFF)); print('rays', name, round(float((K >= 0).mean()), 3), round(time.time() - t0), 's', flush=True)
 elif mode in ('day', 'lamp', 'evening'):
     spp = int(os.environ.get('SPP', 48)); wide = int(os.environ.get('WIDE', W))
     if mode == 'day':

@@ -155,7 +155,7 @@ body { background: var(--sky); color: var(--deep) }
 <main>
 <section class="take" aria-label="The villa, taken apart">
   <div class="stage">
-    <div class="cam" data-cam="house"><picture><source media="(max-width: 860px) and (max-aspect-ratio: 5/4), (max-aspect-ratio: 1/1)" srcset="media/kit-photo-tall-900.webp 900w, media/kit-photo-tall-1500.webp 1500w" sizes="140vw"><img class="whole" src="media/kit-photo-1600.webp" srcset="media/kit-photo-1600.webp 1600w, media/kit-photo-2800.webp 2800w" sizes="100vw" width="8064" height="4536" fetchpriority="high" alt="The villa from the air: a grey metal roof with two gables, glass ends, white walls and balconies, with the turquoise pool beside it and a grassy hill behind"></picture></div>
+    <div class="cam" data-cam="house"><picture><source media="(max-width: 860px) and (max-aspect-ratio: 5/4), (max-aspect-ratio: 1/1)" srcset="media/kit-photo-tall-1050.webp 1050w, media/kit-photo-tall-1500.webp 1500w" sizes="140vw"><img class="whole" src="media/kit-photo-1600.webp" srcset="media/kit-photo-1600.webp 1600w, media/kit-photo-2800.webp 2800w" sizes="100vw" width="8064" height="4536" fetchpriority="high" alt="The villa from the air: a grey metal roof with two gables, glass ends, white walls and balconies, with the turquoise pool beside it and a grassy hill behind"></picture></div>
     <div class="edge"></div>
     <div class="dim"></div>
     <div class="cam" data-cam="lights"></div>
@@ -189,7 +189,9 @@ body { background: var(--sky); color: var(--deep) }
       const [left, top, right, bottom] = tall.matches ? phone : view;
       const free = tall.matches ? { x: 0, y: 64, w, h: h - 64 - 285 } : { x: w * 0.4, y: 82, w: w * 0.6, h: h - 116 };
       const s = Math.min(free.w / (right - left), free.h / (bottom - top));
-      return { s, x: free.x + free.w / 2 - ((left + right) / 2) * s, y: free.y + free.h / 2 - ((top + bottom) / 2) * s };
+      const x = free.x + free.w / 2 - ((left + right) / 2) * s;
+      // In a low, wide window the photo still has to reach the right edge.
+      return { s, x: Math.max(x, w - PHOTO.w * s), y: free.y + free.h / 2 - ((top + bottom) / 2) * s };
     }
     const hold = (cam, { s, x, y }) => (cam.style.transform = `translate(${x}px, ${y}px) scale(${(s * PHOTO.w) / 1344})`);
     hold(document.querySelector('.cam'), aim(WIDE));
@@ -298,13 +300,16 @@ const crowd = make('div', 'group');
 /** Lays the pieces over the photo. Closed, each one shows the photo itself, so nothing seems to change. */
 async function unpack() {
   await $('.whole').decode().catch(() => {});
+  await new Promise((done) => requestAnimationFrame(() => setTimeout(done, 60))); // the photo is on screen before anything else is fetched
   const plate = picture('plate');
   const all = { ground: group('groundOpen', 'groundShut'), first: group('firstOpen', 'firstShut', 'canopy'), loft: group('loftOpen', 'loftShut'), roof: group('roof') };
+  const garden = picture('garden'); // the wall, pots and chairs that stand in front of the house
   const trees = picture('trees');
-  const images = [plate, trees, ...Object.values(all).flatMap((piece) => [...piece.children])];
+  const images = [plate, garden, trees, ...Object.values(all).flatMap((piece) => [...piece.children])];
   await Promise.all(images.map((image) => image.decode().catch(() => {})));
-  house.append(plate, make('div', 'behind'), all.ground, all.first, all.loft, all.roof, trees, make('div', 'evening'), crowd);
-  pieces = { ...all, trees };
+  house.append(plate, make('div', 'behind'), all.ground, all.first, all.loft, all.roof, garden, trees, make('div', 'evening'), crowd);
+  pieces = all;
+  gather();
   if (order.indexOf(step) > 2) prepare('ground');
   frame();
 }
@@ -352,8 +357,8 @@ function frame() {
     pieces.first.children[1].style.opacity = 1 - ease(loft, 0.04, 0.25);
     pieces.first.children[2].style.opacity = ease(first, 0, 0.1);
     pieces.ground.children[1].style.opacity = 1 - ease(first, 0.04, 0.25);
-    pieces.trees.style.opacity = 1 - 0.9 * ease(first, 0.15, 0.7);
   }
+  crowd.hidden = t < 4.58; // nobody steps onto a floor that is still in the air
   stage.style.setProperty('--dusk', ease(t, 5.2, 5.85).toFixed(3));
   stage.classList.toggle('dark', t > 5.5);
   const next = order.findLast((name) => t >= STOPS[name].from);
@@ -371,11 +376,11 @@ function arrive(next) {
   leave();
   prepare(['people', 'night'].includes(step) ? 'ground' : step);
   for (const words of $$('.step')) words.classList.toggle('on', words.dataset.step === step);
-  for (const { dataset, ...button } of $$('.floors button').map((element) => ({ element, dataset: element.dataset }))) {
-    const here = dataset.to === (['loft', 'first', 'ground'].includes(step) ? step : 'photo');
-    button.element.toggleAttribute('aria-current', here);
+  const floor = ['loft', 'first', 'ground'].includes(step) ? step : 'photo';
+  for (const button of $$('.floors button')) {
+    if (button.dataset.to === floor) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
   }
-  crowd.hidden = !['people', 'night'].includes(step);
 }
 
 // ---- rooms: a number on each, and the real photos behind it ----
@@ -446,7 +451,7 @@ if (weekend) $('[data-when]').textContent = weekend.label;
 let many = 8;
 function gather() {
   while (crowd.children.length > many) crowd.lastChild.remove();
-  for (const { x, y, w, h, src } of people.slice(crowd.children.length, many)) {
+  for (const { x, y, w, h, src } of pieces ? people.slice(crowd.children.length, many) : []) {
     const person = Object.assign(new Image(), { src, alt: '', className: 'person' });
     person.style.cssText = `--x: ${x}; --y: ${y}; --w: ${w}; --h: ${h}`;
     crowd.append(person);

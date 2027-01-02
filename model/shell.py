@@ -41,7 +41,7 @@ def mats():
         porch=surf('porch sheet', rgb='#8d8784', rough=.45), lean=surf('grey sheet', rgb='#7b8290', rough=.5), blue=surf('blue sheet', rgb='#6f93b8', rough=.42), sky=surf('skylight', rgb='#8e938c', rough=.3),
         white=surf('white wall', rgb='#f1f2f4', rough=.75), clad=surf('cladding', 'tex/cladding.webp', (2.013, 2.82), rough=.8, bump=.012), rubble=surf('rubble', 'tex/rubble.webp', (2.16, 1.48), rough=.9, bump=.03), deck=surf('deck', 'tex/deck.webp', (1.9, .89), rough=.5), tread=surf('deck steps', 'tex/deck.webp', (1.9, .89), rough=.5, turn=math.pi / 2),
         slate=surf('slate', 'tex/slate.webp', (3.93, 3.525), rough=.6), lawn=surf('lawn', 'tex/lawn.webp', (1.8, 1.2), rough=.95, bump=.03), pattern=surf('patterned tile', 'tex/pattern.webp', (.612, .612), rough=.35), border=surf('border tile', 'tex/pattern.webp', (.612, .612), rough=.35), floor=surf('loft floor', 'tex/floor.webp', (2.4, 2.4), rough=.3),
-        btile=surf('balcony tile', 'tex/balcony.webp', (2.4, 1.4), rough=.42), plaster=surf('plaster', rgb='#d9d8d2', rough=.85), concrete=surf('concrete', rgb='#a19c96', rough=.85), landing=surf('landing floor', rgb='#77726f', rough=.8), kerb=surf('planter brick', rgb='#8c8c8c', rough=.85), oldwall=surf('old stone wall', 'tex/rubble.webp', (2.16, 1.48), rough=.95, bump=.03), eave=surf('sheet end', rgb='#4b3d33', rough=.9), sill=surf('sill', rgb='#c59a7a', rough=.6), navy=surf('navy sheet', rgb='#1b2233', rough=.5), stair=surf('stair tread', rgb='#8b93a4', rough=.5), bluewall=surf('blue wall', rgb='#7da3cd', rough=.8), chairwood=surf('chair wood', rgb='#8c5937', rough=.55), railwood=surf('rail wood', rgb='#c07f42', rough=.45),
+        btile=surf('balcony tile', 'tex/balcony.webp', (2.4, 1.4), rough=.42), plaster=surf('plaster', rgb='#d9d8d2', rough=.85), concrete=surf('concrete', rgb='#a19c96', rough=.85), landing=surf('landing floor', rgb='#77726f', rough=.8), kerb=surf('planter brick', 'tex/brick.webp', (1.656, .591), rough=.85, bump=.006, shift=(0, .636)), kerbdark=surf('planter brick dark', 'tex/brick.webp', (1.656, .591), rough=.7, bump=.006, shift=(0, .636)), oldwall=surf('old stone wall', 'tex/rubble.webp', (2.16, 1.48), rough=.95, bump=.03), eave=surf('sheet end', rgb='#4b3d33', rough=.9), sill=surf('sill', rgb='#c59a7a', rough=.6), navy=surf('navy sheet', rgb='#1b2233', rough=.5), stair=surf('stair tread', rgb='#8b93a4', rough=.5), bluewall=surf('blue wall', rgb='#7da3cd', rough=.8), chairwood=surf('chair wood', rgb='#8c5937', rough=.55), railwood=surf('rail wood', rgb='#c07f42', rough=.45),
         door=surf('door timber', rgb='#b06a33', rough=.45), dim=surf('dim room', rgb='#6d6a64', rough=.9), dimfloor=surf('dim floor', rgb='#4b2f20', rough=.5), plastic=surf('black plastic', rgb='#0d0e10', rough=.38, spec=.35), pvc=surf('pipe', rgb='#c9cdd0', rough=.5), table=surf('table top', rgb='#6f6a66', rough=.5), leg=surf('table leg', rgb='#3b2a20', rough=.5), slatwood=surf('slat wood', rgb='#a5713f', rough=.5), platform=surf('platform boards', 'tex/platform.webp', (2.4, 1.2), rough=.55), platedge=surf('platform edge', rgb='#7b4629', rough=.45), screed=surf('screed', 'tex/screed.webp', (3., 3.), rough=.9), walltop=surf('wall top', rgb='#e4e3df', rough=.85), fieldstone=surf('field stone', 'tex/rubble.webp', (2.16, 1.48), rough=.95, bump=.03), cement=surf('cement top', rgb='#a79f92', rough=.9), flash=surf('flashing', rgb='#9b8e86', rough=.5), earth=surf('earth', rgb='#6b5d4d', rough=.95))
 # ------------------------------------------------------------------ sheets with real ribs
 def cross(ring, ax, t):
@@ -84,9 +84,9 @@ def strip(name, pts, down, out, mat, c, top=0.):
         for a in (p, q): V += [a + u, a + u + o, a - w + o, a - w]
         F += [(k, k + 4, k + 5, k + 1), (k + 1, k + 5, k + 6, k + 2), (k + 2, k + 6, k + 7, k + 3), (k + 3, k + 7, k + 4, k), (k, k + 1, k + 2, k + 3), (k + 7, k + 6, k + 5, k + 4)]
     return mesh(name, V, F, mat, c)
-def gutter(name, a, b, out, mat, c, w=.13, h=.12):
+def gutter(name, a, b, out, mat, c, w=.13, h=.10, tuck=.08):
     """white gutter from a to b (top inner edge), 'out' = level direction away from the roof"""
-    a, b, o = Vector(a), Vector(b), Vector((*out, 0)).normalized(); d = (b - a).normalized(); prof = [(0, 0), (.012, -h), (w * .72, -h), (w * .8, -h * .55), (w, -h * .45), (w, 0), (w - .014, 0), (w - .02, -h * .4), (w * .72, -h * .5), (w * .66, -h + .012), (.024, -h + .012), (.012, 0)]
+    a, b, o = Vector(a), Vector(b), Vector((*out, 0)).normalized(); a, b = a - o * tuck, b - o * tuck; d = (b - a).normalized(); prof = [(0, 0), (.012, -h), (w * .72, -h), (w * .8, -h * .55), (w, -h * .45), (w, 0), (w - .014, 0), (w - .02, -h * .4), (w * .72, -h * .5), (w * .66, -h + .012), (.024, -h + .012), (.012, 0)]
     V = [p + o * x + Vector((0, 0, z)) for p in (a, b) for x, z in prof]; n = len(prof); F = [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]; m = mesh(name, V, F, mat, c)
     for p in (a, b): mesh(name + ' end', [p + o * x + Vector((0, 0, z)) for x, z in prof[:6]], [tuple(range(6))], mat, c)
     L = (b - a).length
@@ -96,15 +96,16 @@ def gutter(name, a, b, out, mat, c, w=.13, h=.12):
 hx = {}
 def roof_plan():
     """plan rings of all sheets, with their valleys worked out from the slopes"""
-    ra = float(G.ridge(G.zAW, G.zAE, np.array(-3.))); rb = float(G.ridge(G.zBW, G.zBE, np.array(-3.))); rw = float(G.ridge(G.zWW, G.zWE, np.array(6.)))
+    ra = float(G.ridge(G.zAW, G.zAE, np.array(-3.))); rb = float(G.ridge(G.zBW, G.zBE, np.array(-3.))); rw = float(G.ridge(G.zWW, G.zWE, np.array(6.))); rx = lambda f, g, y: float(G.ridge(f, g, np.array(float(y))))      # the ridges run a little askew: their true x at the front and back end
+    raF, raB, rbF, rbB, rwN = rx(G.zAW, G.zAE, G.A[1]), rx(G.zAW, G.zAE, -.3), rx(G.zBW, G.zBE, G.B[1]), rx(G.zBW, G.zBE, -.3), rx(G.zWW, G.zWE, G.WN[1])
     def val(f, x, y0, y1, g=G.zS):        # y where slope f meets the main slope at a given x
         for _ in range(50): m = (y0 + y1) / 2; (y0, y1) = (m, y1) if (g(x, m) - f(x, m)) * (1 if g is G.zS else -1) < 0 else (y0, m)
         return (y0 + y1) / 2
-    yA, yB = val(G.zAW, ra, -3, 0), val(G.zBW, rb, -3, 0); yW = val(G.zWW, rw, 0, 5, G.zN); v = lambda f, x: val(f, x, -6, 0); w = lambda f, x: val(f, x, 0, 7, G.zN)
+    yA, yB = val(G.zAW, raB, -3, 0), val(G.zBW, rbB, -3, 0); yW = val(G.zWW, rw, 0, 5, G.zN); v = lambda f, x: val(f, x, -6, 0); w = lambda f, x: val(f, x, 0, 7, G.zN)
     A, AW, AE, B, BW, BE = G.A, G.AW, G.AE, G.B, G.BW, G.BE; c0, c1, c2, c3 = CHEEK; ys = SILL_Y; XC = (-2.95, 6.42)
-    return dict(ra=ra, rb=rb, rw=rw, yA=yA, yB=yB, yW=yW, AW=[(ra, A[1]), (ra, yA), (AW[0], v(G.zAW, AW[0])), AW], AE=[(ra, A[1]), AE, (AE[0], v(G.zAE, AE[0])), (ra, yA)], BW=[(rb, B[1]), (rb, yB), (BW[0], v(G.zBW, BW[0])), BW], BE=[(rb, B[1]), BE, (BE[0], v(G.zBE, BE[0])), (rb, yB)],
-        hA=[(ra, yA), (c0, v(G.zAW, c0)), (c0, ys), (c1, ys), (c1, v(G.zAE, c1))], hB=[(rb, yB), (c2, v(G.zBW, c2)), (c2, ys), (c3, ys), (c3, v(G.zBE, c3))],
-        WW=[(rw, yW), (rw, G.WN[1]), G.WWN, (G.WWN[0], 6.30)], WE=[(rw, yW), (6.60, 6.40), G.WEN, (rw, G.WN[1])], hN=[(rw, yW), (-2.977, 6.30), (-2.977, 6.5), (6.60, 6.5), (6.60, 6.40)])
+    return dict(ra=ra, rb=rb, rw=rw, yA=yA, yB=yB, yW=yW, raF=raF, raB=raB, rbF=rbF, rbB=rbB, rwN=rwN, AW=[(raF, A[1]), (raB, yA), (AW[0], v(G.zAW, AW[0])), AW], AE=[(raF, A[1]), AE, (AE[0], v(G.zAE, AE[0])), (raB, yA)], BW=[(rbF, B[1]), (rbB, yB), (BW[0], v(G.zBW, BW[0])), BW], BE=[(rbF, B[1]), BE, (BE[0], v(G.zBE, BE[0])), (rbB, yB)],
+        hA=[(raB, yA), (c0, v(G.zAW, c0)), (c0, ys), (c1, ys), (c1, v(G.zAE, c1))], hB=[(rbB, yB), (c2, v(G.zBW, c2)), (c2, ys), (c3, ys), (c3, v(G.zBE, c3))],
+        WW=[(rw, yW), (rwN, G.WN[1]), G.WWN, (G.WWN[0], 6.30)], WE=[(rw, yW), (6.60, 6.40), G.WEN, (rwN, G.WN[1])], hN=[(rw, yW), (-2.977, 6.30), (-2.977, 6.5), (6.60, 6.5), (6.60, 6.40)])
 CHEEK = (-5.60, -1.17, .60, 5.02); SILL_Y = -5.235
 WINDOW = [(-.86, -4.93), (.33, -4.95), (.33, -3.55), (-.86, -3.55)]      # glass pane lying in the main slope between the two dormers
 def build_roof(c='roof'):
@@ -128,31 +129,31 @@ def build_roof(c='roof'):
     fl_ = [(.345, -5.0), (.575, -5.0), (.575, -3.75), (.345, -3.75)]; poly('flashing', [(x, y, float(G.zS(x, y)) + .036) for x, y in fl_], m['flash'], c)
     # ridge caps
     def cap(name, a, b, f, g, side, w=.26, axis='x'):
-        V = []; off = .036
+        V = []; off = .030
         for p in (a, b):
-            for s, h in ((-w, 0), (-.05, 0), (0, .022), (.05, 0), (w, 0)):
+            for s, h in ((-w, 0), (-.05, 0), (0, .016), (.05, 0), (w, 0)):
                 x, y = (p[0], p[1] + s) if axis == 'x' else (p[0] + s, p[1]); q = f if s < 0 else g if s > 0 else None; z = float(q(x, y)) if q else float(f(p[0], p[1])) - .02; V.append((x, y, z + off + h))
         o = mesh(name, V, [(i, i + 1, i + 6, i + 5) if axis == 'x' else (i + 5, i + 6, i + 1, i) for i in range(4)], m['cap'], c); s = o.modifiers.new('t', 'SOLIDIFY'); s.thickness = .012; s.offset = -1
-    cap('ridge main', (-9.0, .03), (8.99, -.05), G.zS, G.zN, 0); cap('ridge A', (R['ra'], G.A[1]), (R['ra'], R['yA'] - .1), G.zAW, G.zAE, 0, .25, 'y'); cap('ridge B', (R['rb'], G.B[1]), (R['rb'], R['yB'] - .1), G.zBW, G.zBE, 0, .25, 'y'); cap('ridge wing', (R['rw'], G.WN[1]), (R['rw'], R['yW'] + .1), G.zWW, G.zWE, 0, .28, 'y')
+    cap('ridge main', (-9.0, .03), (8.99, -.05), G.zS, G.zN, 0); cap('ridge A', (R['raF'], G.A[1]), (R['raB'], R['yA'] - .1), G.zAW, G.zAE, 0, .25, 'y'); cap('ridge B', (R['rbF'], G.B[1]), (R['rbB'], R['yB'] - .1), G.zBW, G.zBE, 0, .25, 'y'); cap('ridge wing', (R['rwN'], G.WN[1]), (R['rw'], R['yW'] + .1), G.zWW, G.zWE, 0, .28, 'y')
     # black edge boards: outer board at the sheet edge, and the steel rafter a little further in
     def edge(name, a, b, f, inn, down=.2):
-        q = lambda p, d=0.: (p[0], p[1], float(f(*p)) + d); strip(name, [q(a), q(b)], down, (inn[0] * .035, inn[1] * .035), m['black'], c, top=.032)
+        q = lambda p, d=0.: (p[0] - inn[0] * .008, p[1] - inn[1] * .008, float(f(*p)) + d); strip(name, [q(a), q(b)], down, (inn[0] * .035, inn[1] * .035), m['black'], c, top=.046)
         a2, b2 = [(p[0] + inn[0] * .34, p[1] + inn[1] * .34) for p in (a, b)]; strip(name + ' inner', [q(a2, -.10), q(b2, -.10)], .11, (inn[0] * .05, inn[1] * .05), m['steel'], c)
     edge('edge WS', G.RW, G.SW, G.zS, (1, 0)); edge('edge WN', G.RW, G.NW, G.zN, (1, 0)); edge('edge ES', G.RE, G.SE, G.zS, (-1, 0)); edge('edge EN', G.RE, G.NE, G.zN, (-1, 0))
-    for n, f, a, b in (('AW', G.zAW, (R['ra'], G.A[1]), G.AW), ('AE', G.zAE, (R['ra'], G.A[1]), G.AE), ('BW', G.zBW, (R['rb'], G.B[1]), G.BW), ('BE', G.zBE, (R['rb'], G.B[1]), G.BE)): edge('edge ' + n, a, b, f, (0, 1), .17)
-    for n, f, b in (('WW', G.zWW, G.WWN), ('WE', G.zWE, G.WEN)): edge('edge ' + n, (R['rw'], G.WN[1]), b, f, (0, -1), .17)
+    for n, f, a, b in (('AW', G.zAW, (R['raF'], G.A[1]), G.AW), ('AE', G.zAE, (R['raF'], G.A[1]), G.AE), ('BW', G.zBW, (R['rbF'], G.B[1]), G.BW), ('BE', G.zBE, (R['rbF'], G.B[1]), G.BE)): edge('edge ' + n, a, b, f, (0, 1), .17)
+    for n, f, b in (('WW', G.zWW, G.WWN), ('WE', G.zWE, G.WEN)): edge('edge ' + n, (R['rwN'], G.WN[1]), b, f, (0, -1), .17)
     tube('apex W', [(-9.0, .03, 7.20), (-9.0, .03, 7.33)], .018, m['black'], c, True)
-    for x, y in ((R['ra'], G.A[1]), (R['rb'], G.B[1])): tube('apex', [(x, y, 6.80), (x, y, 7.03)], (.03, .02), m['black'], c, True)
+    for x, y in ((R['raF'], G.A[1]), (R['rbF'], G.B[1])): tube('apex', [(x, y, 6.80), (x, y, 7.01)], (.03, .02), m['black'], c, True)
     # gutters
     z = lambda f, p, d=.015: (p[0], p[1], float(f(*p)) + d); u = lambda p, dx=0, dy=0: (p[0] + dx, p[1] + dy)
     for f, a, b, o in ((G.zS, G.SW, G.SE, (0, -1)), (G.zWW, G.WWN, (-2.977, 6.33), (-1, 0)), (G.zAW, G.AW, R['AW'][2], (-1, 0)), (G.zBW, G.BW, R['BW'][2], (-1, 0)), (G.zAE, G.AE, R['AE'][2], (1, 0)), (G.zBE, G.BE, R['BE'][2], (1, 0))): strip('sheet end', [(a[0] + o[0] * .004, a[1] + o[1] * .004, float(f(*a)) + .012), (b[0] + o[0] * .004, b[1] + o[1] * .004, float(f(*b)) + .012)], .07, (o[0] * .006, o[1] * .006), m['eave'], c)
     gutter('gutter front', z(G.zS, u(G.SW, 0, -.012), -.03), z(G.zS, u(G.SE, 0, -.012), -.03), (0, -1), m['gutter'], c); gutter('gutter back', z(G.zN, u(G.NW, 0, -.03)), z(G.zN, (-2.98, 6.32 - .03)), (0, 1), m['gutter'], c)
-    gutter('gutter wing W', z(G.zWW, (-2.99, 6.36), -.03), z(G.zWW, (-2.99, 9.80), -.03), (-1, 0), m['gutter'], c); gutter('gutter wing E', z(G.zWE, (6.60, 6.5)), z(G.zWE, (6.60, 9.79)), (1, 0), m['gutter'], c)
+    gutter('gutter wing W', z(G.zWW, (-2.99, 6.36), -.03), z(G.zWW, (-2.99, 9.80), -.03), (-1, 0), m['gutter'], c, tuck=.06); gutter('gutter wing E', z(G.zWE, (6.60, 6.5)), z(G.zWE, (6.60, 9.79)), (1, 0), m['gutter'], c)
     for n, f, e, r, s in (('AW', G.zAW, G.AW, R['AW'][2], -1), ('AE', G.zAE, G.AE, R['AE'][2], 1), ('BW', G.zBW, G.BW, R['BW'][2], -1), ('BE', G.zBE, G.BE, R['BE'][2], 1)):
-        gutter('gutter ' + n, z(f, (e[0] + s * .012, e[1] + .0), -.03), z(f, (e[0] + s * .012, r[1] - .04), -.03), (s, 0), m['gutter'], c, .12, .115); p = Vector(z(f, (e[0] + s * .045, e[1] + .12))); tube('outlet', [p + Vector((0, 0, -.11)), p + Vector((0, 0, -.19))], .052, m['gutter'], c, sides=12)
+        gutter('gutter ' + n, z(f, (e[0] + s * .012, e[1] + .0), -.03), z(f, (e[0] + s * .012, r[1] - .04), -.03), (s, 0), m['gutter'], c, .12, .105, .045); p = Vector(z(f, (e[0] + s * .045, e[1] + .12))); tube('outlet', [p + Vector((0, 0, -.11)), p + Vector((0, 0, -.19))], .052, m['gutter'], c, sides=12)
     tube('outlet', [(-2.99, 9.66, 1.08), (-2.99, 9.66, .99)], .055, m['gutter'], c, sides=12)
     porch(c)
-PORCH = dict(r0=(-9.30, 1.55), r1=(-7.19, 1.52), s0=(-8.72, -.035), s1=(-7.19, 0.0), n0=(-8.60, 3.09), n1=(-7.40, 3.09))
+PORCH = dict(r0=(-9.26, 1.56), r1=(-7.19, 1.52), s0=(-8.72, -.035), s1=(-7.19, 0.0), n0=(-8.60, 3.09), n1=(-7.40, 3.09))
 def zPS(x, y): return 5.045 + .955 * (y - 1.55)
 def zPN(x, y): return 5.045 - .985 * (y - 1.55)
 def porch(c):
@@ -204,10 +205,10 @@ def dormer_front(x0, x1, ridge, ups, rails, zl, c, fw, fe):
     tri = [(a, y, 4.5), (ridge, y, top(ridge) - .02), (b, y, 4.5)]; tube('dormer slope bar', tri, (.03, .045), m, c, True); mesh('dormer glass', tri, [(0, 1, 2)], M('glass'), c); tube('dormer beam end', [tri[0], (x0, y, 4.5)], (.04, .04), m, c, True); tube('dormer beam end', [tri[2], (x1, y, 4.5)], (.04, .04), m, c, True)
     for x in ups: tube('dormer bar', [(x, y, 4.5), (x, y, top(x) - .03)], (.02, .026), m, c, True)
     xs = [a + (b - a) * i / 200 for i in range(201)]; q = [x for x in xs if top(x) > zl + .03]; tube('dormer level', [(q[0], y, zl), (q[-1], y, zl)], (.024, .024), m, c, True)
-    for z, r in ((3.17, .036), (3.01, .036), (2.36, .036)): tube('dormer rail', [(x0 + .05, y, z), (x1 - .05, y, z)], (.035, r), m, c, True)
-    for x in rails: tube('dormer rail post', [(x, y, zb), (x, y, 3.17)], (.045, .03), m, c, True)
+    for z, r in ((3.09, .036), (2.93, .036), (2.31, .036)): tube('dormer rail', [(x0 + .05, y, z), (x1 - .05, y, z)], (.035, r), m, c, True)
+    for x in rails: tube('dormer rail post', [(x, y, zb), (x, y, 3.09)], (.045, .03), m, c, True)
     e = [x0 + .08] + list(rails) + [x1 - .08]
-    for p, q in zip(e[:-1], e[1:]): mesh('railing glass', [(p + .03, y, 2.39), (q - .03, y, 2.39), (q - .03, y, 2.975), (p + .03, y, 2.975)], [(0, 1, 2, 3)], M('glass'), c)
+    for p, q in zip(e[:-1], e[1:]): mesh('railing glass', [(p + .03, y, 2.34), (q - .03, y, 2.34), (q - .03, y, 2.90), (p + .03, y, 2.90)], [(0, 1, 2, 3)], M('glass'), c)
     obox('dormer sill', (x0, SILL_Y - .03), (x1, SILL_Y - .03), 0, .10, zb - .01, zb + .016, MAT['sill'], c)
 def cheek(x, c, f):
     """glass triangle at the side of a dormer"""
@@ -246,7 +247,7 @@ def build_loft(c='loft'):
     for y in (-.58,): tube('east upright', [(*GE(y), 4.0), (*GE(y), 5.9)], (.022, .028), st, c, True)
     tube('east upright', [(*GE(-.04), 5.9), (*GE(-.04), 7.02)], (.022, .028), st, c, True)
     # dormers
-    R = roof_plan(); dormer_front(CHEEK[0], CHEEK[1], R['ra'], (-4.95, -4.17, -3.39, -2.60, -1.83), (-4.47, -3.38, -2.29), 5.30, c, G.zAW, G.zAE); dormer_front(CHEEK[2], CHEEK[3], R['rb'], (1.25, 2.04, 2.82, 3.60, 4.38), (1.73, 2.82, 3.91), 5.28, c, G.zBW, G.zBE)
+    R = roof_plan(); dormer_front(CHEEK[0], CHEEK[1], float(G.ridge(G.zAW, G.zAE, np.array(-5.2))), (-4.95, -4.17, -3.39, -2.60, -1.83), (-4.47, -3.38, -2.29), 5.30, c, G.zAW, G.zAE); dormer_front(CHEEK[2], CHEEK[3], float(G.ridge(G.zBW, G.zBE, np.array(-5.2))), (1.25, 2.04, 2.82, 3.60, 4.38), (1.73, 2.82, 3.91), 5.28, c, G.zBW, G.zBE)
     for x, f in zip(CHEEK, (G.zAW, G.zAE, G.zBW, G.zBE)): cheek(x + (.03 if x in CHEEK[::2] else -.03), c, f)
     # glass pane in the slope between the dormers
     w = [(x, y, float(G.zS(x, y)) + .02) for x, y in WINDOW]; mesh('roof window', w, [(0, 1, 2, 3)], M('glass'), c); tube('roof window frame', w + w[:1], (.03, .03), st, c, True)
@@ -349,7 +350,7 @@ def build_first(c='first'):
     prism('partition', [(-7.0, -.05), (-2.4, -.2), (-2.4, -.05), (-7.0, .1)], FIRST, 1.67, m['dim'], c, turn=False); prism('partition', [(2.3, .9), (7.1, .8), (7.1, .95), (2.3, 1.05)], FIRST, 1.67, m['dim'], c, turn=False); prism('partition', [(-7.0, 1.95), (-2.4, 1.85), (-2.4, 2.0), (-7.0, 2.1)], FIRST, 1.67, m['dim'], c, turn=False)
     prism('first ceiling', [(-7.38, -3.84), (7.10, -4.0), (7.45, 5.13), (-7.04, 5.25)], 1.66, 1.70, m['dim'], c, turn=False); prism('first top', [(-7.19, -3.65), (6.90, -3.81), (7.25, 4.93), (-6.84, 5.06)], 1.70, 1.712, m['screed'], c, turn=False)
     court_lamps(c)
-    lean_to('lean-to upper', lambda x, y: .3587 * x - .0104 * y + 4.465, (-8.55, -5.19, -8.345, .623), (-7.43, -5.19, -7.20, .623), .3455, .04 - .345 * 20 + .01, m['lean'], c); lean_to('lean-to lower', lambda x, y: .3217 * x - .0182 * y + 1.115, (-8.603, -3.70, -8.40, .69), (-7.42, -3.84, -7.21, .69), .3455, .04 - .345 * 20 + .01, m['lean'], c)
+    lean_to('lean-to upper', lambda x, y: .3587 * x - .0104 * y + 4.465, (-8.55, -5.19, -8.345, .623), (-7.43, -5.19, -7.20, .623), .3455, .04 - .345 * 20 + .01, m['lean'], c)
     lean_to('lean-to blue', lambda x, y: .3283 * x - .0016 * y + 4.238, (-8.26, 2.74, -8.197, 5.306), (-7.13, 2.74, -7.03, 5.306), .2925, 2.825 - .2925 * 3, m['blue'], c, rib=((0, 0), (.014, .024), (.04, .024), (.054, 0)))
     # pipes on the west wall, switch and wall lamps
     for y, r in ((.50, .055), (.33, .05)): tube('downpipe', [(-7.33, y, 1.32), (-7.33, y, -.93), (-7.42, y + .12, -1.18), (-7.50, y + .28, -1.30)], r, m['pvc'], c, sides=12)
@@ -367,6 +368,7 @@ def wall_lamp(name, p, out, c, mat, w=.05, h=.15):
 SG = lambda x, d=0.: (x, -4.27 - .0156 * x - d)          # front face of the ground floor
 DECK = -4.60
 def build_ground(c='ground'):
+    m = MAT; lean_to('lean-to lower', lambda x, y: .3217 * x - .0182 * y + 1.115, (-8.603, -3.70, -8.40, .69), (-7.42, -3.84, -7.21, .69), .3455, .04 - .345 * 20 + .01, m['lean'], c)      # the lower awning
     m = MAT; outer_walls0(c); corner_caps({k: v if k != 'SW' else (-7.43, -4.155) for k, v in C0.items() if k in ('SW', 'SE')} | {k: C0[k] for k in ('NW', 'NE')}, .25, TOP0, c, m['clad'])
     prism('ground floor slab', [(-7.40, -4.12), (7.2, -4.36), (7.40, .72), (-7.22, .6)], DECK - .15, GROUND, m['dimfloor'], c, turn=False)
     for x0, x1 in ((-2.60, -2.37), (2.12, 2.35)): prism('partition', [(x0, -4.0), (x1, -4.0), (x1, .6), (x0, .6)], GROUND, -1.45, m['dim'], c, turn=False)
@@ -413,7 +415,7 @@ def lamp_updown(p, c): x, y, z = p; tube('outdoor lamp', [(x, y - .05, z - .08),
 # ------------------------------------------------------------------ glass canopy
 def build_canopy(c='canopy'):
     st = MAT['steel']; z = lambda y: -1.765 + (y + 4.35) * .088; X = (-2.60, -1.283, .09, 1.44); yf = lambda x: -6.495 - .0156 * x
-    g = [(-3.007, -6.60, z(-6.60)), (1.845, -6.685, z(-6.685)), (1.845, -4.33, z(-4.33)), (-3.007, -4.25, z(-4.25))]; glass = clear_glass('canopy glass', '#c4d0d0', 2.0, .15); mesh('canopy glass', [(p[0], p[1], p[2] + .035) for p in g], [(0, 1, 2, 3)], glass, c)
+    g = [(-3.007, -6.60, z(-6.60)), (1.845, -6.685, z(-6.685)), (1.845, -4.33, z(-4.33)), (-3.007, -4.25, z(-4.25))]; glass = clear_glass('canopy glass', '#c9d3d3', 1.8, .07); mesh('canopy glass', [(p[0], p[1], p[2] + .035) for p in g], [(0, 1, 2, 3)], glass, c)
     for x in X: tube('canopy rafter', [(x, -4.25, z(-4.25)), (x, yf(x) - .05, z(yf(x)))], (.022, .03), st, c, True)
     for y in (-6.47, -5.97, -5.46): tube('canopy bar', [(X[0], y - .0156 * X[0], z(y)), (X[3], y - .0156 * X[3], z(y))], (.018, .022), st, c, True)
     for x in (-1.792, -.583, .634): mesh('canopy joint', [(x - .012, -6.62, z(-6.62) + .04), (x + .012, -6.62, z(-6.62) + .04), (x + .012, -4.3, z(-4.3) + .04), (x - .012, -4.3, z(-4.3) + .04)], [(0, 1, 2, 3)], MAT['cap'], c)
@@ -423,20 +425,30 @@ def build_canopy(c='canopy'):
 def build_site(c='site'):
     m = MAT; zc = COURT; bl = lambda x: 8.80 + .0929 * x
     # paving: courtyard under the wing and the west garden
-    prism('courtyard', [(-7.06, 5.28), (6.50, 5.16), (6.50, 9.36), (1.35, 8.75), (1.35, 8.62), (.43, 8.27), (-.85, 8.04), (-1.9, 7.71), (-2.9, 7.5), (-4.62, 7.74), (-5.85, 7.89), (-9.65, 7.89), (-9.72, 6.96), (-8.9, 6.9), (-8.55, 4.33), (-7.10, 4.30)], zc - .12, zc, m['slate'], c, turn=False); prism('garden path', [(-11.97, 4.33), (-8.55, 4.33), (-8.9, 6.9), (-9.72, 6.96), (-11.6, 6.4)], zc - .12, zc - .002, m['slate'], c, turn=False)
-    prism('lawn', [(-12.95, 1.15), (-7.27, 1.15), (-7.12, 4.32), (-11.97, 4.33), (-12.95, 4.2)], zc - .15, zc + .01, m['lawn'], c, turn=False)
-    # blue wall (straight at y 8.25 west of x = -3, then drifting north) with its grey top; planter with brick kerb in front
-    X = [-9.4, -8.3, -7.1, -6.0, -4.6, -3.27, -1.0, 2.0, 5.0, 7.62]; Y = [8.25] * 6 + [8.50, 8.85, 9.18, 9.50]; T = [1.265, 1.21, 1.15, 1.09, .95, .82, .55, .30, .30, .30]; n = len(X)
-    V = [(x, y, zc - .1) for x, y in zip(X, Y)] + [(x, y, t) for x, y, t in zip(X, Y, T)]; mesh('blue wall', V, [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)], m['bluewall'], c); V = [(x, y + d, t) for d in (-.02, .22) for x, y, t in zip(X, Y, T)]; mesh('blue wall top', V, [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)], m['concrete'], c)
-    V = [(x, y + .20, zc - .1) for x, y in zip(X, Y)] + [(x, y + .20, t) for x, y, t in zip(X, Y, T)]; mesh('blue wall back', V, [(i + 1, i, n + i, n + i + 1) for i in range(n - 1)], m['concrete'], c); V = [(X[0], Y[0] + d, z) for d in (0, .2) for z in (zc - .1, T[0])]; mesh('blue wall end', V, [(0, 1, 3, 2)], m['concrete'], c)
-    k = [(-10.1, 7.87, -.68), (-5.85, 7.87, -1.02), (-4.62, 7.72, -1.02), (-2.9, 7.48, -1.02), (-1.9, 7.69, -1.0), (-.85, 8.02, -1.0), (.43, 8.25, -1.0), (1.35, 8.60, -1.0)]
-    for p, q in zip(k[:-1], k[1:]):
-        V = [(x, y + d, z) for x, y, t in (p, q) for d, z in ((0, zc), (0, t), (.16, t), (.16, zc))]; mesh('planter', V, [(0, 4, 5, 1), (3, 2, 6, 7), (0, 1, 2, 3), (4, 7, 6, 5)], m['kerb'], c); mesh('planter top', [(x, y + d, t + .004) for x, y, t in (p, q) for d in (-.01, .17)], [(0, 2, 3, 1)], m['concrete'], c)
-    V = [(-10.0, 8.0, -.78), (-5.85, 8.0, -1.10), (-2.9, 7.6, -1.10), (-2.9, 8.26, -1.05), (-5.85, 8.26, -1.02), (-9.4, 8.26, -.70), (-.85, 8.1, -1.1), (1.3, 8.66, -1.1), (1.3, 8.77, -1.1), (-.85, 8.52, -1.1)]; mesh('planter soil', V, [(0, 1, 4, 5), (1, 2, 3, 4), (2, 6, 9, 3), (6, 7, 8, 9)], m['earth'], c)
+    prism('courtyard', [(-7.06, 5.28), (6.50, 5.16), (6.50, 9.345), (.66, 8.66), (.50, 8.24), (.36, 8.095), (-2.4, 7.41), (-4.62, 7.74), (-5.85, 7.89), (-9.65, 7.89), (-9.72, 6.96), (-8.9, 6.9), (-8.55, 4.33), (-7.10, 4.30)], zc - .12, zc, m['slate'], c, turn=False); prism('garden path', [(-11.97, 4.33), (-8.55, 4.33), (-8.9, 6.9), (-9.72, 6.96), (-11.6, 6.4)], zc - .12, zc - .002, m['slate'], c, turn=False)
+    prism('lawn', [(-11.89, 1.15), (-7.27, 1.15), (-7.12, 4.32), (-12.00, 4.33)], zc - .15, zc + .01, m['lawn'], c, turn=False)
+    # the pool's stone edge and its water, where the outside stairs hide them in 0099
+    prism('pool edge', [(-12.55, .80), (-11.87, .80), (-12.04, 5.30), (-12.72, 5.30)], zc - .2, zc, surf('pool edge', rgb='#a7a9b4', rough=.55), c, turn=False); prism('pool water', [(-16.5, .80), (-12.55, .80), (-12.72, 5.30), (-16.5, 5.30)], zc - .3, zc - .06, surf('pool water', rgb='#86d5ea', rough=.12), c, turn=False)
+    # blue wall: as measured on 0099 west of x = -3.27. Behind the house its top is stepped: three level stretches, dropping at x .38 and 3.20 (0190 0191 06899 06901 06903).
+    # Top faces bare cement, front lip and the short end faces painted blue like the wall (0190 0191)
+    runs = [[(-9.4, 8.25, 1.265), (-8.3, 8.25, 1.21), (-7.1, 8.25, 1.15), (-6.0, 8.25, 1.09), (-4.6, 8.25, .95), (-3.27, 8.25, .85), (.38, 8.615, .85)], [(.38, 8.615, .55), (3.20, 8.942, .55)], [(3.20, 8.942, .22), (7.80, 9.483, .22)]]
+    for k, run in enumerate(runs):
+        zb = zc - .1 if k < 2 else LANDING_E - .05; n = len(run); quad = lambda A, B: [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)]
+        mesh('blue wall', [(x, y, zb) for x, y, t in run] + [(x, y, t) for x, y, t in run], quad(0, 0), m['bluewall'], c); mesh('blue wall top', [(x, y, t) for x, y, t in run] + [(x, y + .20, t) for x, y, t in run], quad(0, 0), m['concrete'], c)
+        mesh('blue wall back', [(x, y + .20, t) for x, y, t in run] + [(x, y + .20, zb) for x, y, t in run], quad(0, 0), m['concrete'], c); x, y, t = run[-1]; lo = runs[k + 1][0][2] if k < 2 else zb; mesh('blue wall step', [(x, y, lo), (x, y + .20, lo), (x, y + .20, t), (x, y, t)], [(0, 1, 2, 3)], m['bluewall'], c)
+        (xa, ya, ta), (xb, yb, tb) = run[-2:]; u = .07 / math.hypot(xb - xa, yb - ya); obox('blue wall lip', (xa, ya), (xb, yb), -.012, .004, tb - .07, tb - .001, m['bluewall'], c)
+        if k < 2: obox('blue wall lip', (xb - (xb - xa) * u, yb - (yb - ya) * u), (xb, yb), -.012, .004, lo - .07, tb - .001, m['bluewall'], c)
+    x, y, t = runs[0][0]; mesh('blue wall end', [(x, y + d, z) for d in (0, .2) for z in (zc - .1, t)], [(0, 1, 3, 2)], m['concrete'], c)
+    # planter: brick-tiled kerb with a cement top; its east end turns in to the wall with a clipped corner beside the barbecue (measured on 06899)
+    k = [(-10.1, 7.87, -.68), (-5.85, 7.87, -1.02), (-4.62, 7.72, -1.02), (-2.40, 7.39, -.985), (.377, 8.076, -.967), (.519, 8.226, -.967), (.622, 8.645, -.967)]; P = np.array(k); N = [np.array([-(b - a)[1], (b - a)[0]]) / np.hypot(*(b - a)[:2]) for a, b in zip(P[:-1], P[1:])]; I = []
+    for i in range(len(P)): a, b = N[max(0, i - 1)], N[min(len(N) - 1, i)]; q = (a + b) / np.linalg.norm(a + b); I.append(tuple(P[i][:2] + q * .17 / float(q @ a)))
+    for i in range(len(P) - 1):
+        (xa, ya, ta), (xb, yb, tb) = k[i], k[i + 1]; ia, ib = I[i], I[i + 1]; mesh('planter', [(xa, ya, zc), (xb, yb, zc), (xb, yb, tb), (xa, ya, ta)], [(0, 1, 2, 3)], m['kerb'] if i == 0 else m['kerbdark'], c); mesh('planter', [(*ib, zc), (*ia, zc), (*ia, ta), (*ib, tb)], [(0, 1, 2, 3)], m['plaster'], c); mesh('planter top', [(xa, ya, ta + .004), (xb, yb, tb + .004), (*ib, tb + .004), (*ia, ta + .004)], [(0, 1, 2, 3)], m['concrete'], c)
+    V = [(-10.0, 8.0, -.78), (*I[1], -1.10), (*I[3], -1.10), (-2.4, 8.34, -1.05), (-5.85, 8.26, -1.02), (-9.4, 8.26, -.70), (*I[4], -1.10), (*I[6], -1.10)]; mesh('planter soil', V, [(0, 1, 4, 5), (1, 2, 3, 4), (2, 6, 7, 3)], m['earth'], c)
     # retaining wall with the pump platform
-    prism('retaining wall', [(-13.0, .70), (-7.30, .70), (-7.27, 1.16), (-13.0, 1.16)], -3.3, -1.20, m['oldwall'], c, turn=False); prism('retaining wall top', [(-13.02, .67), (-7.30, .67), (-7.27, 1.19), (-13.02, 1.19)], -1.20, -1.17, m['concrete'], c, turn=False)
+    prism('retaining wall', [(-11.90, .70), (-7.16, .70), (-7.16, 1.16), (-11.92, 1.16)], -3.6, -1.20, m['oldwall'], c, turn=False); prism('retaining wall top', [(-11.90, .67), (-7.30, .67), (-7.27, 1.19), (-11.92, 1.19)], -1.20, -1.17, m['concrete'], c, turn=False)
     prism('stone slab', [(-11.43, .78), (-10.85, .71), (-10.79, 1.30), (-11.37, 1.33)], -1.17, -1.10, m['plaster'], c, turn=False); prism('pump platform', [(-8.35, 1.1), (-7.27, 1.1), (-7.22, 2.25), (-8.20, 2.25)], zc, -1.15, m['plaster'], c, turn=False)
-    tank = surf('tank', rgb='#e4dfd0', rough=.5); lathe('pressure tank', (-7.64, 1.02, -.93), [(.0, 0), (.08, .01), (.125, .06), (.125, .34), (.11, .39), (.05, .415), (.0, .42)], tank, c)
+    tank = surf('tank', rgb='#e4dfd0', rough=.5); lathe('pressure tank', (-7.565, .855, -.93), [(.0, 0), (.09, .01), (.137, .06), (.137, .33), (.118, .385), (.05, .41), (.0, .415)], tank, c)
     for dy in (-.11, .10): tube('navy bundle', [(-7.98, 1.60 + dy, -1.05), (-7.36, 1.63 + dy, -1.05)], .10 if dy < 0 else .09, m['navy'], c, sides=14)
     tube('pump', [(-7.45, .88, -1.07), (-7.75, .98, -1.07)], .075, m['plastic'], c, sides=14); tube('pump pipe', [(-7.62, 1.0, -.9), (-7.62, .98, -1.17)], .03, m['gutter'], c)
     for i, (x, y) in enumerate(((-8.95, .93), (-8.72, .93), (-8.49, .94), (-8.26, .95))): pot((x, y, -1.17), .105 if i == 0 else .085, m['plastic'] if i == 0 else m['gutter'], c)
@@ -451,7 +463,7 @@ def build_site(c='site'):
     for n, flat_ in ((12, .95), (6, .5)):
         for i in range(n): z -= .1665; prism('east stair', [(7.95, y - .312), (9.72, y - .312), (9.72, y), (7.95, y)], z - .6, z - .025, m['plaster'], c, turn=False); prism('east stair tread', [(7.95, y - .312), (9.72, y - .312), (9.72, y), (7.95, y)], z - .025, z, m['slate'], c, turn=False); y -= .312
         prism('east stair landing', [(7.95, y - flat_), (9.72, y - flat_), (9.72, y), (7.95, y)], z - .6, z, m['slate'], c, turn=False); y -= flat_
-    X = [7.62, 8.9, 10.25]; V = [(x, 9.50 + .1 * (x - 7.4), z_) for x in X for z_ in (-2.3, .75)]; mesh('east stone wall', V, [(0, 2, 3, 1), (2, 4, 5, 3)], m['fieldstone'], c); mesh('east stone wall top', [(x, 9.49 + .1 * (x - 7.4) + d, .75) for x in X for d in (0, .25)], [(0, 2, 3, 1), (2, 4, 5, 3)], m['concrete'], c)
+    X = [7.62, 8.9, 10.25]; V = [(x, 9.50 + .1 * (x - 7.4), z_) for x in X for z_ in (-2.3, -.03)]; mesh('east stone wall', V, [(0, 2, 3, 1), (2, 4, 5, 3)], m['fieldstone'], c); mesh('east stone wall top', [(x, 9.49 + .1 * (x - 7.4) + d, -.03) for x in X for d in (0, .25)], [(0, 2, 3, 1), (2, 4, 5, 3)], m['concrete'], c)
     a, b = Vector((10.05, 5.19, LANDING_E)), Vector((10.10, 9.72, LANDING_E))
     for t in (0, .33, .66, 1): q = a.lerp(b, t); tube('landing rail post', [q - Vector((0, 0, .8)), q + Vector((0, 0, 1.0))], .025, m['steel'], c, True)
     for h, r in ((1.0, .025), (.84, .012), (.14, .012)): tube('landing rail', [a + Vector((0, 0, h)), b + Vector((0, 0, h))], r, m['steel'], c, True); tube('landing rail', [(9.80, 5.16, LANDING_E + h), (9.80, 1.25, LANDING_E + h - 2.05)], r, m['steel'], c, True)

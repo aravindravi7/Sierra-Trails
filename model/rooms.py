@@ -1,24 +1,25 @@
 """The inside of the villa, seen from above through the opened house: collections first_cut and ground_cut, and the lights lit_bed1 lit_bed2 lit_living lit_bunk lit_bed3 lit_bed4 lit_sunken.
   from rooms import build; build()   or   build(['first_cut', 'lit_bed1'])   any of those nine names, alone or together. Materials come from tex/r_*.png (rooms_tex.py cuts them out of the photos).
 
-FLOOR PLAN, in plan.py's wall frame (x east, y north, metres), worked out from the room photos. Cameras of about 190 photos were solved and tied to the measured windows; sure = how well photos agree.
-FIRST FLOOR, finished floor z -1.10, walls cut 1.05 above it
-  bed2 | living    wall x -2.43 .. -2.19   from the front to the back wall          sure 3 cm    doors: bed2 y -3.66..-2.76, bunk y 2.33..3.20
-  living | bed1    wall x  2.13 ..  2.37   from the front to the back wall          sure 3 cm    door: bed1 y -3.66..-2.66; washbasin niche y .65..1.39, .65 deep
-  bed2 | bathrooms wall y   .20 ..   .34   x -6.90 .. -2.43                         sure 6 cm    door to the black bathroom x -5.25..-4.60
-  bath2 | bathb    wall x -4.62 .. -4.50   y .34 .. 1.98                            sure 10 cm   (black bathroom west with the window, blue bathroom east of it)
-  bathrooms | bunk wall y  1.98 ..  2.12   x -6.90 .. -2.43                         sure 6 cm    door to the blue bathroom x -4.46..-3.80
-  bed1 | bath1     wall y   .62 ..   .76   x  2.37 ..  7.15                         sure 3 cm    door to the green bathroom x 5.68..6.41
-  bath1 west wall  wall x  5.44 ..  5.56   y .76 .. 3.44, north wall y 3.44..3.56   sure 12 cm   seen only obliquely
-  kitchen          what is left in the north-east corner                            GUESS        its back door (louvred) x 2.55..3.40 is on photo 06901
-  back wall y 4.97: bunk window x -6.65..-2.62 from 1.17 above the floor, entrance door x -1.89..-.76, glazed unit x -.51..1.65
+FLOOR PLAN, in plan.py's wall frame (x east, y north, metres; parts.wf() puts it in its true place), worked out from the room photos: photos were solved as cameras (several together where that
+held, otherwise one by one from the measured windows, the 4.3 / 4.5 / 4.8 m room widths and straight edges), then floors and walls were read off them. 'sure' = how far different photos disagree.
+FIRST FLOOR, finished floor z -1.10 (the photos say -1.10 to -1.17), walls cut 1.05 above it
+  bed2 | living      wall x -2.43 .. -2.19   front to back wall                       sure  3 cm   doors: bed2 y -3.66..-2.76, bunk y 2.26..3.14
+  living | bed1      wall x  2.13 ..  2.37   front to back wall                       sure  3 cm   door: bed1 y -3.66..-2.66; washbasin niche y .76..1.50 (sure 10 cm)
+  bed2 | bathrooms   wall y   .20 ..   .34   x -6.90 .. -2.43                         sure  6 cm   door to the black bathroom x -5.22..-4.57
+  black | blue bath  wall x -4.57 .. -4.46   y .34 .. 1.98                            sure  8 cm
+  bathrooms | bunk   wall y  1.98 ..  2.12   x -6.90 .. -2.43                         sure 12 cm   door to the blue bathroom x -4.45..-3.82
+  bed1 | bath1       wall y   .62 ..   .76   x  2.37 ..  7.15                         sure  6 cm   door to the green bathroom x 5.68..6.41
+  bath1 west, north  walls x 5.44 .. 5.56, y 3.44 .. 3.56                             GUESS from the window and the size of the other bathrooms
+  kitchen            what is left in the north-east corner                            GUESS, fittings too; its louvred back door x 2.55..3.40 is on photo 06901 (place not measured)
+  back wall y 4.97   bunk window x -6.65..-2.62 from 1.17 above the floor, entrance door x -1.83..-.65, glazed unit x -.40..1.87            sure  6 cm
 GROUND FLOOR, tiles z -4.55, timber platforms of the bedrooms z -4.37, pit z -4.95, its rim z -4.455, walls cut 1.05 above the tiles
-  bed3 | sunken    wall x -2.43 .. -2.19   door y -3.45..-2.60                      sure 5 cm
-  sunken | bed4    wall x  2.13 ..  2.37   door y -3.50..-2.66                      sure 5 cm
-  headboard walls  y -1.08 .. -.94         bed3 x -6.90..-4.16, bed4 x 4.16..7.13   sure 3 cm    (slatted panel kept full height: it is what makes these rooms)
-  wall stubs       y -1.08 .. -.96         bed3 x -3.18..-2.43, bed4 x 2.37..3.19   sure 5 cm    behind them the dressing corners with the wardrobes
-  bathrooms        bed3 x -6.90..-4.32, bed4 x 4.32..7.13, y -.94..+.45             sure 8 cm    doors in their passage side, y -.85..-.10
-  back wall        y .45                                                            sure 5 cm    (copper wall), passages end at .55
+  bed3 | lounge      wall x -2.43 .. -2.19   door y -3.45..-2.60                      sure  6 cm
+  lounge | bed4      wall x  2.13 ..  2.37   door y -3.50..-2.66                      sure  6 cm
+  headboard walls    y -1.08 .. -.94         bed3 x -6.90..-4.16, bed4 x 4.16..7.13   sure  6 cm   kept full height where the slatted panel hangs
+  wall stubs         y -1.08 .. -.96         bed3 x -3.18..-2.43, bed4 x 2.37..3.19   sure 10 cm   behind them the dressing corners with the wardrobes
+  bathrooms          bed3 x -6.90..-4.32, bed4 x 4.32..7.13, y -.94..+.45             sure 15 cm   doors in their passage side y -.85..-.10, seen only at an angle
+  back wall          y .45                                                            taken from plan.py (+-10 cm); the copper wall on it is scaled as three 1.22 m sheets
 """
 import sys, math, random, os, numpy as np
 HERE_ = os.path.dirname(os.path.abspath(__file__)) + '/'; sys.path.insert(0, HERE_)
@@ -38,7 +39,7 @@ def mats():
         kilim=pic('kilim', .80, 1.28, .95), head=pic('head', 1.85, .68, .85, .004), head_g=pic('head_g', 1.82, .68, .85, .004), pattern=pic('pattern', .52, .305, .85), green=pic('green', 1.3, 2.7, .2), black=pic('black', 1.5, 1.2, .2), blue=pic('blue', 1.7, 1.0, .2), ochre=pic('ochre', .8, 1.7, .3), grey=pic('grey', 1.7, 1.8, .2), beige=pic('beige', 1.0, 1.4, .25),
         teak=pic('teak', 2.2, .56, .45), teak_d=pic('teak_d', 2.2, .56, .42), red=pic('red', 2.2, .56, .35), walnut=pic('walnut', 2.2, .56, .35), mahog=pic('mahog', 2.2, .56, .32), stone=pic('stone', 2.6, .9, .9, .02),
         white=paint('r wall white', '#e8e6e2', .85), blue_wall=paint('r wall blue', '#93a2ac', .85), grey_wall=paint('r wall grey', '#7d817c', .85), linen=fabric('linen', '#e2e0dd', 26, .004), duvet=fabric('duvet', '#e8e6e3', 11, .010), grey_cloth=fabric('grey cloth', '#a89c90', 120, .001), mat_cloth=fabric('place mats', '#b5aca0', 160, .001), navy=fabric('navy', '#12162a', 130, .012, '#272e54'), beige_rug=fabric('beige rug', '#a98873', 160, .004), brown_rug=fabric('brown rug', '#5a3b30', 160, .008), char_rug=fabric('charcoal rug', '#3b3a3a', 160, .008),
-        curtain=fabric('curtain grey', '#686c6c', 200, .0006), curtain_b=fabric('curtain blue', '#76858a', 200, .0006), curtain_g=fabric('curtain taupe', '#7f7a71', 200, .0006), leather=fabric('leather brown', '#4b2a1e', 30, .003, '#5b3526', rough=.38), leather_t=fabric('leather tan', '#835735', 40, .002, '#94653e', rough=.45), sofa_l=fabric('leather sofa', '#50341f', 9, .012, '#664429', rough=.34), rosewood=pic('rosewood', 1.1, .56, .25), ribs=pic('ribs', .60, 2.2, .5),
+        curtain=fabric('curtain grey', '#686c6c', 200, .0006), curtain_b=fabric('curtain blue', '#76858a', 200, .0006), curtain_g=fabric('curtain taupe', '#7f7a71', 200, .0006), leather=fabric('leather brown', '#4b2a1e', 30, .003, '#5b3526', rough=.38), leather_t=fabric('leather tan', '#835735', 40, .002, '#94653e', rough=.45), sofa_l=fabric('leather sofa', '#55321e', 9, .012, '#6e4528', rough=.34), rosewood=pic('rosewood', 1.1, .56, .25), ribs=pic('ribs', .60, 2.2, .5),
         blackm=paint('r black plastic', '#0f1012', .3), blackg=paint('r black glass', '#07080a', .06), steel=paint('r steel', '#8f9092', .3, 1), brass=paint('r brass', '#9a8455', .3, 1), glaze=paint('r ceramic black', '#0d0d0f', .15), ceramic=paint('r ceramic white', '#efefec', .15), mirror=paint('r mirror', '#dfe4e6', .03, 1), wine=M('wine'), glass=M('glass'), cut=M('cut'), teal=paint('r teal box', '#5d7f8a', .45), terra=paint('r ribbed front', '#a8694e', .55), frost=paint('r frosted', '#cfd6d4', .3, alpha=.55), skirt=paint('r skirting slate', '#3b3d3e', .5), skirt_g=paint('r skirting olive', '#5d5440', .5), navyblue=paint('r kettle', '#1f2b57', .3), clay=paint('r clay', '#7c3f22', .5), leaf=paint('r leaf', '#6f9a35', .7), paper=paint('r paper', '#e9e4da', .8), counter=paint('r granite', '#17181a', .2), lattice=lattice(), bulb=paint('r lamp off', '#f2e6cf', .4), slat=pic('slats', 2.2, .56, .3), plinth=pic('plinth', 2.2, .56, .35))
     return m
 def fabric(name, rgb, scale, bump, rgb2=None, rough=.9):
@@ -191,6 +192,8 @@ def first_shell(c=F1):
     T.outer_walls1(c, cut=CUT1, sides='SW', curtains=False); T.outer_walls1(c, cut=None, sides='E', curtains=False); T.balcony(c)
     for o in [o for o in col(c).objects if o.name.startswith(('bath window', 'window W bath', 'window W bunkN', 'window W bunkS'))]: bpy.data.objects.remove(o)        # these windows begin above the cut
     block('corner cap', -7.15, -6.88, -3.97, -3.70, CUT1 - .03, CUT1 + .018, c, q['cut']); block('corner cap', 7.13, 7.40, 4.95, 5.22, TOP1 - .03, TOP1 + .006, c, W); block('corner cap', -7.15, -6.88, 4.95, 5.22, TOP1 - .03, TOP1 + .006, c, W)
+    for x, x0, x1 in ((-2.468, -2.60, -2.06), (2.09, 1.95, 2.56)):       # tops of the two white fins and of the walls behind them
+        h = T.at(*T._side(T.C1, 'S'), T.along(T.C1, 'S', x)); T.obox('fin cap', (h[0] - .12, -5.092 - .0156 * x), (h[0] + .12, -5.092 - .0156 * x), 0, 1.24, CUT1 - .02, CUT1 + .016, q['cut'], c); block('corner cap', x0, x1, -3.96, -3.69, CUT1 - .03, CUT1 + .020, c, q['cut'])
     # back wall, full height, with the bunk window, the open entrance door, the glazed unit and the kitchen's back door
     bw = (-6.65, -2.62, .07, 1.44); ed = (-1.83, -.65, FL, 1.26); gu = (-.40, 1.87, FL, 1.24); kd = (2.55, 3.40, FL, 1.0)
     iwall('back wall bunk', -7.13, -2.31, YN, 5.20, c, [bw], z1=TOP1, cut=False, S=W, N=W); iwall('back wall living', -2.31, 2.25, YN, 5.20, c, [ed, gu], z1=TOP1, cut=False, S=B, N=W); iwall('back wall kitchen', 2.25, 7.38, YN, 5.20, c, [kd], z1=TOP1, cut=False, S=W, N=W)
@@ -203,20 +206,20 @@ def first_shell(c=F1):
     # inner walls
     d2, db, d1 = (-3.66, -2.76, FL, 1.0), (2.26, 3.14, FL, 1.0), (-3.66, -2.66, FL, 1.0)
     for y0, y1, m, h in ((-3.72, .27, W, [d2]), (.27, 2.05, q['grey'], []), (2.05, YN, W, [db])): iwall('wall bed2 living', -2.43, -2.19, y0, y1, c, h, W=m, E=B)
-    iwall('wall living bed1', 2.13, 2.37, -3.72, YN, c, [d1, (.84, 1.58, FL, 1.3)], W=B, E=W)
+    iwall('wall living bed1', 2.13, 2.37, -3.72, YN, c, [d1, (.76, 1.50, FL, 1.3)], W=B, E=W)
     for a, b, f in ((-3.66, -2.76, (-2.43, -2.19)), (2.26, 3.14, (-2.43, -2.19)), (-3.66, -2.66, (2.13, 2.37))): frame('door frame', f[0], f[1], a, b, FL, 1.0, c)
-    iwall('wall bed2 back', XW, -2.43, .20, .34, c, [(-5.25, -4.60, FL, .95)], S=W, N=q['black']); frame('door frame', -5.25, -4.60, .20, .34, FL, .95, c, q['red'], .05)
-    iwall('wall baths', -4.62, -4.50, .34, 1.98, c, W=q['beige'], E=q['grey']); iwall('wall bath2 bunk', XW, -4.56, 1.98, 2.12, c, S=q['black'], N=W); iwall('wall bathb bunk', -4.56, -2.43, 1.98, 2.12, c, [(-4.46, -3.80, FL, .95)], S=q['grey'], N=W); frame('door frame', -4.46, -3.80, 1.98, 2.12, FL, .95, c, q['teak_d'], .05)
+    iwall('wall bed2 back', XW, -2.43, .20, .34, c, [(-5.22, -4.57, FL, .95)], S=W, N=q['black']); frame('door frame', -5.22, -4.57, .20, .34, FL, .95, c, q['red'], .05)
+    iwall('wall baths', -4.57, -4.46, .34, 1.98, c, W=q['beige'], E=q['grey']); iwall('wall bath2 bunk', XW, -4.56, 1.98, 2.12, c, S=q['black'], N=W); iwall('wall bathb bunk', -4.56, -2.43, 1.98, 2.12, c, [(-4.45, -3.82, FL, .95)], S=q['grey'], N=W); frame('door frame', -4.45, -3.82, 1.98, 2.12, FL, .95, c, q['teak_d'], .05)
     iwall('wall bed1 back', 2.37, XE, .62, .76, c, [(5.68, 6.41, FL, .98)], S=W, N=q['grey']); frame('door frame', 5.68, 6.41, .62, .76, FL, .98, c, q['teak_d'], .05)
     iwall('wall bath1 west', 5.44, 5.56, .76, 3.44, c, W=W, E=q['grey']); iwall('wall bath1 back', 5.44, XE, 3.44, 3.56, c, S=q['green'], N=W); block('bath1 east tiles', XE - .012, XE, .76, 3.44, FL, 0.0, c, q['green'])
-    block('niche back', 2.78, 2.90, .76, 1.70, FL, CUT1, c, W, top=q['cut'], W=q['beige']); block('niche side', 2.37, 2.78, 1.58, 1.70, FL, CUT1, c, W, top=q['cut'])
+    block('niche back', 2.78, 2.90, .76, 1.62, FL, CUT1, c, W, top=q['cut'], W=q['beige']); block('niche side', 2.37, 2.78, 1.50, 1.62, FL, CUT1, c, W, top=q['cut'])
     # skirtings on the walls one sees
-    k = q['skirt']; skirt(XW, -5.25, .188, .20, FL, c, k); skirt(-4.60, -2.43, .188, .20, FL, c, k); skirt(-2.442, -2.43, -2.76, .20, FL, c, k); skirt(2.37, 5.68, .608, .62, FL, c, k); skirt(6.41, XE, .608, .62, FL, c, k); skirt(XE - .012, XE, -3.72, .62, FL, c, k); skirt(XW, -2.43, YN - .012, YN, FL, c, k); skirt(-2.442, -2.43, 3.14, YN, FL, c, k)
-    for a, b in ((-2.66, .84), (1.58, YN)): skirt(2.118, 2.13, a, b, FL, c, q['planks'])
+    k = q['skirt']; skirt(XW, -5.22, .188, .20, FL, c, k); skirt(-4.57, -2.43, .188, .20, FL, c, k); skirt(-2.442, -2.43, -2.76, .20, FL, c, k); skirt(2.37, 5.68, .608, .62, FL, c, k); skirt(6.41, XE, .608, .62, FL, c, k); skirt(XE - .012, XE, -3.72, .62, FL, c, k); skirt(XW, -2.43, YN - .012, YN, FL, c, k); skirt(-2.442, -2.43, 3.14, YN, FL, c, k)
+    for a, b in ((-2.66, .76), (1.50, YN)): skirt(2.118, 2.13, a, b, FL, c, q['planks'])
     for a, b in ((-2.19, -1.83), (-.65, -.40), (1.87, 2.13)): skirt(a, b, YN - .012, YN, FL, c, q['planks'])
     for a, b in ((-2.66, 2.26), (3.14, YN)): block('ribbed panelling', -2.19, -2.165, a, b, FL + .10, CUT1, c, q['ribs'], top=q['cut']); skirt(-2.19, -2.178, a, b, FL, c, q['planks'])
     # door leaves as they stand on the photos
-    leaf('door bed2', c, -2.45, -3.60, FL, 180, .86, 2.0, q['wine']); leaf('door bed1', c, 2.39, -3.60, FL, 0, .90, 2.0, q['wine']); leaf('door bunk', c, -2.45, 2.23, FL, 180, .82, 2.0, q['mahog']); leaf('door bath2', c, -5.20, .27, FL, 0, .55, 2.0, q['teak_d'], False); leaf('door bath1', c, 5.73, .69, FL, 0, .63, 2.0, q['teak'], False); leaf('door bathb', c, -4.42, 1.97, FL, -88, .62, 2.0, q['teak_d'], False)
+    leaf('door bed2', c, -2.45, -3.60, FL, 180, .86, 2.0, q['wine']); leaf('door bed1', c, 2.39, -3.60, FL, 0, .90, 2.0, q['wine']); leaf('door bunk', c, -2.45, 2.23, FL, 180, .82, 2.0, q['mahog']); leaf('door bath2', c, -5.17, .27, FL, 0, .55, 2.0, q['teak_d'], False); leaf('door bath1', c, 5.73, .69, FL, 0, .63, 2.0, q['teak'], False); leaf('door bathb', c, -4.42, 1.97, FL, -88, .62, 2.0, q['teak_d'], False)
     # curtains: drawn to the sides; south and west ones cut with their walls
     g, b = q['curtain'], q['curtain_b']
     for s, v0, v1, m in (('S', -6.72, -5.92, g), ('S', -3.50, -2.92, g), ('W', -3.62, -2.66, g), ('W', -1.24, -.34, g), ('S', 6.22, 6.92, g), ('S', 2.60, 3.14, g)): curt(c, s, v0, v1, FL + .02 if s == 'S' else FL + .14, CUT1, m, .33)
@@ -227,10 +230,13 @@ def first_shell(c=F1):
 def ground_shell(c=F0):
     q = Q; W = q['white']; G = q['grey_wall']; t = q['gtile']
     [block('ground slab', a, b, -4.17, .68, -4.72, -4.60, c, W) for a, b in ((-7.13, -2.31), (2.25, 7.38))]; block('pit slab', -2.31, 2.25, -2.95, .68, -5.10, -5.02, c, q['dark'])
-    for n, x0, x1, y0, y1, z0, z1, m in (('bed3', -7.0, -2.31, -4.10, .60, -4.62, GF, t), ('bed4', 2.25, 7.25, -4.10, .60, -4.62, GF, t), ('sunken', -2.31, 2.25, -4.10, -2.90, -4.72, GF, t), ('threshold', -2.20, 1.86, -4.235, -4.05, -4.60, GF + .006, t), ('pit', -2.31, 2.25, -2.90, .60, -5.02, PIT, q['dark'])): block('floor ' + n, x0, x1, y0, y1, z0, z1, c, q['stone'] if m is t else m, top=m)
+    for n, x0, x1, y0, y1, z0, z1, m in (('bed3', -7.0, -2.31, -4.10, .60, -4.62, GF, t), ('bed4', 2.25, 7.25, -4.10, .60, -4.62, GF, t), ('sunken', -2.31, 2.25, -4.10, -2.90, -4.72, GF, t), ('threshold', -2.22, 2.04, -4.235, -4.05, -4.60, GF + .006, t), ('pit', -2.31, 2.25, -2.90, .60, -5.02, PIT, q['dark'])): block('floor ' + n, x0, x1, y0, y1, z0, z1, c, q['stone'] if m is t else m, top=m)
     T.outer_walls0(c, cut=CUT0, sides='SW', curtains=False); T.outer_walls0(c, cut=None, sides='E', curtains=False)
     for o in [o for o in col(c).objects if o.name.startswith(('window W bed3 level', 'window W bath3'))]: bpy.data.objects.remove(o)        # above the cut
     block('corner cap', -7.16, -6.86, -4.20, -3.90, CUT0 - .03, CUT0 + .018, c, q['cut']); block('corner cap', 7.10, 7.42, .43, .72, TOP0 - .03, TOP0 + .05, c, W)
+    block('corner cap', -7.12, -6.86, -1.10, -.92, CUT0 - .03, CUT0 + .018, c, q['cut'])
+    for a, b in ((-2.62, -2.06), (1.80, 2.56)): block('corner cap', a, b, -4.19, -3.88, CUT0 - .03, CUT0 + .020, c, q['cut'])
+    for a, b, d0, d1 in ((-2.44, -2.18, -3.46, -2.59), (2.12, 2.38, -3.51, -2.65)): block('door threshold', a, b, d0, d1, GF - .1, GF + .008, c, t)
     # rim of the pit: front kerb, side and back benches, dark timber
     d = q['dark']; block('kerb', -1.72, 2.13, -2.92, -2.67, GF, RIM, c, d); block('kerb skirt', -2.19, 2.13, -2.67, -2.655, PIT, RIM, c, d); block('kerb low step', -2.19, -1.72, -2.92, -2.67, GF - .05, GF + .02, c, d); block('bench back', -2.19, 2.13, -.30, .45, PIT, RIM, c, d); block('bench east', 1.52, 2.13, -2.67, -.30, PIT, RIM, c, d); block('bench west', -2.19, -1.63, -2.45, -.30, PIT, RIM, c, d)
     # back wall full height with the copper panels; the light lines are white strips by day and glow with lit_sunken
@@ -468,7 +474,7 @@ def bed2(c=F1):
 def living(c=F1):
     sofa(c, 1.31, -.73, FL, 2.02, 4, -90); sofa(c, -.01, -2.53, FL, 1.70, 3, 180); coffee_table(c, -.08, -1.20, FL); tv_unit(c, -1.82, -1.45, FL, 90); desk(c, -1.79, .69, FL, 90); rug(c, -1.01, 3.13, FL, .80, 1.28, 'kilim', h=.008, shag=0)
     dining(c, 1.05, 2.84, FL); bench(c, 1.87, 2.98, FL, 1.54, .36, .45); dining_chair(c, .66, 3.36, FL, 90); dining_chair(c, .66, 2.52, FL, 90); wall_cushion(c, 2.083, 2.09, 3.90, FL + .84, FL + 1.29)
-    q = Q; p = Piece('washbasin', c, 2.78, 1.21, FL, -90); p.box(-.37, .37, -.40, 0, .06, .78, q['walnut'], .004, (0, 0, 1)); p.box(-.37, .37, -.43, 0, .78, .81, q['counter'], .004); p.lathe([(.10, .81), (.17, .84), (.21, .935), (.20, .94), (.15, .86), (.0, .845)], q['ceramic'], 26, (.02, -.21), 1.1, .8); p.cyl((.02, -.05, .81), (.02, -.05, .98), .016, .014, q['steel'], 10); p.bar((.02, -.05, .97), (.02, -.15, .96), .022, .016, q['steel']); p.done(); rug(c, 2.0, 1.21, FL, .36, .62, 'brown_rug', h=.018, shag=.006)
+    q = Q; p = Piece('washbasin', c, 2.78, 1.13, FL, -90); p.box(-.37, .37, -.40, 0, .06, .78, q['walnut'], .004, (0, 0, 1)); p.box(-.37, .37, -.43, 0, .78, .81, q['counter'], .004); p.lathe([(.10, .81), (.17, .84), (.21, .935), (.20, .94), (.15, .86), (.0, .845)], q['ceramic'], 26, (.02, -.21), 1.1, .8); p.cyl((.02, -.05, .81), (.02, -.05, .98), .016, .014, q['steel'], 10); p.bar((.02, -.05, .97), (.02, -.15, .96), .022, .016, q['steel']); p.done(); rug(c, 2.0, 1.13, FL, .36, .62, 'brown_rug', h=.018, shag=.006)
 def bunk(c=F1):
     q = Q; bunk_bed(c, -4.40, -2.45, 3.74, 4.06, 4.95, FL); red_table(c, -5.53, 4.58, FL); lattice_chair(c, -6.20, 4.68, FL, 86); lattice_chair(c, -4.97, 4.70, FL, -93); rug(c, -3.29, 3.46, FL, 1.15, .42, 'beige_rug', h=.012, shag=.002); wardrobe(c, -6.08, 2.47, FL, 180, .88, .35, 2.0, 2, 1, 'teak_d', CUT_TALL, .86, 3)
     p = Piece('window seat', c, XW, 0, FL); m = q['mahog']
