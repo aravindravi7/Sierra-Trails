@@ -113,7 +113,7 @@
 
 /* ---- food ---- */
 #food { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); background: var(--clay); color: #fff }
-#food > img { width: 100%; height: 100%; min-height: 360px; object-fit: cover }
+#food > img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; object-position: 50% 72% }
 #food > div { padding: clamp(50px, 6vw, 100px) var(--edge) clamp(44px, 5vw, 84px) clamp(24px, 4vw, 70px) }
 #food h2 { font-size: clamp(32px, 3.7vw, 62px); line-height: .98; font-weight: 880; letter-spacing: -.015em; text-wrap: balance }
 #food .lead { margin-top: 16px }
@@ -276,7 +276,7 @@
 </section>
 
 <section id="food" aria-labelledby="t-food">
-  <img src="media/court-table-800.webp" srcset="media/court-table-800.webp 800w, media/court-table-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 48vw" width="1400" height="933" loading="lazy" alt="A long timber table in the covered courtyard under rows of hanging bulbs">
+  <img src="media/dinner-evening-640.webp" srcset="media/dinner-evening-640.webp 640w, media/dinner-evening-960.webp 960w, media/dinner-evening-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 48vw" width="960" height="1280" loading="lazy" alt="The dining table set for the evening under a round paper-cut lamp, courtyard bulbs glowing behind the glass doors">
   <div>
     <h2 id="t-food">What would you like for dinner?</h2>
     <p class="lead">Our in-house chef cooks to order from morning to night, and the full kitchen is yours too. You only pay for what you ask for.</p>
@@ -289,7 +289,7 @@
   <h2 class="fit" id="t-said"><span>4.78 from 37 groups</span></h2>
   <div class="row">
     <blockquote><p>“We arrived from the US as guests and left three days later, almost in tears, feeling like family.”</p><cite>Devanjan, December 2026</cite></blockquote>
-    <img src="media/pool-hills-800.webp" srcset="media/pool-hills-800.webp 800w, media/pool-hills-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 44vw" width="1400" height="933" loading="lazy" alt="The still infinity pool with trees and hills mirrored in it">
+    <img src="media/pool-still-800.webp" srcset="media/pool-still-800.webp 800w, media/pool-still-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 44vw" width="1400" height="933" loading="lazy" alt="The still infinity pool with trees and hills mirrored in it">
     <blockquote><p>“If we could change one thing, it would be to have booked one more night!”</p><cite>Mathen, ten adults and five children, May 2025</cite></blockquote>
     <blockquote><p>“We were served an unbelievable sadya in the open, surrounded by nature – this meal will remain in my mind for years to come.”</p><cite>Aman, eight friends, April 2025</cite></blockquote>
     <blockquote><p>“Breathtaking location with 360-degree views of the mountains.”</p><cite>Shiv Sagar, a family of 16, June 2025</cite></blockquote>
@@ -299,7 +299,7 @@
 </section>
 
 <section id="way" aria-labelledby="t-way">
-  <div class="hill"><picture><source media="(max-width: 860px)" srcset="media/hill-tall-800.webp"><img src="media/hill-1200.webp" srcset="media/hill-1200.webp 1200w, media/hill-2000.webp 2000w" sizes="100vw" width="2000" height="1125" loading="lazy" alt="Golden grass hills at sunrise with the villa and its stone-walled yard at their foot, two jeeps parked outside"></picture>
+  <div class="hill"><picture><source media="(max-width: 860px)" srcset="media/valley-morning-tall-800.webp 800w, media/valley-morning-tall-1200.webp 1200w" sizes="100vw"><img src="media/valley-morning-1200.webp" srcset="media/valley-morning-1200.webp 1200w, media/valley-morning-2000.webp 2000w" sizes="100vw" width="2000" height="1125" loading="lazy" alt="The villa and its pools on a slope in the early morning, a track winding away through the misty valley behind"></picture>
     <h2 class="fit" id="t-way"><span>The last kilometre is ours</span></h2></div>
   <div class="in">
     <div>
@@ -479,21 +479,21 @@ mountTour($('.tour'), spaces);
 // ---- after dark ----
 
 const NIGHT = [
-  ['loft-inside', 1, 'The loft, with every rafter lit', 'The huge loft at night, lines of light along the rafters'],
-  ['lamp-wall', 0, 'Its balcony from below', 'The lit glass gable and steel balcony above a white wall at night'],
-  ['court-table', 1, 'Dinner in the courtyard', 'A timber table under hanging bulbs in the covered courtyard'],
-  ['sunken-open', 0, 'Come in from the deck', 'Folding timber doors half open to the lit sunken living room'],
-  ['pool-long', 1, 'The pool from the upper deck', 'The lit pool, deck and glowing gable seen from above the terracotta screen'],
-  ['stone-arch', 0, 'The gate at the foot of the steps', 'A rough stone wall with an arch, lanterns beyond it'],
-  ['pool-ladder', 1, 'Benches by the water', 'Lit terracotta screen and timber bench beside the pool'],
-  ['steps', 0, 'Up to the deck', 'Timber steps with low lights leading up to open doors'],
-  ['house-night', 1, 'Seen from the hill', 'The villa at night, its glass gable glowing above lit stone walls'],
+  ['night-pool', 1, 'The pool, looking back at the loft', 'The lit pool running towards the glowing glass gable of the loft'],
+  ['night-chairs', 0, 'Your end of the balcony', 'Two timber chairs on a balcony at nightfall, dark hills beyond'],
+  ['loft-rafters', 1, 'The loft, with every rafter lit', 'The huge loft at night, lines of light along the rafters'],
+  ['night-doors', 0, 'Come in from the deck', 'Folding timber doors half open to the lit sunken living room'],
+  ['court-bulbs', 1, 'Dinner in the courtyard', 'A timber table under hanging bulbs in the covered courtyard'],
+  ['night-arch', 0, 'The gate at the foot of the steps', 'A rough stone wall with an arch, lanterns beyond it'],
+  ['night-screen', 1, 'Benches by the water', 'Lit terracotta screen and timber bench beside the pool'],
+  ['court-lantern', 0, 'One of many lanterns', 'A glass lantern glowing amber on a dark wall'],
+  ['night-house', 1, 'Seen from the hill', 'The villa at nightfall, every room lit, hills behind it'],
 ];
 const reel = $('.reel');
 reel.innerHTML = NIGHT.map(([name, broad, caption, alt]) => {
   const [small, large, w, h] = broad ? [800, 1400, 1400, 933] : [640, 960, 960, 1280];
   return `<figure><img class="${broad ? 'broad' : ''}" src="media/${name}-${small}.webp" srcset="media/${name}-${small}.webp ${small}w, media/${name}-${large}.webp ${large}w" sizes="${broad ? '(max-width: 860px) 86vw, 93svh' : '(max-width: 860px) 70vw, 47svh'}" width="${w}" height="${h}" loading="lazy" alt="${alt}"><figcaption>${caption}</figcaption></figure>`;
-}).join(''); // media/lamp-wall-*.webp media/stone-arch-*.webp media/steps-*.webp media/house-night-*.webp media/pool-long-*.webp
+}).join(''); // media/night-*.webp media/loft-rafters-*.webp media/court-*.webp
 addArrows(reel);
 
 // ---- the kit: the floors move apart when they come into view ----

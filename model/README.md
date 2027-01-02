@@ -42,7 +42,7 @@ This folder makes the pictures of the Weekend Kit (`prototypes/kit.html`). They 
 - In the loft, the steel frames at the east end come from one photo and the others repeat their spacing. In the courtyard, one hanging bulb is measured and ten are placed by eye.
 - The deck's stone base and its lower steps are behind trees in every photo.
 - Where the house hides the hillside from every drone photo, the gaps are filled with pieces of the same slope from nearby. The ground under the back rooms is one such piece.
-- Two people were retouched out of the drone photos.
+- Two people were retouched out of the drone photos. So were the parked trucks, a blue tin roof behind the house and the building rubble in the yard (`photos/kit.py`).
 
 ## Make the pictures again
 
@@ -75,3 +75,4 @@ Three steps of the full chain need the survey's point cloud, which is too large 
 | `survey.py` | Measuring tools: where a point lands in a photo, and where a pixel is in the world |
 | `clean.py`, `trees.py`, `hillside_*.py`, `lawn.py`, `night.py` | What the other photos add to photo 0099: no passers-by, trees in front of the house, the land behind it, the lamps at night |
 | `merge.py`, `finish.py`, `pack.py` | Photo and model become one, and the web files with `prototypes/shared/kit.js` |
+| `tone.py` | The calmer colours that the photo and every piece get at the very end |

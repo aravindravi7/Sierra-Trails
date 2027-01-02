@@ -14,3 +14,9 @@ model/clean/
 model/check/
 model/*.npz
 __pycache__/
+photos/originals/
+photos/venv/
+photos/w/
+photos/c/
+photos/o/
+photos/*.pt

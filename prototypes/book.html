@@ -206,7 +206,7 @@ footer :focus-visible, .printer :focus-visible { outline-color: var(--yellow) }
     </div></div>
   </section>
   <section class="band photo torn" data-band="villa" style="--at: 30% 47%">
-    <img src="media/dusk-side-800.webp" srcset="media/dusk-side-800.webp 800w, media/dusk-side-1200.webp 1200w, media/dusk-side-2000.webp 2000w" sizes="100vw" width="1200" height="675" fetchpriority="high" alt="">
+    <img src="media/villa-dusk-800.webp" srcset="media/villa-dusk-800.webp 800w, media/villa-dusk-1200.webp 1200w, media/villa-dusk-2000.webp 2000w" sizes="100vw" width="1200" height="675" fetchpriority="high" alt="">
     <button type="button" class="say" aria-expanded="false" aria-controls="p-villa"></button>
     <div class="pick" id="p-villa"><div class="cards" data-list="rooms"></div></div>
   </section>
@@ -216,7 +216,7 @@ footer :focus-visible, .printer :focus-visible { outline-color: var(--yellow) }
       <div class="more"><button type="button" class="chip" data-longer>Stay one more night</button><a class="chip" href="#book" data-book style="display: inline-grid; align-items: center; text-decoration: none">Choose other dates</a></div></div>
   </section>
   <section class="band photo torn" data-band="what">
-    <img src="media/pool-long-800.webp" srcset="media/pool-long-800.webp 800w, media/pool-long-1400.webp 1400w" sizes="100vw" width="1400" height="933" alt="" data-scene>
+    <img src="media/night-pool-800.webp" srcset="media/night-pool-800.webp 800w, media/night-pool-1400.webp 1400w" sizes="100vw" width="1400" height="933" alt="" data-scene>
     <button type="button" class="say" aria-expanded="false" aria-controls="p-what"></button>
     <div class="pick" id="p-what"><div class="cards" data-list="plans"></div></div>
   </section>
@@ -328,15 +328,15 @@ const PARTIES = [
   { label: 'A wedding', say: (n) => `We’re ${n} for a wedding`, trip: 'for a wedding' },
 ];
 const PLANS = [
-  { label: 'A night swim', say: 'for a night swim', photo: 'media/pool-ladder-800.webp', large: 'media/pool-long-1400.webp', at: '50% 62%' },
-  { label: 'Singing in the loft', say: 'for singing in the loft', photo: 'media/loft-inside-800.webp', large: 'media/loft-inside-1400.webp', at: '50% 60%' },
-  { label: 'Dinner in the courtyard', say: 'for dinner in the courtyard', photo: 'media/court-table-800.webp', large: 'media/court-table-1400.webp', at: '50% 62%' },
+  { label: 'A night swim', say: 'for a night swim', photo: 'media/pool-rail-800.webp', large: 'media/night-pool-1400.webp', at: '50% 58%' },
+  { label: 'Singing in the loft', say: 'for singing in the loft', photo: 'media/loft-rafters-800.webp', large: 'media/loft-rafters-1400.webp', at: '50% 42%' },
+  { label: 'Dinner in the courtyard', say: 'for dinner in the courtyard', photo: 'media/court-bulbs-800.webp', large: 'media/court-bulbs-1400.webp', at: '50% 62%' },
   { label: 'One slow sunrise', say: 'for one slow sunrise', photo: 'media/dawn-900.webp', large: 'media/dawn-1600.webp', at: '50% 40%' },
-  { label: 'A trek in the hills', say: 'for a trek in the hills', photo: 'media/hill-tall-800.webp', large: 'media/hill-2000.webp', at: '50% 22%' },
-  { label: 'A campfire', say: 'for a campfire', photo: 'media/fire-640.webp', large: 'media/fire-1000.webp', at: '50% 66%' },
-  { label: 'A walk by the stream', say: 'for a walk by the stream', photo: 'media/stream-560.webp', large: 'media/stream-900.webp', at: '50% 60%' },
-  { label: 'Cards and carrom', say: 'for cards and carrom', photo: 'media/sunken-sofa-640.webp', large: 'media/sunken-wall-1400.webp', at: '50% 70%' },
-  { label: 'Doing nothing', say: 'for doing nothing', photo: 'media/bed1-balcony-640.webp', large: 'media/bed1-corner-1400.webp', at: '50% 50%' },
+  { label: 'A trek in the hills', say: 'for a trek in the hills', photo: 'media/hill-slope-900.webp', large: 'media/hill-slope-1600.webp', at: '50% 26%' },
+  { label: 'A campfire', say: 'for a campfire', photo: 'media/night-arch-640.webp', large: 'media/night-arch-960.webp', at: '50% 62%' },
+  { label: 'A walk by the stream', say: 'for a walk by the stream', photo: 'media/stream-stones-600.webp', large: 'media/stream-stones-900.webp', at: '50% 62%' },
+  { label: 'Cards and carrom', say: 'for cards and carrom', photo: 'media/sunken-low-640.webp', large: 'media/sunken-glow-1400.webp', at: '50% 66%' },
+  { label: 'Doing nothing', say: 'for doing nothing', photo: 'media/bed1-terrace-800.webp', large: 'media/chair-hill-1400.webp', at: '50% 66%' },
 ];
 const NAMES = { veg: 'Vegetarian', egg: 'With egg', meat: 'With meat' };
 const trip = { party: PARTIES[0], plan: PLANS[0], dish: 'Chicken barbecue' };

@@ -1,6 +1,6 @@
 """Make every picture of the weekend kit and hand it to the page. Run with venv/bin/python after passes.py, night.py and folk.py.
 While closed, every layer shows the photo itself ('shut' pictures); once it opens it gives way to the measured model ('open' pictures)."""
-from merge import *; from pack import put, write, OUT; import json
+from merge import *; from pack import put, write, OUT; from tone import tone, KIT; import json
 TAB = {}; FULL = cv2.cvtColor(cv2.imread(path('0099')), cv2.COLOR_BGR2RGB); ORDER = ['roof', 'loft', 'stairs', 'first', 'ground', 'canopy', 'site', 'first_cut', 'ground_cut', 'terrace']; SITE = 6; LAB = np.load('work/rays-full.npz')['L']; HAVE = lambda n: os.path.exists(f'work/day-{n}.png') and os.path.exists(f'work/rays-{n}.npz')
 def flat_full(w):
     """the whole photo with the lens bend taken out, w pixels wide"""
@@ -34,13 +34,14 @@ hill = np.asarray(Image.open('hillside.webp').convert('RGB')).astype(np.float32)
 HOUSE = (LAB >= 0) & (LAB != SITE) | (cut1[1] > .02) | (cut0[1] > .02) | (loftO[1] > .02); trees = (T['fg'].astype(np.float32), LEAF * soft(ndi.binary_dilation(HOUSE, iterations=5), 2.5))
 def scene(*layers): return over((IMG, ONE), plate, *layers, garden, trees)[0]
 closed = scene(groundS, firstS, loftS, roof[:2]); house = LAB >= 0; print('closed kit against the photo: mean difference', round(float(np.abs(closed - IMG)[house].mean()), 2), 'of 255; pixels off by more than 25:', round(float((np.abs(closed - IMG).max(-1)[house] > 25).mean() * 100), 2), '%')
-views = dict(closed=closed, loft=scene(groundS, firstS, loftO), first=scene(groundS, cut1[:2]), ground=scene(cut0[:2])); 
+calm = lambda a: np.concatenate([tone(a[i:i + 400], **KIT) for i in range(0, len(a), 400)])      # the photo and every piece get the same colours, last of all
+views = {n: calm(v) for n, v in dict(closed=closed, loft=scene(groundS, firstS, loftO), first=scene(groundS, cut1[:2]), ground=scene(cut0[:2])).items()}
 for n, v in views.items(): Image.fromarray(v.clip(0, 255).astype(np.uint8)).save(f'check/v-{n}.jpg', quality=90)
 if '--look' in sys.argv: sys.exit()
-for w, q in ((2800, 58), (1600, 62)): f = OUT + f'media/kit-photo-{w}.webp'; Image.fromarray(flat_full(w)).save(f, quality=q, method=5); print('photo', w, os.path.getsize(f) // 1024, 'KB')
-phone = flat_full(8064)[:, 1900:]
+for w, q in ((2800, 58), (1600, 62)): f = OUT + f'media/kit-photo-{w}.webp'; Image.fromarray(calm(flat_full(w)).astype(np.uint8)).save(f, quality=q, method=5); print('photo', w, os.path.getsize(f) // 1024, 'KB')
+phone = calm(flat_full(8064)[:, 1900:]).astype(np.uint8)
 for w, q in ((1500, 56), (1050, 57)): f = OUT + f'media/kit-photo-tall-{w}.webp'; Image.fromarray(cv2.resize(cv2.GaussianBlur(phone, (0, 0), 6164 / w / 2.6), (w, round(4536 * w / 6164)), interpolation=cv2.INTER_AREA)).save(f, quality=q, method=6); print('photo for phones', w, os.path.getsize(f) // 1024, 'KB')
-for n, p, q in (('plate', plate, 62), ('groundOpen', cut0, 80), ('groundShut', groundS, 66), ('firstOpen', cut1, 80), ('firstShut', firstS, 66), ('canopy', canopy, 76), ('loftOpen', loftO, 80), ('loftShut', loftS, 66), ('roof', roof, 74), ('garden', garden, 70), ('trees', trees, 66)): put(n, rgba(*p[:2]), q=q, table=TAB)
+for n, p, q in (('plate', plate, 62), ('groundOpen', cut0, 80), ('groundShut', groundS, 66), ('firstOpen', cut1, 80), ('firstShut', firstS, 66), ('canopy', canopy, 76), ('loftOpen', loftO, 80), ('loftShut', loftS, 66), ('roof', roof, 74), ('garden', garden, 70), ('trees', trees, 66)): put(n, rgba(calm(p[0]), p[1]), q=q, table=TAB)
 night = Image.open('night.webp').convert('RGB'); put('night', night, (0, 0), 8064 / night.width, 64, .62, table=TAB)
 # a room with its lights on, drawn over the dimmed scene: what the day picture shows, in lamplight
 VEIL = np.array([8, 12, 22.]); K = .76; under = dict(loft='loft', court='ground', bed3='ground', sunken='ground', bed4='ground'); OPEN = (1 - trees[1]) * (1 - garden[1]); DECK_ = soft(np.load('work/rays-ground_cut+terrace.npz')['L'] == ORDER.index('terrace'), 1); tx = views['ground'].mean(-1); tx = (tx / np.maximum(cv2.GaussianBlur(tx, (0, 0), 30), 1)).clip(.3, 1.7) * .55; rough = np.where(earth, tx, 1)[..., None]

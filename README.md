@@ -56,6 +56,10 @@ The finished site is meant to read a Google Sheet, so that changing a dish or a 
 
 The site picks up a change within a few minutes. If the sheet can't be read, guests see the saved copy instead of an empty menu.
 
+## The pictures
+
+Every picture on the three pages was chosen and finished as one set. [`photos/`](photos/README.md) has the list, with how each one is cropped, cleaned and coloured, and the tools to make them again. The originals stay outside this repository.
+
 ## The painted road
 
 `prototypes/shared/road.js` runs the drive and `prototypes/shared/lorry.js` draws everything on it. The road rises and falls like the real track and the horizon is the real skyline, both from Copernicus DEM GLO-30. The villa is traced from the dusk photograph.
@@ -63,6 +67,7 @@ The site picks up a change within a few minutes. If the sheet can't be read, gue
 ## The Weekend Kit's pictures
 
 The pictures named `media/kit-*` belong to one drone photo from December 2026. Wherever that photo shows a surface, the kit uses the photo. Everything it can't show, such as the rooms, comes from a 3D model that was measured from 80 of the drone photos. `prototypes/shared/kit.js` lists the pictures and where each one sits. The model's source, how to make the pictures again and what is guesswork are in [`model/`](model/README.md).
+
 ## The 3D hills
 
 `prototypes/shared/land.js` draws the land around the villa from five small files, `media/land-*.webp`, and the building list in `shared/houses.js`. They were made once from open data and only need remaking if the area should change:
