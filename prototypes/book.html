@@ -3,52 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sierra Trails ticket</title>
-<meta name="claude:search" content="Home page prototype for Sierra Trails, a private pool villa in the hills of Kerala. The first screen is one giant sentence printed across strips of coloured bus-ticket paper, and visitors finish it: who is coming, which free weekend, what for and what to cook. The letters stretch to fill the screen as the words change. The finished sentence prints as a ticket and goes to the villa as a WhatsApp enquiry. Also called the fill-in-the-blanks or type-led version.">
-<meta name="description" content="A private five-bedroom villa with an infinity pool on five acres at Parunthumpara, Idukki, Kerala. For groups of up to 16. See free dates and prices.">
+<title>Book Sierra Trails</title>
+<meta name="claude:search" content="Booking page for Sierra Trails, a private pool villa in the hills of Kerala. The first screen is one giant sentence printed across strips of coloured bus-ticket paper, and visitors finish it: who is coming, which free weekend, what for and what for dinner. Their choices print as a ticket with a price, sent on WhatsApp. Below it are the calendar with every free date and the small print.">
+<meta name="description" content="See free dates and prices for Sierra Trails, a private villa with a pool above Parunthumpara, Kerala, for one group of up to 16. Nothing to pay now.">
 <link rel="icon" href="media/icon.png">
-<meta name="theme-color" content="#fffdf4">
+<meta name="theme-color" content="#0c0907">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/booking.css">
-<link rel="stylesheet" href="shared/tour.css">
+<link rel="stylesheet" href="shared/site.css">
 <style>
-@font-face { font-family: Anybody; src: url(fonts/anybody.woff2) format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap }
-@font-face { font-family: Anybody; src: url(fonts/anybody-rupee.woff2) format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; unicode-range: U+20B9; font-display: swap }
 @font-face { font-family: 'Manjari Ml'; src: url(fonts/manjari-ml.woff2) format('woff2'); font-weight: 700; font-display: swap }
-@font-face { font-family: 'Anybody stand-in'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); size-adjust: 104% }
-
-:root {
-  color-scheme: only light;
-  --ink: #16120e; --pink: #ff93bb; --yellow: #ffdd33; --green: #7fdb9c; --blue: #83ccff; --orange: #ffa552; --white: #fffdf4; --stamp: #c3122f;
-  --edge: clamp(14px, 3.2vw, 48px);
-  --bk-paper: #fffdf4; --bk-ink: #16120e; --bk-accent: #c3122f; --bk-on: #fff; --bk-round: 4px;
-}
-*, ::before, ::after { box-sizing: border-box; min-width: 0 }
-html { -webkit-text-size-adjust: 100% }
-body { margin: 0; background: var(--ink); color: var(--ink); font: 460 17px/1.5 Anybody, 'Anybody stand-in', system-ui, sans-serif; font-stretch: 88%; overflow-x: clip }
-img { display: block; max-width: 100%; height: auto }
-h1, h2, h3, p, figure, blockquote, ul, dl, dd { margin: 0 }
-ul { padding: 0; list-style: none }
-button, input { font: inherit; font-stretch: inherit; color: inherit }
-button { cursor: pointer; touch-action: manipulation }
-a { color: inherit; text-underline-offset: 4px }
-b, strong { font-weight: 800 }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
-[hidden] { display: none !important }
-.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+:root { --ink: #16120e; --pink: #ff93bb; --yellow: #ffdd33; --green: #7fdb9c; --blue: #83ccff; --orange: #ffa552 }
+body { background: var(--ink) }
 /* the row of pin-holes where one paper strip tears from the next */
 .torn { position: relative }
 .torn::before { content: ''; position: absolute; z-index: 3; inset: -3px 0 auto; height: 6px; background: radial-gradient(circle, var(--ink) 1.7px, transparent 2.2px) 0 0 / 11px 6px; pointer-events: none }
 
-/* ---- the name of the place ---- */
-.top { display: flex; align-items: center; gap: 8px 22px; min-height: 72px; padding: 9px var(--edge) 8px; background: var(--white) }
-.brand { display: flex; align-items: center; gap: 10px; flex: none; min-height: 48px; font-size: 23px; line-height: 1; font-weight: 850; font-stretch: 92%; text-decoration: none }
-.brand img { width: 48px; filter: brightness(0) }
+.bar { position: relative; background: var(--ink) }
+.bar p { margin-right: auto; max-width: 62ch; font-size: 16px; line-height: 1.32; color: #e7dccd }
 .first { display: grid; grid-template-rows: auto minmax(430px, 1fr); height: 100svh }
-.top p { flex: 1; max-width: 76ch; font-size: 16px; line-height: 1.32 }
-.top .go { margin-left: auto }
-.go { display: inline-grid; place-items: center; min-height: 48px; padding: 4px 20px; border: 0; border-radius: 4px; background: var(--ink); color: #fff; font-weight: 760; text-decoration: none; text-align: center }
-.go:hover { background: #453a30 }
 
 /* ---- the sentence ---- */
 .pad { position: relative; overflow: hidden; background: var(--ink) }
@@ -58,9 +31,7 @@ b, strong { font-weight: 800 }
 .band.photo::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / .2); pointer-events: none }
 .say { position: absolute; z-index: 1; inset: 0 0 auto; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; overflow: hidden }
 .say:focus-visible { outline: 4px solid currentColor; outline-offset: -7px }
-.w, .ruler { position: absolute; left: 0; top: 0; font-weight: 900; font-size: 60px; line-height: 1; white-space: pre; transform-origin: 0 0 }
-.ruler { font-size: 100px; font-synthesis: none }
-.bench { position: fixed; left: 0; top: 0; width: 0; height: 0; overflow: hidden; visibility: hidden }
+.w { position: absolute; left: 0; top: 0; font-weight: 900; font-size: 60px; line-height: 1; white-space: pre; transform-origin: 0 0 }
 .say .punch { position: absolute; right: var(--edge); top: 50%; width: 34px; height: 34px; margin-top: -17px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; transition: rotate .35s cubic-bezier(.3, 1.6, .5, 1) }
 .photo .punch { background: #fff; color: var(--ink) }
 .say[aria-expanded=true] .punch { rotate: 135deg }
@@ -164,59 +135,25 @@ p.week b { font-weight: 600; text-decoration: line-through; text-decoration-thic
 /* ---- the rest of the roll ---- */
 .roll { padding: clamp(34px, 5vw, 76px) 0 clamp(44px, 6vw, 90px); background: var(--paper); overflow: hidden }
 .roll > .in, .roll > h2 { margin-inline: var(--edge) }
-.fit { position: relative; font-weight: 900; font-size: clamp(38px, 8vw, 110px); line-height: .92; letter-spacing: -.01em; white-space: nowrap }
-.fit span { display: block; width: max-content; transform-origin: 0 50% }
-.lead { max-width: 60ch; margin-top: 18px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45 }
-#house { color: #fff }
-#house .tour { --edge: clamp(14px, 3.2vw, 48px); --tour-empty: #0b0906; --tour-wall: #3a322a; --tour-wall-near: #57493c; --tour-line: #8b7a68; --tour-soft: #d5c9ba; --tour-text: #f6efe5; --tour-lamp: #ffdd33 }
-#house .arrows { display: flex; gap: 8px }
-#house .arrows button { width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--yellow); color: var(--ink) }
-#house .arrows button:disabled { opacity: .35 }
-#house .about h3 { font-stretch: 90%; font-weight: 850 }
-
-.said { columns: 3 300px; column-gap: 14px; margin-top: clamp(24px, 3vw, 44px) }
-.said blockquote { position: relative; break-inside: avoid; margin-bottom: 14px; padding: 18px 20px 14px; background: var(--c); border-radius: 3px }
-.said blockquote p { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.24; font-weight: 720; text-wrap: pretty }
-.said cite { display: block; margin-top: 12px; padding-top: 10px; border-top: 2.5px dotted var(--ink); font-style: normal; font-size: 15px; line-height: 1.35 }
-
-/* the route, like the stage chart in a bus */
-.route { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: clamp(26px, 3vw, 46px) }
-.route li { position: relative; padding: 42px 18px 0 0 }
-.route li::before { content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 6px; background: var(--ink) }
-.route li:last-child::before { right: 40% }
-.route li::after { content: ''; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); border: 6px solid var(--ink) }
-.route b { display: block; font-size: clamp(38px, 4.6vw, 68px); line-height: .95; font-weight: 900; letter-spacing: -.02em }
-.route b small { font-size: .42em; font-weight: 700; letter-spacing: 0 }
-.route h3 { margin-top: 8px; font-size: 20px; line-height: 1.15; font-weight: 800 }
-.route p { margin-top: 4px; font-size: 16px; line-height: 1.35 }
 /* a photo strip with a few words across it */
 .view { position: relative; display: grid; align-items: end; height: clamp(230px, 34vw, 520px); padding: 0 var(--edge) clamp(14px, 2.2vw, 34px); overflow: hidden; background: #10201c; color: #fff }
 .view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%) }
 .view .fit { position: relative }
-.arrive { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px clamp(20px, 3vw, 48px); margin-top: clamp(30px, 4vw, 60px); padding-top: 22px; border-top: 3px dotted var(--ink) }
-.arrive h3, .small h3 { font-size: 21px; line-height: 1.16; font-weight: 800 }
-.arrive p, .small p { margin-top: 6px }
+.small h3 { font-size: 21px; line-height: 1.16; font-weight: 800 }
+.small p { margin-top: 6px }
 
 .small { columns: 3 280px; column-gap: clamp(20px, 3vw, 48px); margin-top: clamp(22px, 3vw, 40px) }
 .small > div, .small details { break-inside: avoid; margin-bottom: 22px }
 .small summary { padding: 8px 0; font-size: 21px; font-weight: 800; cursor: pointer }
 #calendar { max-width: 1160px; margin-top: clamp(24px, 3vw, 40px) }
 
-footer { padding: clamp(34px, 5vw, 64px) var(--edge) 40px; background: var(--ink); color: #fff; font-size: 16px }
-footer .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px }
-footer h2 { font-size: 21px; font-weight: 800; line-height: 1.2; margin-bottom: 6px }
-footer li a { display: inline-block; padding: 7px 0 }
-footer .end { margin-top: 30px; padding-top: 16px; border-top: 3px dotted #6d6054; color: #d5c9ba; font-size: 15px }
-footer :focus-visible, .printer :focus-visible, #house :focus-visible { outline-color: var(--yellow) }
+footer :focus-visible, .printer :focus-visible { outline-color: var(--yellow) }
 .t-name input:focus-visible { outline-color: var(--ink) }
 
 .bk-bar { background: var(--bk-paper) }
 @media (max-width: 860px) {
-  .top { flex-wrap: wrap; align-content: center; gap: 0 8px; padding-bottom: 10px }
-  .top p { order: 3; flex: 1 0 100%; font-size: 15px }
-  .brand { min-height: 44px; gap: 8px; font-size: clamp(18px, 5.4vw, 21px) }
-  .brand img { width: 40px }
-  .top .go { min-height: 44px; padding-inline: 12px; font-size: 16px }
+  .bar { flex-wrap: wrap; row-gap: 0; padding-bottom: 10px }
+  .bar p { order: 3; flex: 1 0 100%; font-size: 15px }
   .say .punch { width: 28px; height: 28px; margin-top: -14px }
   .who { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 0 }
   .count { gap: 4px; grid-row: auto }
@@ -238,14 +175,6 @@ footer :focus-visible, .printer :focus-visible, #house :focus-visible { outline-
   .stub::before { inset: -3px 0 auto; width: auto; height: 6px; background: radial-gradient(circle, var(--ink) 1.7px, transparent 2.2px) 0 0 / 11px 6px }
   .stub:hover, .stub:focus-visible { rotate: 1.2deg; translate: 0 8px }
   .stub.gone { rotate: 5deg; translate: 8px 34px }
-  .route { grid-template-columns: minmax(0, 1fr); gap: 0 }
-  .route li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 12px; padding: 0 0 22px 40px }
-  .route li::before, .route li:last-child::before { left: 9px; right: auto; top: 0; bottom: 0; width: 6px; height: auto }
-  .route li:last-child::before { bottom: 60% }
-  .route b { grid-row: 1 / 3; font-size: 38px }
-  .route h3 { margin: 0 }
-  .arrive { grid-template-columns: minmax(0, 1fr) }
-  footer .cols { grid-template-columns: minmax(0, 1fr) }
   .at-pad .bk-bar { translate: 0 101% }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
@@ -254,13 +183,13 @@ footer :focus-visible, .printer :focus-visible, #house :focus-visible { outline-
 <body class="at-pad">
 <main>
 <div class="first">
-<header class="top">
-  <a class="brand" href="#trip"><img src="media/emblem.webp" width="96" height="96" alt="">Sierra Trails</a>
-  <p>A private pool villa for up to 16 above Parunthumpara, Kerala. Finish the sentence, it’s your weekend.</p>
-  <a class="go" href="#book" data-book>Check dates</a>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="media/emblem.webp" width="96" height="96" alt=""><span>Sierra Trails</span></a>
+  <p>Finish the sentence. Tap any line to change it, then send it to us.</p>
+  <nav aria-label="Main"><a href="index.html#house">The house</a><a class="keep" href="kit.html">Weekend kit</a><a href="index.html#way">Getting here</a></nav>
 </header>
 
-<h1 class="unseen">Sierra Trails, a private pool villa for up to 16 in the hills of Kerala. Finish the sentence to plan your weekend.</h1>
+<h1 class="unseen">Book Sierra Trails, a private pool villa for up to 16 in the hills of Kerala. Finish the sentence to plan your weekend.</h1>
 <div class="pad" id="trip">
   <section class="band torn" data-band="who" style="--paper: var(--pink)">
     <button type="button" class="say" aria-expanded="false" aria-controls="p-who"></button>
@@ -273,8 +202,8 @@ footer :focus-visible, .printer :focus-visible, #house :focus-visible { outline-
       <div class="crowd" aria-hidden="true"></div>
     </div></div>
   </section>
-  <section class="band photo torn" data-band="villa" style="--at: 62% 57%">
-    <img src="media/dusk-1000.webp" srcset="media/dusk-1000.webp 1000w, media/dusk-1920.webp 1920w" sizes="100vw" width="1000" height="666" alt="">
+  <section class="band photo torn" data-band="villa" style="--at: 30% 47%">
+    <img src="media/dusk-side-1200.webp" srcset="media/dusk-side-1200.webp 1200w, media/dusk-side-2000.webp 2000w" sizes="100vw" width="1200" height="675" alt="">
     <button type="button" class="say" aria-expanded="false" aria-controls="p-villa"></button>
     <div class="pick" id="p-villa"><div class="cards" data-list="rooms"></div></div>
   </section>
@@ -284,7 +213,7 @@ footer :focus-visible, .printer :focus-visible, #house :focus-visible { outline-
       <div class="more"><button type="button" class="chip" data-longer>Stay one more night</button><a class="chip" href="#book" data-book style="display: inline-grid; align-items: center; text-decoration: none">Choose other dates</a></div></div>
   </section>
   <section class="band photo torn" data-band="what">
-    <img src="media/pool-lounge-1600.webp" width="1600" height="1067" alt="" data-scene>
+    <img src="media/pool-long-1400.webp" width="1400" height="933" alt="" data-scene>
     <button type="button" class="say" aria-expanded="false" aria-controls="p-what"></button>
     <div class="pick" id="p-what"><div class="cards" data-list="plans"></div></div>
   </section>
@@ -326,48 +255,10 @@ footer :focus-visible, .printer :focus-visible, #house :focus-visible { outline-
   <div class="fine"><p>Nothing to pay now. The ticket is a request, and we usually reply within the hour.</p><p><button type="button" data-peek aria-expanded="false" aria-controls="message">Read the message we’ll get</button></p><p id="message" hidden style="white-space: pre-line; max-width: 60ch; padding: 14px 16px; color: #10261b; background: #d8f5cf; border-radius: 12px 2px 12px 12px"></p></div>
 </section>
 
-<section class="roll" id="house" style="--paper: #211b15" aria-labelledby="t-house">
-  <h2 class="fit" id="t-house"><span>Look around the house</span></h2>
-  <p class="lead in">Five bedrooms, two living rooms, a glass loft and a pool, all for your group alone. Pick a room and its lights come on.</p>
-  <div class="tour"></div>
+<section class="roll torn" id="book" style="--paper: var(--white)" aria-labelledby="t-book">
+  <h2 class="fit" id="t-book"><span>Every free date</span></h2>
+  <div class="in"><div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://wa.me/919353310139" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p></div></div>
 </section>
-
-<section class="roll torn" style="--paper: var(--white)" aria-labelledby="t-said">
-  <h2 class="fit" id="t-said"><span>4.78 from 37 groups</span></h2>
-  <div class="said in">
-    <blockquote style="--c: var(--pink)"><p>“We arrived from the US as guests and left three days later, almost in tears, feeling like family.”</p><cite>Devanjan, December 2026</cite></blockquote>
-    <blockquote style="--c: var(--yellow)"><p>“If we could change one thing, it would be to have booked one more night!”</p><cite>Mathen, ten adults and five children, May 2025</cite></blockquote>
-    <blockquote style="--c: var(--green)"><p>“We were served an unbelievable sadya in the open, surrounded by nature – this meal will remain in my mind for years to come.”</p><cite>Aman, eight friends, April 2025</cite></blockquote>
-    <blockquote style="--c: var(--blue)"><p>“Breathtaking location with 360-degree views of the mountains.”</p><cite>Shiv Sagar, a family of 16, June 2025</cite></blockquote>
-    <blockquote style="--c: var(--orange)"><p>“Went for a team outing and had an amazing time! Check-in was super smooth, they made great food and the hospitality was good.”</p><cite>Saven Jude, July 2025</cite></blockquote>
-    <blockquote style="--c: var(--pink)"><p>“Everybody in the family from the youngest to the eldest loved the property and its calmness.”</p><cite>Emanuel, a family of ten, September 2025</cite></blockquote>
-  </div>
-  <p class="lead in">Airbnb Superhost for two years, with 4.8 for cleanliness, check-in, communication and location. We are affiliated to Kerala Tourism.</p>
-</section>
-
-<div class="view torn" style="--at: 50% 30%">
-  <img src="media/clear-900.webp" srcset="media/clear-900.webp 900w, media/clear-1600.webp 1600w" sizes="100vw" width="900" height="600" loading="lazy" alt="Cloud filling the valley below the villa under a blue sky">
-  <p class="fit"><span>1,040 metres up</span></p>
-</div>
-
-<section class="roll torn" style="--paper: var(--blue)" aria-labelledby="t-route">
-  <h2 class="fit" id="t-route"><span>Get off here</span></h2>
-  <div class="in">
-    <ol class="route" style="padding: 0; list-style: none">
-      <li><b>1.3 <small>km</small></b><h3>Parunthumpara View Point</h3><p>Clifftop views over the Ghats, close enough to go twice.</p></li>
-      <li><b>10 <small>km</small></b><h3>Sathram</h3><p>Quiet trails and nature safaris.</p></li>
-      <li><b>23 <small>km</small></b><h3>Thekkady</h3><p>Wildlife sanctuary, Elephant Junction and spice gardens.</p></li>
-      <li><b>32 <small>km</small></b><h3>Gavi</h3><p>Dense forest and eco-tourism trips.</p></li>
-      <li><b>36 <small>km</small></b><h3>Vagamon</h3><p>Rolling meadows and pine forest.</p></li>
-    </ol>
-    <div class="arrive">
-      <div><h3>Park where the tar ends</h3><p>There is a supervised spot with room for cars, vans and even a bus.</p></div>
-      <div><h3>Our Pajero takes it from here</h3><p>The last kilometre is a proper off-road track, and half the fun of arriving. We drop you back when you leave.</p></div>
-      <div><h3>Five acres to wander</h3><p>Plantation walks by the streams, trekking, birdwatching, and stargazing on clear nights, about 1,040 metres up.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="roll torn" style="--paper: var(--green)" aria-labelledby="t-small">
   <h2 class="fit" id="t-small"><span>The small print is nice</span></h2>
   <div class="small in">
@@ -385,14 +276,10 @@ footer :focus-visible, .printer :focus-visible, #house :focus-visible { outline-
 </section>
 
 <div class="view torn" style="--at: 50% 70%">
-  <img src="media/pool-1000.webp" srcset="media/pool-1000.webp 1000w, media/pool-1920.webp 1920w" sizes="100vw" width="1000" height="667" loading="lazy" alt="The pool at night with the lit gable of the loft behind it">
+  <img src="media/sky-wide-night-1200.webp" srcset="media/sky-wide-night-1200.webp 1200w, media/sky-wide-night-1800.webp 1800w" sizes="100vw" width="1200" height="800" loading="lazy" alt="The pool at night with the lit gable of the loft behind it">
   <p class="fit"><span>Stay one more night</span></p>
 </div>
 
-<section class="roll torn" id="book" style="--paper: var(--white)" aria-labelledby="t-book">
-  <h2 class="fit" id="t-book"><span>Every free date</span></h2>
-  <div class="in"><div id="calendar"><p>To see free dates, turn on JavaScript or <a href="https://wa.me/919353310139" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p></div></div>
-</section>
 </main>
 
 <footer>
@@ -401,16 +288,16 @@ footer :focus-visible, .printer :focus-visible, #house :focus-visible { outline-
     <div><h2>Find us</h2><p>Parunthumpara, Idukki<br>Kerala 685 533, India</p><p>We send the exact pickup point once you book.</p></div>
     <div><h2>Follow and read</h2><ul><li><a href="https://www.instagram.com/sierratrailsindia" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/share/1FNTryx2it" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://sierratrails.in/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></li></ul></div>
   </div>
-  <p class="end">You can also find us on <a href="https://www.airbnb.com/h/sierratrails" target="_blank" rel="noopener">Airbnb</a>. Prototype for review. Photos are from the current website and listing.</p>
+  <p class="end">You can also find us on <a href="https://www.airbnb.com/h/sierratrails" target="_blank" rel="noopener">Airbnb</a>. Prototype for review.</p>
 </footer>
 
 <script type="module">
 import { mountBooking } from './shared/booking.js';
 import { enquiry, plural, whatsAppLink } from './shared/enquiry.js';
+import { BASE, fit, fitHeadings, forget, widthAt, widths } from './shared/fit.js';
 import { loadMenu } from './shared/menu.js';
-import { rooms } from './shared/rooms.js';
+import { spaces } from './shared/spaces.js';
 import { snapshot } from './shared/snapshot.js';
-import { mountTour } from './shared/tour.js';
 import { addDays, quote, rupees, villa, weekday } from './shared/villa.js';
 
 const $ = (selector, within = document) => within.querySelector(selector);
@@ -438,14 +325,15 @@ const PARTIES = [
   { label: 'A wedding', say: (n) => `We’re ${n} for a wedding`, trip: 'for a wedding' },
 ];
 const PLANS = [
-  { label: 'A night swim', say: 'for a night swim', photo: 'media/pool-lounge-900.webp', large: 'media/pool-lounge-1600.webp', at: '50% 74%' },
+  { label: 'A night swim', say: 'for a night swim', photo: 'media/pool-ladder-800.webp', large: 'media/pool-long-1400.webp', at: '50% 62%' },
+  { label: 'Singing in the loft', say: 'for singing in the loft', photo: 'media/loft-inside-800.webp', large: 'media/loft-inside-1400.webp', at: '50% 60%' },
+  { label: 'Dinner in the courtyard', say: 'for dinner in the courtyard', photo: 'media/court-table-800.webp', large: 'media/court-table-1400.webp', at: '50% 62%' },
   { label: 'One slow sunrise', say: 'for one slow sunrise', photo: 'media/dawn-900.webp', large: 'media/dawn-1600.webp', at: '50% 40%' },
-  { label: 'Karaoke in the loft', say: 'for karaoke in the loft', photo: 'media/loft-night-800.webp', large: 'media/loft-night-1080.webp', at: '50% 45%' },
-  { label: 'A trek in the hills', say: 'for a trek in the hills', photo: 'media/viewpoint-640.webp', large: 'media/viewpoint-1000.webp', at: '50% 62%' },
+  { label: 'A trek in the hills', say: 'for a trek in the hills', photo: 'media/hill-tall-800.webp', large: 'media/hill-2000.webp', at: '50% 22%' },
   { label: 'A campfire', say: 'for a campfire', photo: 'media/fire-640.webp', large: 'media/fire-1000.webp', at: '50% 66%' },
   { label: 'A walk by the stream', say: 'for a walk by the stream', photo: 'media/stream-560.webp', large: 'media/stream-900.webp', at: '50% 60%' },
-  { label: 'Cards and carrom', say: 'for cards and carrom', photo: 'media/sunken-800.webp', large: 'media/sunken-1400.webp', at: '50% 60%' },
-  { label: 'Doing nothing', say: 'for doing nothing', photo: 'media/balcony-800.webp', large: 'media/balcony-1400.webp', at: '20% 60%' },
+  { label: 'Cards and carrom', say: 'for cards and carrom', photo: 'media/sunken-sofa-640.webp', large: 'media/sunken-wall-1400.webp', at: '50% 70%' },
+  { label: 'Doing nothing', say: 'for doing nothing', photo: 'media/bed1-balcony-640.webp', large: 'media/bed1-corner-1400.webp', at: '50% 50%' },
 ];
 const NAMES = { veg: 'Vegetarian', egg: 'With egg', meat: 'With meat' };
 const trip = { party: PARTIES[0], plan: PLANS[0], dish: 'Chicken barbecue' };
@@ -466,54 +354,6 @@ function sentence() {
   };
 }
 
-// ---- letters that stretch to fill any box ----
-
-const STEPS = [50, 75, 100, 125, 150];
-const BASE = 0.7775; // from the top of the line box to the baseline, as a share of the type size
-const bench = node('div', 'bench');
-const ruler = node('span', 'ruler');
-bench.setAttribute('aria-hidden', 'true');
-bench.append(ruler);
-document.body.append(bench);
-const known = new Map();
-
-/** How wide the words are at 100px, from the narrowest letters to the widest. */
-function widths(words) {
-  if (!known.has(words)) {
-    ruler.textContent = words;
-    known.set(words, STEPS.map((step) => {
-      ruler.style.fontStretch = `${step}%`;
-      return ruler.getBoundingClientRect().width;
-    }));
-  }
-  return known.get(words);
-}
-/** How far the words reach above and below the baseline. */
-const reach = (words) => ({ up: /[bdfhklij]/.test(words) ? 0.79 : /t/.test(words) ? 0.73 : 0.68, down: /[gjpqy]/.test(words) ? 0.15 : /,/.test(words) ? 0.09 : 0.01 });
-
-/** The type size, letter width and baseline that make the words exactly fill a box. */
-function fit(words, width, height) {
-  const at = widths(words);
-  const { up, down } = reach(words);
-  let size = height / (up + down);
-  let stretch = 150;
-  let gap = 0;
-  const want = (width * 100) / size;
-  if (want <= at[0]) {
-    size = (width * 100) / at[0];
-    stretch = 50;
-  } else if (want < at[4]) {
-    const k = at.findIndex((w) => w >= want);
-    stretch = 50 + 25 * (k - 1 + (want - at[k - 1]) / (at[k] - at[k - 1]));
-  } else gap = Math.min((((want - at[4]) / Math.max(1, words.length - 1)) * size) / 100, size * 0.09);
-  return { size, stretch, gap, base: (height - (up + down) * size) / 2 + up * size };
-}
-/** Width of the words at one letter width, between the measured ones. */
-function widthAt(words, stretch) {
-  const at = widths(words);
-  const k = Math.min(3, Math.floor((stretch - 50) / 25));
-  return at[k] + (at[k + 1] - at[k]) * ((stretch - 50) / 25 - k);
-}
 const mix = (from, to, share) => Object.fromEntries(Object.keys(from).map((key) => [key, from[key] + (to[key] - from[key]) * share]));
 
 const spring = (at) => ({ at, to: at, v: 0 });
@@ -723,14 +563,11 @@ choices('plans', PLANS, card, (plan) => {
 });
 band.what.element.style.setProperty('--at', PLANS[0].at);
 
-for (const { id, name, photos } of rooms) {
-  const button = card({ photo: photos.flat()[0].small, label: name });
-  button.type = 'button';
-  button.addEventListener('click', () => {
-    $('#house').scrollIntoView({ behavior: calm ? 'instant' : 'smooth' });
-    $(`#house .plan [data-room="${id}"]`).click();
-  });
-  $('[data-list=rooms]').append(button);
+for (const { id, name, photos } of spaces) {
+  const link = node('a', 'look');
+  link.href = `index.html#${id}`;
+  link.append(Object.assign(new Image(), { src: photos.flat()[0].small, alt: '', loading: 'lazy' }), node('span', '', name));
+  $('[data-list=rooms]').append(link);
 }
 
 loadMenu().then(
@@ -766,6 +603,11 @@ loadMenu().then(
 
 const calendar = $('#calendar');
 const booking = mountBooking(calendar, snapshot);
+// The other pages can send people here with dates and a group already chosen.
+const asked = new URLSearchParams(location.search);
+const [adults, kids] = ['adults', 'kids'].map((key) => Number.parseInt(asked.get(key), 10));
+if (adults > 0) booking.setParty(adults, kids > 0 ? kids : 0);
+if (booking.canStay(asked.get('in') ?? '', asked.get('out') ?? '')) booking.setStay(asked.get('in'), asked.get('out'));
 calendar.addEventListener('stay', ({ detail }) => {
   stay = detail;
   if (document.activeElement !== name) name.value = detail.name;
@@ -915,16 +757,7 @@ $('[data-print]').addEventListener('click', (event) => {
 
 // ---- the rest of the page ----
 
-mountTour($('.tour'));
-
-function headline(title) {
-  const line = $('span', title);
-  const width = title.clientWidth;
-  const { size, stretch } = fit(line.textContent, width, clamp(40, innerWidth * 0.085, 132));
-  title.style.fontSize = `${size}px`;
-  line.style.fontStretch = `${stretch}%`;
-}
-const stretchAll = () => $$('.fit').forEach(headline);
+fitHeadings();
 // The sentence and the ticket have their own buttons, so the bar on phones waits until they have passed.
 const passing = new Set();
 const watch = new IntersectionObserver((entries) => {
@@ -933,11 +766,6 @@ const watch = new IntersectionObserver((entries) => {
 }, { threshold: 0.3 });
 watch.observe(pad);
 watch.observe($('.out'));
-$('.brand').addEventListener('click', (event) => {
-  event.preventDefault();
-  scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
-});
-
 // ---- begin ----
 
 // A couple of other people's weekends flick past before yours, to show that every word can change.
@@ -949,22 +777,19 @@ function stopShow() {
 }
 await Promise.race([document.fonts.load('900 100px Anybody', 'We’re 12 ₹'), new Promise((resume) => setTimeout(resume, 1500))]);
 document.fonts.ready.then(() => {
-  known.clear();
-  stretchAll();
+  forget();
   for (const b of bands) b.done = false;
   wake();
 });
 refresh();
 aim(true);
-stretchAll();
 new ResizeObserver(() => {
   if (pad.clientWidth === room.w && pad.clientHeight === room.h) return;
   for (const b of bands) b.done = false;
   aim(true);
-  stretchAll();
 }).observe(pad);
 
-if (!calm && !booking.returning) {
+if (!calm && !booking.returning && !asked.has('in')) {
   const yours = sentence();
   const others = [
     { who: 'We’re 8 cousins', what: 'for karaoke in the loft', food: 'and beef coconut fry' },

@@ -1,0 +1,68 @@
+/* What the three pages of the website share: the typeface, colours from the photos, header, buttons and footer. */
+@font-face { font-family: Anybody; src: url(../fonts/anybody.woff2) format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap }
+@font-face { font-family: Anybody; src: url(../fonts/anybody-rupee.woff2) format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; unicode-range: U+20B9; font-display: swap }
+@font-face { font-family: 'Anybody stand-in'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); size-adjust: 104% }
+
+:root {
+  color-scheme: only light;
+  --ink: #16120e; --night: #0c0907; --lamp: #ffd98a; --water: #16b8d0; --clay: #a8432b; --straw: #e6ad4c; --leaf: #1d2a17; --white: #fffdf4; --stamp: #c3122f;
+  --edge: clamp(16px, 3.4vw, 56px);
+  --bk-paper: var(--white); --bk-ink: var(--ink); --bk-accent: #c3122f; --bk-on: #fff; --bk-round: 4px;
+}
+*, ::before, ::after { box-sizing: border-box; min-width: 0 }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; overflow-x: clip }
+body { margin: 0; background: var(--night); color: var(--ink); font: 460 17px/1.5 Anybody, 'Anybody stand-in', system-ui, sans-serif; font-stretch: 88%; overflow-x: clip }
+img, svg, video { display: block; max-width: 100% }
+img { height: auto }
+h1, h2, h3, p, figure, blockquote, ul, ol, dl, dd { margin: 0 }
+ul, ol { padding: 0; list-style: none }
+button, input { font: inherit; font-stretch: inherit; color: inherit }
+button { cursor: pointer; touch-action: manipulation }
+a { color: inherit; text-underline-offset: 4px }
+b, strong { font-weight: 800 }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+[hidden] { display: none !important }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
+/* A line of type that fills its row exactly. fit.js sets the size and the width of the letters. */
+.fit { position: relative; font-weight: 900; font-size: clamp(36px, 7.6vw, 120px); line-height: .92; letter-spacing: -.01em; white-space: nowrap }
+.fit span { display: block; width: max-content }
+.lead { max-width: 58ch; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.45; text-wrap: pretty }
+
+/* ---- header ---- */
+.bar { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; gap: 8px clamp(14px, 2vw, 30px); min-height: 68px; padding: 8px var(--edge); color: #fff; background: var(--night); transition: background-color .3s, translate .3s }
+.bar.clear { background: none }
+.brand span { transition: opacity .3s }
+.bar.clear .brand span { opacity: 0 }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-right: auto; font-size: 22px; line-height: 1; font-weight: 850; font-stretch: 92%; text-decoration: none; white-space: nowrap }
+.brand img { width: 46px; filter: brightness(0) invert(1) }
+.bar nav { display: flex; gap: clamp(14px, 2vw, 30px) }
+.bar nav a { display: grid; align-items: center; min-height: 48px; font-weight: 660; text-decoration: none; white-space: nowrap }
+.bar nav a:hover, .bar nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px }
+.go { display: inline-grid; place-items: center; min-height: 48px; padding: 6px 22px; border: 0; border-radius: 4px; background: var(--lamp); color: var(--ink); font-weight: 780; line-height: 1.15; text-align: center; text-decoration: none; transition: background-color .15s }
+.go:hover { background: #fff }
+.bar .go span + span { display: none }
+.go.large { min-height: 58px; padding-inline: 30px; font-size: 19px }
+
+/* ---- footer ---- */
+footer { padding: clamp(36px, 5vw, 72px) var(--edge) 40px; background: var(--night); color: #fff; font-size: 16px }
+footer .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px }
+footer h2 { margin-bottom: 6px; font-size: 21px; font-weight: 800; line-height: 1.2 }
+footer li a { display: inline-block; padding: 7px 0 }
+footer .end { margin-top: 30px; padding-top: 16px; border-top: 2px solid #3a322a; color: #d5c9ba; font-size: 15px }
+
+@media (max-width: 860px) {
+  html { scroll-padding-top: 66px }
+  .bar { min-height: 60px; gap: 6px 12px }
+  .brand { font-size: 19px; gap: 8px }
+  .brand img { width: 40px }
+  .bar .go { min-height: 44px; padding-inline: 14px; font-size: 16px }
+  .bar nav a:not(.keep) { display: none }
+  .bar .go span { display: none }
+  .bar .go span + span { display: inline }
+  .bar .go { padding-inline: 20px }
+  footer .cols { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 420px) { .brand { font-size: 17px; gap: 6px } .brand img { width: 34px } .bar nav { gap: 10px } .bar nav a { font-size: 16px } }
+@media (max-width: 345px) { .bar nav a { font-size: 14px } .bar .go { padding-inline: 12px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }

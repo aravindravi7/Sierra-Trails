@@ -17,9 +17,10 @@
 
 /* the plan: the same rooms, in the same places, as buttons */
 .plan { display: grid; gap: 4px; margin: 14px 0 0 var(--tour-edge); grid-template: "a loft loft loft loft b" 74px "pool bed2 living bunk bed1 first" 54px "pool bed3 sunken sunken bed4 ground" 54px / .6fr 1fr 1fr .62fr 1fr auto }
+.plan.with-court { grid-template: "a loft loft loft b" 74px "pool bed2 living bed1 first" 54px "pool bunk court court first" 46px "pool bed3 sunken bed4 ground" 54px / .6fr 1fr 1.3fr 1fr auto }
 .plan button { position: relative; padding: 4px 8px; font: inherit; font-size: 17px; line-height: 1.12; font-weight: 600; font-stretch: 82%; color: var(--tour-text); background: var(--tour-wall); border: 0; border-radius: 3px; cursor: pointer; transition: background-color .15s }
 .plan button:hover, .plan .hint { color: #fff; background: var(--tour-wall-near) }
-.plan [data-room=bunk] { background: none; border: 1.5px dashed var(--tour-line) }
+.plan [data-room=bunk], .plan [data-room=court] { background: none; border: 1.5px dashed var(--tour-line) }
 .plan [data-room=loft] { display: grid; align-content: end; padding-bottom: 11px; background: none; isolation: isolate }
 .plan [data-room=loft]::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tour-wall); clip-path: polygon(0 100%, 0 64%, 20% 0, 41% 52%, 60% 14%, 71% 46%, 85% 24%, 100% 62%, 100% 100%); transition: background-color .15s }
 .plan [data-room=loft]:hover::before, .plan [data-room=loft].hint::before { background: var(--tour-wall-near) }
@@ -54,6 +55,7 @@
   .pan { width: 175%; translate: -38% -6%; transition: translate .7s cubic-bezier(.3, .7, .2, 1) }
   [data-at=pool] .pan { translate: 0 -10% }
   .plan { margin: 14px var(--tour-edge) 0; grid-template: "a loft loft loft" 62px "pool first first first" auto "pool bed2 living bed1" 48px "pool bed2 bunk bed1" 44px "pool ground ground ground" auto "pool bed3 sunken bed4" 52px / .62fr 1fr 1.36fr 1fr }
+  .plan.with-court { grid-template: "a loft loft loft" 62px "pool first first first" auto "pool bed2 living bed1" 48px "pool bunk court court" 44px "pool ground ground ground" auto "pool bed3 sunken bed4" 52px / .62fr 1fr 1.36fr 1fr }
   .plan button { padding-inline: 5px; font-size: 16px }
   .plan p { padding: 7px 0 0 2px; font-size: 14px; line-height: 1 }
   .walk { --shot: min(80vw, 420px); --tall: var(--shot); padding-inline: var(--tour-edge); scroll-padding-inline: var(--tour-edge) }

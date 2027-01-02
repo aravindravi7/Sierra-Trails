@@ -1,6 +1,6 @@
 // "Look around the house": a photo of the villa whose rooms light up one by one, a plan of
 // the same rooms as buttons, and one long row of photos that walks through all of them.
-import { rooms } from './rooms.js';
+import { rooms as firstPhotos } from './rooms.js';
 import { addArrows } from './row.js';
 
 // Each lit room is a cut-out laid over the dark photo: left, top and width in the photo's 1900 × 980 units.
@@ -42,17 +42,18 @@ const article = ({ id, name, where, text, has, photos }) => `
   </article>`;
 const button = (id, label) => `<button type="button" data-room="${id}" style="grid-area: ${id}">${label}</button>`;
 
-const TOUR = `
+// The courtyard is behind the house, so like the bunk room it has no window of its own on this photo.
+const tourOf = (rooms, court) => `
   <div>
     <div class="estate"><div class="pan">
       <img src="media/estate-1600.webp" srcset="media/estate-900.webp 900w, media/estate-1600.webp 1600w" sizes="(max-width: 1000px) 175vw, 52vw" width="1600" height="825" loading="lazy" alt="The house at dusk seen from the hillside, with the pool to its left">
       ${LIT.map(({ room, src, at: [x, y, w] }) => `<img class="lit" data-room="${room}" src="${src}" style="--x: ${x}; --y: ${y}; --w: ${w}" loading="lazy" alt="">`).join('')}
       <svg viewBox="0 0 1900 980" aria-hidden="true">${Object.entries(OUTLINES).map(([room, points]) => `<polygon class="hit" data-room="${room}" points="${points}"/>`).join('')}</svg>
     </div></div>
-    <div class="plan" role="group" aria-label="Rooms, placed as in the photo">
+    <div class="plan${court ? ' with-court' : ''}" role="group" aria-label="Rooms, placed as in the photo">
       ${button('loft', '<span>Loft</span>')}
       <p style="grid-area: first">First floor</p>
-      ${button('bed2', 'Bedroom two')}${button('living', 'Living and dining')}${button('bunk', 'Bunk room')}${button('bed1', 'Bedroom one')}
+      ${button('bed2', 'Bedroom two')}${button('living', 'Living and dining')}${button('bunk', 'Bunk room')}${button('bed1', 'Bedroom one')}${court ? button('court', 'Courtyard') : ''}
       <p style="grid-area: ground">Ground floor</p>
       ${button('bed3', 'Bedroom three')}${button('sunken', 'Sunken living')}${button('bed4', 'Bedroom four')}
       ${button('pool', 'Pool')}
@@ -64,9 +65,9 @@ const TOUR = `
   </div>`;
 
 /** Fills an empty <div class="tour"> and brings it to life. Needs tour.css. */
-export function mountTour(tour) {
+export function mountTour(tour, rooms = firstPhotos) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  tour.innerHTML = TOUR;
+  tour.innerHTML = tourOf(rooms, rooms.some(({ id }) => id === 'court'));
   const walk = tour.querySelector('.walk');
   const articles = [...walk.querySelectorAll('.room')];
   const lamps = [...tour.querySelectorAll('.lit, .plan button')];
