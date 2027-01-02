@@ -12,12 +12,12 @@ export const party = ({ adults, kids }) => (kids ? `${plural(adults, 'adult')}, 
 const withExtras = (adults) => (extraGuests(adults) ? `, with ${plural(extraGuests(adults), 'extra guest')}` : '');
 
 /** What we receive when someone presses "Send on WhatsApp". `trip` is optional, such as "with friends". */
-export function enquiry({ name, checkIn, checkOut, adults, kids, trip = '' }) {
+export function enquiry({ name, checkIn, checkOut, adults, kids, trip = '', unsure = false }) {
   const hello = name ? `Hi Sierra Trails, I’m ${name}.` : 'Hi Sierra Trails.';
   const group = `Guests: ${party({ adults, kids })}`;
   if (!checkOut) return [`${hello} Which dates are free for us?`, '', group].join('\n');
   return [
-    `${hello} We’d like to stay at the villa${trip && ` ${trip}`}.`,
+    `${hello} We’d like to stay at the villa${trip && ` ${trip}`}.${unsure ? ' Are these dates free?' : ''}`,
     '',
     `Check in: ${fullDate(checkIn)}`,
     `Check out: ${fullDate(checkOut)} (${plural(nightsBetween(checkIn, checkOut), 'night')})`,

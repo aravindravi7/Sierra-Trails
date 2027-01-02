@@ -1,7 +1,7 @@
 // The Airbnb calendar as it stood on one day, so the prototypes show real dates.
 // The finished site reads /api/availability instead, which returns the same shape.
 export const snapshot = {
-  readOn: '2027-01-01',
+  readOn: '2027-01-02',
   busy: [
     { start: '2027-01-01', end: '2027-01-03' },
     { start: '2027-01-05', end: '2027-01-08' },

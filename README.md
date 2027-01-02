@@ -42,7 +42,7 @@ Then open <http://localhost:8000/prototypes/>.
 - `prototypes/shared/villa.js` holds the group size, WhatsApp number and the direct price per night, one figure for Friday, Saturday and Sunday nights and one for the rest, with how many guests it covers and what each extra one adds.
 - `prototypes/shared/spaces.js` holds the rooms, their photos and descriptions for the house tour and the Weekend Kit. The earlier designs use `rooms.js`.
 - `prototypes/shared/enquiry.js` writes the WhatsApp message people send, from their name, dates, adults and kids.
-- `prototypes/shared/snapshot.js` holds the booked dates the prototypes show. They are a copy of the Airbnb calendar on 1 January 2027 and don't update.
+- `prototypes/shared/snapshot.js` holds the booked dates the prototypes show. They are a copy of the Airbnb calendar on 2 January 2027 and don't update. Online, the live calendar takes their place.
 
 ## The menu
 
@@ -73,16 +73,33 @@ The pictures named `media/kit-*` belong to one drone photo from December 2026. W
 
 The line of the last kilometre is traced from the satellite photos. It lives at the top of `land.js`, in metres from the house. The pages credit these sources in their footers, which the licences ask for.
 
-## Live availability
+## Put it online with the live calendar
 
-`api/availability.js` reads the Airbnb calendar and returns booked dates only. It is ready but not connected yet:
+The site is ready for [Cloudflare Workers](https://developers.cloudflare.com/workers/), whose free plan is enough for it. `wrangler.jsonc` holds the settings and `worker/index.js` is the server.
 
-1. In Airbnb, open the listing's calendar, then **Availability**, then **Connect calendars**, and copy the export link.
-2. Save the link as `CALENDAR_FEED_URLS` in the hosting provider's private settings. To add calendars from other sites, separate the links with a space.
+1. **Put the site online.** In the Cloudflare dashboard open **Workers & Pages**, create an application from a Git repository and choose this one. Keep the suggested deploy command, `npx wrangler deploy`. From then on every push to the chosen branch updates the site.
+2. **Copy the calendar link from Airbnb.** Open the listing's calendar, then **Availability**, then **Connect calendars**, and copy the export link.
+3. **Save the link as a secret.** In Cloudflare open the new Worker, then **Settings**, then **Variables and Secrets**. Add one of the type **Secret**, called `CALENDAR_FEED_URLS`, paste the link and press **Deploy**. To add calendars from other sites, separate the links with a space.
 
-**Never put that link in this repository or in a web page.** The calendar behind it contains reservation links and parts of guests' phone numbers.
+**Never put that link in this repository, in a web page or in a chat.** The calendar behind it contains reservation links and parts of guests' phone numbers. The server passes on booked dates and nothing else.
 
-If a calendar can't be read, the endpoint answers with an error and no dates, so a booked night can never look free. The function is written for Vercel. Another host may need a small wrapper around `GET`.
+### How it works
+
+- Every ten minutes the server reads the calendar and keeps the newest copy.
+- It writes that copy into each page on the way out, so the right dates are there from the first moment. `prototypes/shared/calendar.js` reads it. `/api/availability` gives the same answer on its own.
+- If Airbnb can't be reached, the last copy serves for up to a day. After that the pages promise nothing: people pick the dates they would like, and their message asks whether those are free. A booked night can never look free.
+- A tab that was left open starts again when someone returns to it and dates have changed.
+- A direct booking has to be blocked in the Airbnb calendar by hand. The site then shows it too.
+
+### Try it on your computer
+
+Write a line `CALENDAR_FEED_URLS="…"` into a file called `.dev.vars`, which Git ignores, and run:
+
+```bash
+npx wrangler dev
+```
+
+`api/availability.js` does the same job for hosts that run functions in the style of Vercel, without keeping a copy.
 
 ## Tests
 

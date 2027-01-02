@@ -296,11 +296,11 @@ footer :focus-visible, .printer :focus-visible { outline-color: var(--yellow) }
 
 <script type="module">
 import { mountBooking } from './shared/booking.js';
+import { calendarNow } from './shared/calendar.js';
 import { enquiry, plural, whatsAppLink } from './shared/enquiry.js';
 import { BASE, fit, fitHeadings, forget, widthAt, widths } from './shared/fit.js';
 import { loadMenu } from './shared/menu.js';
 import { spaces } from './shared/spaces.js';
-import { snapshot } from './shared/snapshot.js';
 import { addDays, quote, rupees, villa, weekday } from './shared/villa.js';
 
 const $ = (selector, within = document) => within.querySelector(selector);
@@ -606,7 +606,8 @@ loadMenu().then(
 // ---- dates, people and price come from the shared calendar ----
 
 const calendar = $('#calendar');
-const booking = mountBooking(calendar, snapshot);
+const booking = mountBooking(calendar, calendarNow);
+if (calendarNow.unsure) $('#t-book span').textContent = 'Pick your dates';
 // The other pages can send people here with dates and a group already chosen.
 const asked = new URLSearchParams(location.search);
 const [adults, kids] = ['adults', 'kids'].map((key) => Number.parseInt(asked.get(key), 10));
@@ -706,7 +707,7 @@ function fill() {
     at('fare').textContent = 'Pick dates';
   }
   booking.setTrip(wishes());
-  const text = enquiry({ ...stay, name: name.value.trim(), trip: wishes() });
+  const text = enquiry({ ...stay, name: name.value.trim(), trip: wishes(), unsure: calendarNow.unsure });
   stub.href = whatsAppLink(text, villa.whatsapp);
   $('#message').textContent = text;
   stub.classList.remove('gone');

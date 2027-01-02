@@ -179,6 +179,13 @@
   margin-top: 12px;
   font-size: 0.95rem;
 }
+.bk-unsure {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-weight: 600;
+}
 .bk-say {
   min-height: 1.5em;
   font-size: 0.95rem;

@@ -65,10 +65,18 @@ const COMPONENT = `
       <a class="bk-go" data-bk="whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a>
     </div>
     <figure class="bk-note"><figcaption>The message we’ll get</figcaption><p data-bk="message"></p></figure>
-    <p class="bk-fine">Nothing to pay now. We usually reply within the hour, and booking with us adds no service fees. Free dates as of <span data-bk="read"></span>.</p>
+    <p class="bk-fine">Nothing to pay now. We usually reply within the hour, and booking with us adds no service fees. <span data-bk="read"></span></p>
     <a class="bk-share" data-bk="share" target="_blank" rel="noopener">Send this plan to your group</a>
   </div>
 </div>`;
+
+/** How fresh the calendar is, in words. A live calendar comes with a time, a saved one only with its day. */
+function asOf(readOn) {
+  if (!readOn.includes('T')) return `Free dates as of ${dayOf(readOn)} ${monthOf(readOn)} ${readOn.slice(0, 4)}.`;
+  const minutes = Math.round((Date.now() - Date.parse(readOn)) / 60_000);
+  const hours = Math.round(minutes / 60);
+  return `Free dates checked ${minutes < 2 ? 'just now' : minutes < 60 ? `${minutes} minutes ago` : plural(hours, 'hour') + ' ago'}.`;
+}
 
 const recall = () => {
   try {
@@ -91,10 +99,11 @@ const remember = (stay) => {
  * calendar in a dialog. There is only one calendar: it moves between the two places.
  * Returns the few controls a page may need for its own shortcuts, and tells `slot`
  * with a "stay" event whenever the dates or the group change.
+ * When the calendar is `unsure`, every date can be picked, as a wish that the message asks about.
  */
-export function mountBooking(slot, { busy, readOn }) {
+export function mountBooking(slot, { busy, readOn, unsure = false }) {
   const calendar = createAvailability({ busy, today: dateIn(villa.timeZone) });
-  const weekends = calendar.openWeekends(4);
+  const weekends = unsure ? [] : calendar.openWeekends(4);
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   const root = document.createElement('div');
@@ -201,8 +210,9 @@ export function mountBooking(slot, { busy, readOn }) {
       part.more.textContent = `Stay one more night for ${rupees(quote(checkOut, longer, adults).total)}`;
     }
 
-    part.message.textContent = enquiry(stay);
-    part.whatsapp.href = whatsAppLink(enquiry(stay), villa.whatsapp);
+    const text = enquiry({ ...stay, unsure });
+    part.message.textContent = text;
+    part.whatsapp.href = whatsAppLink(text, villa.whatsapp);
     part.share.hidden = !price;
     if (price) part.share.href = whatsAppLink(invitation(stay));
 
@@ -383,7 +393,15 @@ export function mountBooking(slot, { busy, readOn }) {
       return chip;
     }),
   );
-  part.read.textContent = `${dayOf(readOn)} ${monthOf(readOn)} ${readOn.slice(0, 4)}`;
+  part.weekends.parentElement.hidden = !weekends.length;
+  if (unsure) {
+    const note = document.createElement('p');
+    note.className = 'bk-unsure';
+    note.textContent = 'Our calendar isn’t answering right now. Pick the dates you’d like, and we’ll tell you if they’re free.';
+    root.prepend(note);
+  } else {
+    part.read.textContent = asOf(readOn);
+  }
 
   const saved = recall();
   if (saved.checkIn && saved.checkOut && calendar.canStay(saved.checkIn, saved.checkOut)) {

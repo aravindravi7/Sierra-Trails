@@ -12,6 +12,7 @@
 <link rel="modulepreload" href="shared/fit.js">
 <link rel="modulepreload" href="shared/free.js">
 <link rel="modulepreload" href="shared/villa.js">
+<link rel="modulepreload" href="shared/calendar.js">
 <link rel="modulepreload" href="shared/snapshot.js">
 <link rel="stylesheet" href="shared/site.css">
 <style>
@@ -551,6 +552,10 @@ if (next) {
   $('[data-save]').textContent = `Save us ${next.label}`;
   for (const link of $$('[data-next]')) link.href = way(next);
   $('.weeks').innerHTML = weekends.map((weekend) => `<a href="${way(weekend)}"><b>${weekend.label}</b><span>Friday to Sunday, ${rupees(2 * rates.weekend)}</span></a>`).join('');
+} else {
+  // The calendar isn't answering, so nothing is promised.
+  $('#t-free span').textContent = 'Pick your weekend';
+  $('.weeks').innerHTML = '<a href="book.html"><b>Any dates</b><span>Tell us yours, and we’ll say if they’re free</span></a>';
 }
 fitHeadings();
 

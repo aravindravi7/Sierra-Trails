@@ -1,0 +1,19 @@
+// Settings for Cloudflare Workers. `npx wrangler deploy` builds the site and puts it online.
+// The Airbnb calendar link is NOT here: it is a secret named CALENDAR_FEED_URLS, kept in Cloudflare (see README.md).
+{
+  "name": "sierra-trails",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run stage" },
+  "assets": {
+    "directory": "./dist/site",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    // These go through worker/index.js. Everything else is a plain file.
+    "run_worker_first": ["/", "/book", "/kit", "/*.html", "/api/*"]
+  },
+  // Keeps the newest copy of the calendar. Cloudflare creates it on the first deploy.
+  "kv_namespaces": [{ "binding": "CALENDAR" }],
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "observability": { "enabled": true }
+}
