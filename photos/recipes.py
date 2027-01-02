@@ -66,7 +66,7 @@ R = {
  # ---- hills
  'valley-morning':dict(src='valley-mist', sizes=(2000, 1200), crop=(0, 0, 100, 100), hue=[(285, 40, 0, .5)], chroma=.9, warm=.35, ev=.14, lift=.02),
  'valley-morning-tall': dict(src='valley-mist', tall=1, sizes=(1200, 800), crop=(30.5, 0, 72.7, 100), hue=[(285, 40, 0, .5)], chroma=.9, warm=.35, ev=.14, lift=.02),
- 'hill-slope':    dict(src='hill-gold', sizes=(1600, 900), crop=(5, 0, 71, 66), hue=[(285, 40, 0, .5), (135, 42, -8, .88)], chroma=.84, warm=.2, ev=.02, lift=.02),
+ 'hill-slope':    dict(src='hill-gold', gone=[(14.2, 31.6, 18.2, 36)], sizes=(1600, 900), crop=(5, 0, 71, 66), hue=[(285, 40, 0, .5), (135, 42, -8, .88)], chroma=.84, warm=.2, ev=.02, lift=.02),
  'chair-hill':    dict(src='chair-hill', crop=(3, 2, 98, 97), gone=[(21.6, 19.6, 28, 25.8)], chroma=.95, warm=.3, ev=.02),
  'villa-dusk':    dict(src='air-dusk', sizes=(2000, 1200, 800), crop=(0, 0, 100, 100), gone=[[(48, 73.6), (48, 70.6), (58.8, 68.4), (58.8, 71.2), (52.8, 73.4), (52.8, 96.5), (50.6, 96.5), (50.6, 74)], (47.4, 70.4, 51.6, 76.4)], chroma=.9, ev=.2, lift=.03),
 }
